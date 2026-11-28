@@ -4,7 +4,7 @@ const portfolioData = {
     {
       "id": "onibus-tipografico",
       "summary": "Instalação interativa: letras formam um ônibus, BH passa pela janela e o público vira texto.",
-      "word": "ÔNIBUS\nTIPOGRÁFICO.",
+      "word": "ÔNIBUS\nTIPO\nGRÁFICO.",
       "title": "Ônibus Tipográfico",
       "category": "INSTALAÇÃO INTERATIVA",
       "color": "#e8c872",
