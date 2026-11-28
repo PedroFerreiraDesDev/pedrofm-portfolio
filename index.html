@@ -429,17 +429,17 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 .flow .stage>.g>*,.flow .stage>.pin>.g>*,.flow .fly-video,.flow .fly-text,.flow [data-rl] .lt,.flow .mg-car figure,.flow .mg-bar b,.flow .mg-track figure{transition:none}
 .flow .stage>.pin{position:absolute;left:0;right:0;top:0}
 .flow .pin>.block{margin:0}
-.flow .mg-ritual{height:430vh}
-.flow .mg-agenda{height:390vh}
-.flow .story{height:calc(var(--n,6) * 140vh + 170vh)}
-.flow .scenes{height:570vh}
-.flow .fly{height:445vh}
-.flow .flipsec{height:350vh}
-.flow .walk{height:390vh}
+.flow .mg-ritual{height:490vh}
+.flow .mg-agenda{height:450vh}
+.flow .story{height:calc(var(--n,6) * 140vh + 230vh)}
+.flow .scenes{height:630vh}
+.flow .fly{height:475vh}
+.flow .flipsec{height:410vh}
+.flow .walk{height:450vh}
 .flow .mg-ritual .stage>.g{align-content:center}
 .flow .mg-ritual .c1-5{align-self:center}
 .flow .mg-car{max-height:58vh}
-.flow .virar{height:245vh}
+.flow .virar{height:275vh}
 /* tela travada: cada parte fica presa (sticky) e a próxima é puxada para cima dela (margem negativa).
    Na troca, as colunas da parte que sai vão para a esquerda e as da próxima chegam pela direita, tudo na medida da rolagem.
    A segunda coluna anda mais (--lx), então as partes se mexem em tempos diferentes. */
@@ -447,14 +447,14 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  @media(prefers-reduced-motion:no-preference){
   .flow{overflow-x:clip}
   .flow>.scrolly{view-timeline:--sec block}
-  .flow>.scrolly+.scrolly{margin-top:calc(-100svh + var(--hh) - 20vh)}
+  .flow>.scrolly+.scrolly{margin-top:-80vh}
   .flow>.scrolly>.stage>.g>*,.flow>.scrolly>.stage>.pin>.g>*,.flow>.scrolly>.stage>.mg-track{--lx:1;
    animation:latIn linear both,latOut linear forwards;animation-timeline:--sec,--sec;
-   animation-range:contain 0% contain 45vh,contain calc(100% - 45vh) contain 100%}
+   animation-range:contain 0% contain 75vh,contain calc(100% - 75vh) contain 100%}
   .flow>.scrolly>.stage>.g>*+*,.flow>.scrolly>.stage>.pin>.g>*+*{--lx:1.7}
   .flow>.scrolly:first-child>.stage>.g>*,.flow>.scrolly:first-child>.stage>.pin>.g>*,.flow>.scrolly:first-child>.stage>.fly-video,.flow>.scrolly:first-child>.stage>.fly-text{
-   animation:latOut linear forwards;animation-timeline:--sec;animation-range:contain calc(100% - 45vh) contain 100%}
-  .flow>.scrolly:last-child>.stage>.g>*{animation:latIn linear both;animation-timeline:--sec;animation-range:contain 0% contain 45vh}
+   animation:latOut linear forwards;animation-timeline:--sec;animation-range:contain calc(100% - 75vh) contain 100%}
+  .flow>.scrolly:last-child>.stage>.g>*{animation:latIn linear both;animation-timeline:--sec;animation-range:contain 0% contain 75vh}
  }
 }
 @keyframes latIn{from{translate:calc(var(--lx) * 24vw) 0;rotate:calc(var(--lx) * 2deg);opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
@@ -783,17 +783,26 @@ function route(){
 }
 /* tela de carregamento: ao abrir um projeto, espera as imagens dele (no máximo 8 s) para a rolagem não mostrar quadros vazios */
 const loadEl=document.getElementById('loading'),loadN=document.getElementById('loadn'),loaded=new Set();
+let loadRun=0;
 function preload(v){
- if(v.dataset.view==='capa'||v.dataset.view==='sobre'||loaded.has(v.dataset.view))return;
+ // sempre que se entra no site ou se troca de página: tela de carregamento por pelo menos 1,4 s,
+ // até as imagens e os vídeos da página estarem prontos (no máximo 8 s)
+ if(reduce&&loaded.has(v.dataset.view))return;
+ const run=++loadRun,t0=performance.now(),MIN=1400;
  const imgs=[...v.querySelectorAll('img')].filter(i=>!(i.complete&&i.naturalWidth));
- if(!imgs.length){loaded.add(v.dataset.view);return;}
- let done=0;const total=imgs.length,t0=performance.now();loadEl.hidden=false;loadEl.classList.remove('out');
- const fin=()=>{if(loadEl.hidden)return;loaded.add(v.dataset.view);loadEl.classList.add('out');setTimeout(()=>{loadEl.hidden=true;},520);layoutPanels();dirty=true;};
- const tickL=()=>{done++;loadN.textContent=done+' de '+total+' imagens';if(done>=total)fin();};
- loadN.textContent='0 de '+total+' imagens';
+ const vids=[...v.querySelectorAll('video')].filter(x=>x.readyState<2&&x.preload!=='none');
+ const total=imgs.length+vids.length;let done=0,ready=false;
+ loadEl.hidden=false;loadEl.classList.remove('out');
+ loadEl.querySelector('.loading-t').textContent=v.dataset.view==='capa'?'abrindo o caderno…':v.dataset.view==='sobre'?'abrindo a última página…':'abrindo o projeto…';
+ const fin=()=>{if(run!==loadRun||loadEl.hidden)return;const wait=Math.max(0,MIN-(performance.now()-t0));
+  setTimeout(()=>{if(run!==loadRun)return;loaded.add(v.dataset.view);loadEl.classList.add('out');setTimeout(()=>{if(run===loadRun)loadEl.hidden=true;},520);layoutPanels();dirty=true;},wait);};
+ const tickL=()=>{if(run!==loadRun)return;done++;loadN.textContent=total?Math.min(done,total)+' de '+total+(vids.length?' arquivos':' imagens'):'';if(done>=total&&!ready){ready=true;fin();}};
+ loadN.textContent=total?'0 de '+total+(vids.length?' arquivos':' imagens'):'';
+ if(!total){ready=true;fin();}
  imgs.forEach(i=>{const d=i.decode?i.decode():Promise.reject();d.then(tickL,()=>{if(i.complete)tickL();else{i.addEventListener('load',tickL,{once:true});i.addEventListener('error',tickL,{once:true});}});});
- setTimeout(fin,8000);
- (function spin(){if(loadEl.hidden)return;const c=document.getElementById('loadfm');drawFM(c.getContext('2d'),c.width,c.height,brandSpec,(performance.now()-t0)/1000,{cycles:3,amp:.18});requestAnimationFrame(spin);})();
+ vids.forEach(x=>{let ok=false;const f=()=>{if(!ok){ok=true;tickL();}};x.addEventListener('loadeddata',f,{once:true});x.addEventListener('error',f,{once:true});try{x.load();}catch(_){f();}});
+ setTimeout(()=>{if(!ready){ready=true;fin();}},8000);
+ (function spin(){if(loadEl.hidden||run!==loadRun)return;const c=document.getElementById('loadfm');drawFM(c.getContext('2d'),c.width,c.height,brandSpec,(performance.now()-t0)/1000,{cycles:3,amp:.18});requestAnimationFrame(spin);})();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-back]');if(a)returnTo=Number(a.dataset.back)/(N_FLIP+.4);});
 addEventListener('hashchange',route);
@@ -852,7 +861,7 @@ function setupPanels(){
 }
 function layoutPanels(){
  if(reduce)return;const vhS=innerHeight-HH();
- const IO=innerHeight*.9+innerHeight*.35; // entrada + saída laterais (45vh cada) + um tempo parado
+ const IO=innerHeight*1.5+innerHeight*.5; // entrada + saída laterais (45vh cada) + um tempo parado
  Object.values(flowPanels).flat().forEach(({sp,st,pin})=>{const ch=pin.offsetHeight,over=Math.max(0,ch-(vhS-48));st._over=over;st._ch=ch;sp.style.height=Math.round(vhS+IO+over)+'px';});
  Object.values(panelsBy).flat().forEach(({sp,st})=>{if(!st._pin)return;const ch=st._pin.offsetHeight,over=Math.max(0,ch-(vhS-48));st._over=over;st._ch=ch;
   sp.style.height=Math.round(vhS*1.6+over)+'px';});
@@ -863,7 +872,7 @@ const sideEl=document.getElementById('sidelabel');let sideTxt='';
 function setLabel(t){if(!t||t===sideTxt)return;sideTxt=t;sideEl.classList.add('erase');clearTimeout(sideEl._t);
  sideEl._t=setTimeout(()=>{ // espera a borracha terminar antes de escrever
 sideEl.firstChild.textContent=t;sideEl.classList.remove('erase');sideEl.classList.add('write');void sideEl.offsetWidth;sideEl.classList.remove('write');},1050);}
-function paintFlowPins(){const list=flowPanels[current];if(!list)return;const hh=HH(),vhS=innerHeight-hh,IN=innerHeight*.45;
+function paintFlowPins(){const list=flowPanels[current];if(!list)return;const hh=HH(),vhS=innerHeight-hh,IN=innerHeight*.75;
  list.forEach(({sp,st,pin})=>{const r=sp.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
   let y;if(st._over>0){const run=r.height-vhS-2*IN;const loc=clamp((hh-r.top-IN)/Math.max(1,run));y=24-loc*st._over;}else y=Math.max(24,(vhS-st._ch)/2);
   y=y.toFixed(1)+'px';if(pin._y!==y){pin._y=y;pin.style.translate='0 '+y;}});}
@@ -906,7 +915,7 @@ document.querySelectorAll('.note').forEach(n=>{if(reduce||!io)n.classList.add('i
 let ss=scrollY;const lag=()=>scrollY-ss;
 function progressOf(el){const r=el.getBoundingClientRect(),top=r.top+lag(),run=r.height-(innerHeight-HH());
  // em fluxo, a animação de dentro só anda depois da entrada lateral e termina antes da saída
- if(run>0&&!reduce&&el.parentElement&&el.parentElement.classList.contains('flow')){const IN=innerHeight*.45,a=el.previousElementSibling?IN:0,b=el.nextElementSibling?IN:0;return clamp((HH()-top-a)/Math.max(1,run-a-b));}return run>0?clamp((HH()-top)/run):clamp((innerHeight-top)/(innerHeight+r.height));}
+ if(run>0&&!reduce&&el.parentElement&&el.parentElement.classList.contains('flow')){const IN=innerHeight*.75,a=el.previousElementSibling?IN:0,b=el.nextElementSibling?IN:0;return clamp((HH()-top-a)/Math.max(1,run-a-b));}return run>0?clamp((HH()-top)/run):clamp((innerHeight-top)/(innerHeight+r.height));}
 function paintSteps(){
  document.querySelectorAll('.view:not([hidden]) .note[data-steps]').forEach(n=>{const t=document.querySelector(n.dataset.track);if(!t)return;const steps=JSON.parse(n.dataset.steps);const k=Math.min(steps.length-1,Math.floor(progressOf(t)*steps.length*.999));const sw=n.querySelector('.swap');
   if(sw&&sw.dataset.k!==String(k)){const up=Number(sw.dataset.k||0)<k;sw.dataset.k=k;sw.style.opacity=0;sw.style.transform='translateY('+(up?-16:16)+'px)';setTimeout(()=>{sw.textContent=steps[k];sw.style.transition='none';sw.style.transform='translateY('+(up?16:-16)+'px)';requestAnimationFrame(()=>{sw.style.transition='';sw.style.opacity=1;sw.style.transform='none';});},200);}});

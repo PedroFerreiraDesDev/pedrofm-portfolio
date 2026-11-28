@@ -23,6 +23,13 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Trocas mais lentas e tela de carregamento sempre
+
+- Pedido: as transições ainda pareciam rápidas; carregar tudo antes ao entrar e ao trocar de projeto.
+- Entrada e saída laterais passaram de 45 vh para 75 vh de rolagem cada. Entre a saída de uma parte e a entrada da próxima há 20 vh de pausa (margem -80vh). Alturas das partes presas aumentadas na mesma medida.
+- Tela de carregamento em toda entrada no site e em toda troca de página: no mínimo 1,4 s, espera imagens e vídeos da página, no máximo 8 s.
+- Teste: rolagem inteira no computador e no celular sem nada se mexer depois de parar; sem erros.
+
 ## 28/11/2026 — Rolagem presa ao dedo nos projetos
 
 - Problema relatado: a rolagem "travava e parava tudo". A página segurava a rolagem, suavizava com atraso, limitava a velocidade dos post-its, do carrossel e da agenda e puxava a página sozinha até o próximo post-it. Isso é scrolljacking (Nielsen Norman Group).
