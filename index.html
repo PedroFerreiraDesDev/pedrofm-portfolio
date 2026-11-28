@@ -55,6 +55,7 @@ section.block{margin:0 0 120px}
 .top{position:sticky;top:0;z-index:40;height:var(--hh);align-items:center;background:var(--paper);border-bottom:1px solid var(--grid-strong)}
 .brand{grid-column:1/span 2;min-width:0;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none;font:600 11px/1.25 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .brand canvas{width:76px;height:32px}
+.brand .brand-n{font:400 24px/1 var(--f-text);letter-spacing:-.01em;text-transform:none;color:var(--ink)}
 .postits{grid-column:3/span 8;min-width:0;display:flex;justify-content:flex-start;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:8px 2px}
 .postits::-webkit-scrollbar{display:none}
 /* centraliza sem cortar: se não couber, a lista rola a partir do primeiro post-it */
@@ -196,8 +197,8 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .story .stage>.g{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;padding-top:24px;padding-bottom:24px}
 .story-head{grid-column:1/span 8}
 .story-head h2{margin:0}
-.pilezone{grid-column:1/span 5;grid-row:2;position:relative;align-self:center;height:min(100%,520px)}
-.cardzone{grid-column:7/span 6;grid-row:2;position:relative}
+.pilezone{grid-column:1/span 5;grid-row:2;position:relative;z-index:1;align-self:center;height:min(100%,520px)}
+.cardzone{grid-column:7/span 6;grid-row:2;position:relative;z-index:2}
 .story-foot{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;align-items:center;gap:24px}
 .story-foot .stepbar{flex:1;max-width:50%;margin:0}
 /* um bloco de post-its visto de lado, como na foto: face de cima + espessura com as folhas */
@@ -284,7 +285,7 @@ body.show-grid .fig,body.show-grid .card,body.show-grid .note,body.show-grid h1,
  :root{--hh:60px}
  body{font-size:17px}
  .main,.aside,.c1-5,.c1-7,.c9-12,.c1-6,.c7-12,.c3-10,.book-head,#notebook,.book-anno,.book-dots,.story-head,.pilezone,.cardzone,.story-foot{grid-column:1/-1}
- .brand{grid-column:1/span 1}.brand span{display:none}.brand canvas{width:56px;height:24px}
+ .brand{grid-column:1/span 1;gap:3px}.brand span{display:none}.brand .brand-n{display:inline;font-size:16px}.brand canvas{width:40px;height:17px;flex:none}
  .postits{grid-column:2/span 2;justify-content:flex-start}
  .eye{grid-column:4/span 1}.eye span{display:none}
  .book .stage>.g{grid-template-rows:auto minmax(0,1fr) auto auto}
@@ -421,6 +422,44 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  .mg-vouchers{height:250px}.mg-vouchers img{width:min(72%,250px)}
 }
 @media(prefers-reduced-motion:reduce){.mg-ritual,.mg-agenda{height:auto}.mg-track{position:relative;flex-wrap:wrap}}
+/* ---- v22 · Moov&Go em fluxo: a página rola de verdade; as cenas ficam presas (sticky) e cada movimento
+   é uma porcentagem da rolagem, sem atraso, sem transição por cima e sem puxão automático ---- */
+.flow .stage{position:sticky;top:var(--hh);visibility:visible;will-change:auto}
+@supports(height:100svh){.flow .stage{height:calc(100svh - var(--hh))}}
+.flow .stage>.g>*,.flow .stage>.pin>.g>*,.flow .fly-video,.flow .fly-text,.flow [data-rl] .lt,.flow .mg-car figure,.flow .mg-bar b,.flow .mg-track figure{transition:none}
+.flow .stage>.pin{position:absolute;left:0;right:0;top:0}
+.flow .pin>.block{margin:0}
+.flow .mg-ritual{height:430vh}
+.flow .mg-agenda{height:390vh}
+.flow .story{height:calc(var(--n,6) * 140vh + 170vh)}
+.flow .scenes{height:570vh}
+.flow .fly{height:445vh}
+.flow .flipsec{height:350vh}
+.flow .walk{height:390vh}
+.flow .mg-ritual .stage>.g{align-content:center}
+.flow .mg-ritual .c1-5{align-self:center}
+.flow .mg-car{max-height:58vh}
+.flow .virar{height:245vh}
+/* tela travada: cada parte fica presa (sticky) e a próxima é puxada para cima dela (margem negativa).
+   Na troca, as colunas da parte que sai vão para a esquerda e as da próxima chegam pela direita, tudo na medida da rolagem.
+   A segunda coluna anda mais (--lx), então as partes se mexem em tempos diferentes. */
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .flow{overflow-x:clip}
+  .flow>.scrolly{view-timeline:--sec block}
+  .flow>.scrolly+.scrolly{margin-top:calc(-100svh + var(--hh) - 20vh)}
+  .flow>.scrolly>.stage>.g>*,.flow>.scrolly>.stage>.pin>.g>*,.flow>.scrolly>.stage>.mg-track{--lx:1;
+   animation:latIn linear both,latOut linear forwards;animation-timeline:--sec,--sec;
+   animation-range:contain 0% contain 45vh,contain calc(100% - 45vh) contain 100%}
+  .flow>.scrolly>.stage>.g>*+*,.flow>.scrolly>.stage>.pin>.g>*+*{--lx:1.7}
+  .flow>.scrolly:first-child>.stage>.g>*,.flow>.scrolly:first-child>.stage>.pin>.g>*,.flow>.scrolly:first-child>.stage>.fly-video,.flow>.scrolly:first-child>.stage>.fly-text{
+   animation:latOut linear forwards;animation-timeline:--sec;animation-range:contain calc(100% - 45vh) contain 100%}
+  .flow>.scrolly:last-child>.stage>.g>*{animation:latIn linear both;animation-timeline:--sec;animation-range:contain 0% contain 45vh}
+ }
+}
+@keyframes latIn{from{translate:calc(var(--lx) * 24vw) 0;rotate:calc(var(--lx) * 2deg);opacity:0}to{translate:0 0;rotate:0deg;opacity:1}}
+@keyframes latOut{from{translate:0 0;rotate:0deg;opacity:1}to{translate:calc(var(--lx) * -24vw) 0;rotate:calc(var(--lx) * -2deg);opacity:0}}
+@media(max-width:900px){.flow .mg-car{max-height:36vh;max-width:27vh}.flow .mg-ritual .stage>.g{align-content:start;padding-top:16px}}
 .loading{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--paper);transition:opacity .5s ease}
 .loading[hidden]{display:none}.loading.out{opacity:0;pointer-events:none}
 .loading>div{text-align:center}.loading canvas{width:240px;height:120px}
@@ -431,7 +470,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 
 
 <header class="top g">
- <a class="brand" href="#capa" aria-label="Pedro.fm, voltar ao caderno"><canvas id="brandmark" width="152" height="64" aria-hidden="true"></canvas><span>Pedro.fm</span></a>
+ <a class="brand" href="#capa" aria-label="Pedro.fm, voltar ao caderno"><span class="brand-n">Pedro.</span><canvas id="brandmark" width="152" height="64" aria-hidden="true"></canvas></a>
  <nav class="postits" id="postits" aria-label="Páginas do caderno"></nav>
  
 </header>
@@ -456,11 +495,11 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 </section>
 
 <!-- ================= PROJETO 01 ================= -->
-<section class="view" data-view="uma-viagem" hidden>
+<section class="view flow" data-view="uma-viagem" hidden>
  <div class="scrolly fly" id="fly">
   <div class="stage">
    <figure class="fig fly-video" id="flyvid">
-    <video id="film" autoplay muted loop playsinline preload="auto" poster="assets/caderno/viagem-poster.webp" aria-label="Registro da instalação Uma viagem, 45 segundos com som"><source src="assets/caderno/viagem-som.mp4" type="video/mp4"></video>
+    <video id="film" autoplay muted loop playsinline preload="auto" poster="assets/caderno/viagem-poster.webp?v=7d6edad5" aria-label="Registro da instalação Uma viagem, 45 segundos com som"><source src="assets/caderno/viagem-som.mp4?v=42109dbc" type="video/mp4"></video>
     <figcaption class="figcap"><span><b>Fig. 1</b> Registro da instalação · 45 s · <span id="flyd">2,0 m</span></span><button type="button" class="sound" id="soundbtn" aria-pressed="false"><canvas id="soundwave" width="92" height="36" aria-hidden="true"></canvas><span>Ouvir com som</span></button></figcaption>
    </figure>
    <div class="fly-text" id="flytext" aria-live="polite">
@@ -490,8 +529,8 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
     <div class="c1-7"><p class="eyebrow">Fig. 3 · role e a foto gira</p>
      <div class="flip" id="flip" role="button" tabindex="0" aria-label="Girar a foto e ver o vídeo da interação">
       <div class="flip-inner">
-       <div class="flip-face"><img alt="Interior de ônibus desenhado com letras, como a tela aparece de longe" src="assets/caderno/viagem-poster.webp"><div class="figcap"><span><b>Fig. 3</b> a tela vista de longe · 2,0 m</span><span>role ↓</span></div></div>
-       <div class="flip-face flip-back"><div class="vl" id="vletras" role="img" aria-label="O vídeo da interação redesenhado com as letras da frase A cidade mora em mim"></div><video class="vsrc" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/caderno/interacao.mp4" type="video/mp4"></video><div class="figcap"><span><b>Fig. 3′</b> quando a pessoa chega perto · 1,0 m</span><span>o vídeo refeito em letras · Video Capture, p5.js</span></div></div>
+       <div class="flip-face"><img alt="Interior de ônibus desenhado com letras, como a tela aparece de longe" src="assets/caderno/viagem-poster.webp?v=7d6edad5"><div class="figcap"><span><b>Fig. 3</b> a tela vista de longe · 2,0 m</span><span>role ↓</span></div></div>
+       <div class="flip-face flip-back"><div class="vl" id="vletras" role="img" aria-label="O vídeo da interação redesenhado com as letras da frase A cidade mora em mim"></div><video class="vsrc" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/caderno/interacao.mp4?v=f7e901a6" type="video/mp4"></video><div class="figcap"><span><b>Fig. 3′</b> quando a pessoa chega perto · 1,0 m</span><span>o vídeo refeito em letras · Video Capture, p5.js</span></div></div>
       </div>
      </div>
     </div>
@@ -553,9 +592,9 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 </section>
 
 <!-- ================= PROJETO 02 ================= -->
-<section class="view" data-view="moov-go" hidden>
+<section class="view flow" data-view="moov-go" hidden>
  <div class="g block mg-open">
-  <div class="c1-5"><figure class="fig mg-phone"><video id="mgfilm" autoplay muted loop playsinline preload="metadata" poster="assets/caderno/moov-video-poster.webp" aria-label="Vídeo de abertura da Moov&amp;Go, 13 segundos com som"><source src="assets/caderno/moov-video.mp4" type="video/mp4"></video>
+  <div class="c1-5"><figure class="fig mg-phone"><video id="mgfilm" autoplay muted loop playsinline preload="metadata" poster="assets/caderno/moov-video-poster.webp?v=04b40b4d" aria-label="Vídeo de abertura da Moov&amp;Go, 13 segundos com som"><source src="assets/caderno/moov-video.mp4?v=8f38007d" type="video/mp4"></video>
    <figcaption class="figcap"><span><b>Fig. 1</b> Estamos abertos · reels · 13 s</span><button type="button" class="sound" id="mgsound" aria-pressed="false"><canvas id="mgwave" width="92" height="36" aria-hidden="true"></canvas><span>Ouvir com som</span></button></figcaption></figure></div>
   <div class="c7-12">
    <p class="eyebrow">Projeto 02 · Redes sociais e ativações · 2026 · Curitiba</p>
@@ -588,9 +627,9 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
    <p>Nos destaques, nos posts e nas placas, verde é fisio e recovery, vermelho é o Fast Beauty e magenta é a comida. As três juntas são a Moov&amp;Go.</p>
    <p class="note v in">verde · vermelho · magenta<small>o código do perfil</small></p></div>
   <div class="c7-12"><div class="mg-trio">
-   <figure style="--m:var(--mg-fisio)"><img src="assets/caderno/moov-destaque-fisio.webp" alt="Destaque Fisio: fisioterapia ortopédica, recovery, fisioterapia geriátrica e yoga"><figcaption>fisio</figcaption></figure>
-   <figure style="--m:var(--mg-beauty)"><img src="assets/caderno/moov-destaque-beauty.webp" alt="Destaque Fast Beauty: corte, barba, camuflagem de brancos e acabamento"><figcaption>fast beauty</figcaption></figure>
-   <figure style="--m:var(--mg-food)"><img src="assets/caderno/moov-destaque-food.webp" alt="Destaque Healthy Food: faça seu pedido pelo iFood"><figcaption>healthy food</figcaption></figure>
+   <figure style="--m:var(--mg-fisio)"><img src="assets/caderno/moov-destaque-fisio.webp?v=d9e92788" alt="Destaque Fisio: fisioterapia ortopédica, recovery, fisioterapia geriátrica e yoga"><figcaption>fisio</figcaption></figure>
+   <figure style="--m:var(--mg-beauty)"><img src="assets/caderno/moov-destaque-beauty.webp?v=9bf4270d" alt="Destaque Fast Beauty: corte, barba, camuflagem de brancos e acabamento"><figcaption>fast beauty</figcaption></figure>
+   <figure style="--m:var(--mg-food)"><img src="assets/caderno/moov-destaque-food.webp?v=628ff66c" alt="Destaque Healthy Food: faça seu pedido pelo iFood"><figcaption>healthy food</figcaption></figure>
   </div></div>
  </div>
 
@@ -616,10 +655,10 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  </div>
 
  <div class="g block mg-pecas">
-  <div class="c1-7"><p class="eyebrow">Fig. 5 · na loja e na calçada</p><figure class="fig"><img src="assets/caderno/moov-placa-mockup-fisio.webp" alt="Placa preta da Moov&amp;Go com a lista de serviços de fisio, na calçada"><figcaption class="figcap"><span><b>Fig. 5</b> Placa de calçada · frente Fisio, verso Fast Beauty</span></figcaption></figure></div>
+  <div class="c1-7"><p class="eyebrow">Fig. 5 · na loja e na calçada</p><figure class="fig"><img src="assets/caderno/moov-placa-mockup-fisio.webp?v=ada712b7" alt="Placa preta da Moov&amp;Go com a lista de serviços de fisio, na calçada"><figcaption class="figcap"><span><b>Fig. 5</b> Placa de calçada · frente Fisio, verso Fast Beauty</span></figcaption></figure></div>
   <div class="c9-12"><h2 data-rl>O post vira <em>papel.</em></h2>
    <div class="mg-vouchers" aria-label="Vouchers da Moov&amp;Go">
-    <img src="assets/caderno/moov-voucher-recovery.webp" alt="Voucher: você ganhou um recovery completo"><img src="assets/caderno/moov-voucher-smoothie.webp" alt="Voucher: você ganhou um smoothie"><img src="assets/caderno/moov-voucher-salao.webp" alt="Voucher: você ganhou salão"><img src="assets/caderno/moov-voucher-yoga.webp" alt="Voucher: você ganhou um mês de yoga gratuito">
+    <img src="assets/caderno/moov-voucher-recovery.webp?v=300713c3" alt="Voucher: você ganhou um recovery completo"><img src="assets/caderno/moov-voucher-smoothie.webp?v=2864ecf2" alt="Voucher: você ganhou um smoothie"><img src="assets/caderno/moov-voucher-salao.webp?v=d317a534" alt="Voucher: você ganhou salão"><img src="assets/caderno/moov-voucher-yoga.webp?v=82aed03e" alt="Voucher: você ganhou um mês de yoga gratuito">
    </div>
    <p class="note v in">vouchers para parceiros e eventos, placa, flyer e wide banner.<small>as peças impressas</small></p></div>
  </div>
@@ -647,16 +686,16 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 <section class="view" data-view="sobre" hidden>
  <div class="g block" style="padding-top:72px">
   <div class="main rv"><p class="eyebrow">Quem escreveu este caderno</p><h1 data-rl>Sobre <em>Pedro.</em></h1><p class="lead">O resultado é o começo. As escolhas contam o resto.</p>
-   <p>Este portfólio reúne resultado e raciocínio: o que foi feito, por que foi feito e qual foi a minha parte em cada projeto. Trabalho com design, branding e direção criativa, e também com instalações interativas que misturam tipografia, câmera e som.</p></div>
+   <p>Este portfólio reúne resultado e raciocínio: o que foi feito, por que foi feito e qual foi a minha parte em cada projeto. Trabalho com design, branding e direção criativa, e também com criações e inovações para a web e instalações interativas que misturam tipografia, câmera e som.</p></div>
   <aside class="aside"><p class="note v">por que fm?<small>pergunta frequente</small></p><p class="note">no rádio, fm é frequência modulada: uma onda que dá forma a outra. design também é isso.<small>a marca</small></p></aside>
  </div>
  <div class="g block">
   <div class="main rv"><ul class="facts">
    <li><b>Base</b><span>Belo Horizonte</span></li>
    <li><b>Foco</b><span>Design, branding e direção criativa</span></li>
-   <li><b>Ferramentas</b><span>TouchDesigner, MediaPipe, p5.js e as ferramentas do design gráfico</span></li>
+   <li><b>Também</b><span>Criações e inovações para a web: sites, instalações e experiências interativas</span></li>
    <li><b>Trajetória</b><span class="todo">a preencher: formação, estúdios, clientes.</span></li>
-   <li><b>Contato</b><span>pelo formulário no fim da página</span></li>
+   <li><b>Contato</b><span><a href="mailto:oi@pedrofm.com">oi@pedrofm.com</a> · <a href="#contato" data-goform>ir para o formulário ↓</a></span></li>
   </ul></div>
   <aside class="aside rv"><div class="portrait" id="ondas" role="img" aria-label="Duas fontes de onda se cruzam; uma segue o ponteiro"></div><p class="note v" style="margin-top:24px">duas fontes, uma interferência. mova o ponteiro.<small>shader · ideia do p5.strands</small></p><p class="note">aqui ainda entra uma foto sua.<small>a fazer</small></p></aside>
  </div>
@@ -673,7 +712,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
    <input type="hidden" name="_subject" value="Pedro.fm — Nova solicitação de projeto"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="hidden" name="project" value="">
    <label>Seu nome<input name="name" autocomplete="name" required maxlength="120"></label>
    <label>Seu e-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
-   <div class="chips" role="group" aria-label="O que vamos criar"><label><input type="checkbox" name="interests" value="identidade"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">identidade</span></label><label><input type="checkbox" name="interests" value="instalacao"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">instalação</span></label><label><input type="checkbox" name="interests" value="direcao"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">direção criativa</span></label><label><input type="checkbox" name="interests" value="editorial"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">editorial</span></label></div>
+   <div class="chips" role="group" aria-label="O que vamos criar"><label><input type="checkbox" name="interests" value="identidade"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">identidade</span></label><label><input type="checkbox" name="interests" value="instalacao"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">instalação</span></label><label><input type="checkbox" name="interests" value="direcao"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">direção criativa</span></label><label><input type="checkbox" name="interests" value="editorial"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">editorial</span></label><label><input type="checkbox" name="interests" value="outra"><svg class="tick" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 5 C9 3.6,17 4.4,22 3.8 C22.6 10,21.6 16,22.3 22 C16 22.8,9 21.6,4 22.4 C4.6 16,3.4 10,4 5Z"/><path class="ck" d="M6.5 13.5 C8.5 15,10 17,11 19.5 C13.5 13,17 8,24 2.5"/></svg><span class="lbl">outra ideia</span></label></div>
    <label>Qual é o desafio?<textarea name="message" maxlength="5000" placeholder="O que você quer comunicar ou transformar?"></textarea></label>
    <button type="submit" class="pencil-btn"><svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true"><path d="M8 30 C30 6,170 4,208 16 C220 34,180 52,110 51 C50 52,6 48,10 22"/><path class="u" d="M24 47 C70 44,150 46,198 43"/></svg>Enviar mensagem</button>
    <p class="status" aria-live="polite"></p>
@@ -701,8 +740,8 @@ const HH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyVa
 
 /* ---------- projetos ---------- */
 const projects=[
- {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
- {n:'02',id:'moov-go',title:'Moov&Go',f:'Acorde: três notas, um som só',c:'#f3b8d6',fm:{r:3,i:1.2},img:'assets/caderno/moov-poster.webp',desc:'Redes sociais e ativações para um hub de saúde em Curitiba: fisioterapia, beleza e comida saudável numa comunicação só.'}
+ {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp?v=89b3d503',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
+ {n:'02',id:'moov-go',title:'Moov&Go',f:'Acorde: três notas, um som só',c:'#f3b8d6',fm:{r:3,i:1.2},img:'assets/caderno/moov-poster.webp?v=1fb0aa6c',desc:'Redes sociais e ativações para um hub de saúde em Curitiba: fisioterapia, beleza e comida saudável numa comunicação só.'}
 ];
 const ME={fm:{r:1.5,i:2},c:'#6a4bc4'};
 
@@ -762,6 +801,10 @@ const eye=document.getElementById('eye');if(eye)eye.addEventListener('click',()=
 
 /* ---------- formulário em todas as páginas ---------- */
 const tpl=document.getElementById('contact-tpl');
+// "ir para o formulário": desce até o formulário da página aberta, já na posição em que ele aparece inteiro
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goform]');if(!a)return;e.preventDefault();
+ const host=document.querySelector('.view:not([hidden]) [data-contact]');if(!host)return;const sp=host.closest('.scrolly')||host;
+ const top=sp.getBoundingClientRect().top+scrollY-HH(),run=sp.offsetHeight-(innerHeight-HH());scrollTo({top:top+Math.max(0,run*.5),behavior:reduce?'auto':'smooth'});});
 document.querySelectorAll('[data-contact]').forEach((host,k)=>{host.append(tpl.content.cloneNode(true));host.querySelectorAll('input,textarea').forEach((el,j)=>{el.id='c'+k+'-'+el.name+'-'+j;});
  host.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=f.querySelector('.status'),btn=f.querySelector('.pencil-btn');if(f.dataset.sending)return;
   const E=f.elements;if(!E.name.value.trim()||!/\S+@\S+\.\S+/.test(E.email.value)||!E.message.value.trim()){st.textContent='Preencha seu nome, um e-mail válido e o desafio.';return;}
@@ -784,10 +827,17 @@ function inOut(el){const r=el.getBoundingClientRect(),d=lag(),vh=innerHeight,top
    A página fica parada. Cada parte (seção) é um palco fixo; a rolagem primeiro anima o que está dentro dele
    e depois o leva para a esquerda enquanto o próximo entra pela direita. Os blocos de dentro chegam e saem
    em tempos diferentes (os de trás atrasam), então parece que as palavras se mexem, não a página. */
-const panelsBy={};
+const panelsBy={},flowPanels={};const isFlow=()=>!!flowPanels[current];
 function setupPanels(){
  if(reduce)return;
- document.querySelectorAll('.view').forEach(v=>{
+ document.querySelectorAll('.view.flow').forEach(v=>{
+  [...v.children].forEach(ch=>{if(ch.classList.contains('scrolly'))return;
+   const sp=document.createElement('div');sp.className='scrolly panel';const st=document.createElement('div');st.className='stage';const pin=document.createElement('div');pin.className='pin';
+   ch.replaceWith(sp);pin.append(ch);st.append(pin);sp.append(st);st._pin=pin;if(ch.dataset.label)sp.dataset.label=ch.dataset.label;});
+  flowPanels[v.dataset.view]=[...v.querySelectorAll(':scope>.scrolly.panel')].map(sp=>({sp,st:sp.firstElementChild,pin:sp.firstElementChild._pin}));
+  if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{layoutPanels();dirty=true;});flowPanels[v.dataset.view].forEach(o=>ro.observe(o.pin));}
+ });
+ document.querySelectorAll('.view').forEach(v=>{if(v.classList.contains('flow'))return;
   [...v.children].forEach(ch=>{if(ch.classList.contains('scrolly'))return;
    const sp=document.createElement('div');sp.className='scrolly panel';const st=document.createElement('div');st.className='stage';const pin=document.createElement('div');pin.className='pin';
    ch.replaceWith(sp);pin.append(ch);st.append(pin);sp.append(st);st._pin=pin;});
@@ -802,6 +852,8 @@ function setupPanels(){
 }
 function layoutPanels(){
  if(reduce)return;const vhS=innerHeight-HH();
+ const IO=innerHeight*.9+innerHeight*.35; // entrada + saída laterais (45vh cada) + um tempo parado
+ Object.values(flowPanels).flat().forEach(({sp,st,pin})=>{const ch=pin.offsetHeight,over=Math.max(0,ch-(vhS-48));st._over=over;st._ch=ch;sp.style.height=Math.round(vhS+IO+over)+'px';});
  Object.values(panelsBy).flat().forEach(({sp,st})=>{if(!st._pin)return;const ch=st._pin.offsetHeight,over=Math.max(0,ch-(vhS-48));st._over=over;st._ch=ch;
   sp.style.height=Math.round(vhS*1.6+over)+'px';});
 }
@@ -811,6 +863,10 @@ const sideEl=document.getElementById('sidelabel');let sideTxt='';
 function setLabel(t){if(!t||t===sideTxt)return;sideTxt=t;sideEl.classList.add('erase');clearTimeout(sideEl._t);
  sideEl._t=setTimeout(()=>{ // espera a borracha terminar antes de escrever
 sideEl.firstChild.textContent=t;sideEl.classList.remove('erase');sideEl.classList.add('write');void sideEl.offsetWidth;sideEl.classList.remove('write');},1050);}
+function paintFlowPins(){const list=flowPanels[current];if(!list)return;const hh=HH(),vhS=innerHeight-hh,IN=innerHeight*.45;
+ list.forEach(({sp,st,pin})=>{const r=sp.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  let y;if(st._over>0){const run=r.height-vhS-2*IN;const loc=clamp((hh-r.top-IN)/Math.max(1,run));y=24-loc*st._over;}else y=Math.max(24,(vhS-st._ch)/2);
+  y=y.toFixed(1)+'px';if(pin._y!==y){pin._y=y;pin.style.translate='0 '+y;}});}
 function paintReveal(){
  if(reduce)return;const list=panelsBy[current]||[];const hh=HH(),vhS=innerHeight-hh,d=lag();
  const st8=list.map(({sp})=>{const r=sp.getBoundingClientRect(),top=r.top+d,run=Math.max(1,r.height-vhS);return {top,run,out:clamp((hh-run-top)/vhS),on:top<=hh+.5};});
@@ -837,8 +893,10 @@ function paintReveal(){
   if(st._pin){const loc=clamp((hh-me.top)/me.run);const y=st._over>0?24-loc*st._over:Math.max(24,(vhS-st._ch)/2);st._pin.style.translate='0 '+y.toFixed(1)+'px';}
  });
  if(best>=0)setLabel(list[best].st._label);
+ const fv=document.querySelector('.view.flow:not([hidden])');
+ if(fv){let lab='';for(const ch of fv.children){if(ch.getBoundingClientRect().top>innerHeight*.15)break;const l=ch.dataset.label,eb=ch.querySelector('.eyebrow');lab=l||(eb&&eb.textContent.split('·').slice(0,2).join('·').trim())||lab;}setLabel(lab||'Pedro.fm');}
  const idx=Math.max(0,best);lateralX=-idx*innerWidth*.08;
- document.documentElement.style.setProperty('--bgx',((lateralX)%24).toFixed(1)+'px');
+ const bgx=((lateralX)%24).toFixed(1)+'px';if(bgx!==paintReveal._b){paintReveal._b=bgx;document.documentElement.style.setProperty('--bgx',bgx);}
 }
 
 /* ---------- anotações à mão ---------- */
@@ -846,7 +904,9 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.note').forEach(n=>{if(reduce||!io)n.classList.add('in');else if(!n.classList.contains('in'))io.observe(n);});
 /* rolagem suavizada: tudo que depende da rolagem lê ss, que desliza até scrollY (como o scrub do GSAP no Swiss Grid) */
 let ss=scrollY;const lag=()=>scrollY-ss;
-function progressOf(el){const r=el.getBoundingClientRect(),top=r.top+lag(),run=r.height-(innerHeight-HH());return run>0?clamp((HH()-top)/run):clamp((innerHeight-top)/(innerHeight+r.height));}
+function progressOf(el){const r=el.getBoundingClientRect(),top=r.top+lag(),run=r.height-(innerHeight-HH());
+ // em fluxo, a animação de dentro só anda depois da entrada lateral e termina antes da saída
+ if(run>0&&!reduce&&el.parentElement&&el.parentElement.classList.contains('flow')){const IN=innerHeight*.45,a=el.previousElementSibling?IN:0,b=el.nextElementSibling?IN:0;return clamp((HH()-top-a)/Math.max(1,run-a-b));}return run>0?clamp((HH()-top)/run):clamp((innerHeight-top)/(innerHeight+r.height));}
 function paintSteps(){
  document.querySelectorAll('.view:not([hidden]) .note[data-steps]').forEach(n=>{const t=document.querySelector(n.dataset.track);if(!t)return;const steps=JSON.parse(n.dataset.steps);const k=Math.min(steps.length-1,Math.floor(progressOf(t)*steps.length*.999));const sw=n.querySelector('.swap');
   if(sw&&sw.dataset.k!==String(k)){const up=Number(sw.dataset.k||0)<k;sw.dataset.k=k;sw.style.opacity=0;sw.style.transform='translateY('+(up?-16:16)+'px)';setTimeout(()=>{sw.textContent=steps[k];sw.style.transition='none';sw.style.transform='translateY('+(up?16:-16)+'px)';requestAnimationFrame(()=>{sw.style.transition='';sw.style.opacity=1;sw.style.transform='none';});},200);}});
@@ -1006,11 +1066,11 @@ function paintFly(){
 
 /* ---------- projeto: cenas empilhadas em 3D (entram por baixo, as anteriores recuam) ---------- */
 const scenes=[
- {img:'assets/caderno/cena-1-onibus.mp4',poster:'assets/caderno/cena-1-onibus-poster.webp',t:'O ônibus',d:'2,0 m',sem:'O ônibus é o lugar de onde a cidade é vista de passagem, de fora. A pessoa ainda é passageira.',cam:'O rosto aparece pequeno. Os olhos estão próximos na imagem, então a medida diz 2 metros e a tela fica dentro do ônibus.'},
- {img:'assets/caderno/cena-2-passagem.mp4',poster:'assets/caderno/cena-2-passagem-poster.webp',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
- {img:'assets/caderno/cena-3-cidade.mp4',poster:'assets/caderno/cena-3-cidade-poster.webp',t:'A cidade',d:'1,4 m',sem:'O horizonte de Belo Horizonte escrito em texto. A cidade vira algo que se lê, como os letreiros da rua.',cam:'O MediaPipe recorta a silhueta do corpo e a coloca diante da cidade. Entra o baixo da BaianaSystem.'},
- {img:'assets/caderno/cena-4-corpo.mp4',poster:'assets/caderno/cena-4-corpo-poster.webp',t:'O corpo escrito',d:'1,0 m',sem:'“A cidade mora em mim”: o corpo vira o suporte do texto da cidade. A pessoa deixa de olhar e passa a fazer parte.',cam:'A máscara do corpo é preenchida pela frase, letra por letra, na mesma grade do resto da imagem.'},
- {img:'assets/caderno/cena-5-detalhe.mp4',poster:'assets/caderno/cena-5-detalhe-poster.webp',t:'A frase acende',d:'1,0 m',sem:'O destaque nasce do movimento. Quem se mexe escreve a frase no próprio corpo.',cam:'A diferença entre um quadro e outro mostra onde houve movimento, e é ali que as letras acendem.'}
+ {img:'assets/caderno/cena-1-onibus.mp4?v=0c8a089d',poster:'assets/caderno/cena-1-onibus-poster.webp?v=dcff5969',t:'O ônibus',d:'2,0 m',sem:'O ônibus é o lugar de onde a cidade é vista de passagem, de fora. A pessoa ainda é passageira.',cam:'O rosto aparece pequeno. Os olhos estão próximos na imagem, então a medida diz 2 metros e a tela fica dentro do ônibus.'},
+ {img:'assets/caderno/cena-2-passagem.mp4?v=36c88e1b',poster:'assets/caderno/cena-2-passagem-poster.webp?v=6c667fde',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
+ {img:'assets/caderno/cena-3-cidade.mp4?v=e2b3603e',poster:'assets/caderno/cena-3-cidade-poster.webp?v=6c667fde',t:'A cidade',d:'1,4 m',sem:'O horizonte de Belo Horizonte escrito em texto. A cidade vira algo que se lê, como os letreiros da rua.',cam:'O MediaPipe recorta a silhueta do corpo e a coloca diante da cidade. Entra o baixo da BaianaSystem.'},
+ {img:'assets/caderno/cena-4-corpo.mp4?v=4fcba150',poster:'assets/caderno/cena-4-corpo-poster.webp?v=e3864f8b',t:'O corpo escrito',d:'1,0 m',sem:'“A cidade mora em mim”: o corpo vira o suporte do texto da cidade. A pessoa deixa de olhar e passa a fazer parte.',cam:'A máscara do corpo é preenchida pela frase, letra por letra, na mesma grade do resto da imagem.'},
+ {img:'assets/caderno/cena-5-detalhe.mp4?v=750bda6b',poster:'assets/caderno/cena-5-detalhe-poster.webp?v=23c1a827',t:'A frase acende',d:'1,0 m',sem:'O destaque nasce do movimento. Quem se mexe escreve a frase no próprio corpo.',cam:'A diferença entre um quadro e outro mostra onde houve movimento, e é ali que as letras acendem.'}
 ];
 const stack=document.getElementById('stack'),sceneText=document.getElementById('scenetext'),sceneBar=document.getElementById('scenebar');
 stack.innerHTML=scenes.map((s,k)=>'<figure class="sc"><video muted loop playsinline preload="auto" src="'+s.img+'" poster="'+s.poster+'" aria-label="Cena '+(k+1)+': '+s.t+'"></video><span class="tag"><span>cena 0'+(k+1)+' · '+s.t.toLowerCase()+'</span><span>'+s.d+'</span></span></figure>').join('');
@@ -1032,7 +1092,7 @@ function paintScenes(){
  scs.forEach((el,j)=>{let depth=0;for(let m=j+1;m<n;m++)depth+=e[m];
   if(e[j]<1){el.style.transform='translate3d(0,'+((1-e[j])*112).toFixed(1)+'%,0)';el.style.opacity=e[j]>0?1:0;}
   else{el.style.transform='translate3d(0,'+(-depth*5).toFixed(2)+'%,'+(-depth*110).toFixed(1)+'px)';el.style.opacity=clamp(1-depth*.32).toFixed(3);}
-  el.style.zIndex=10+j;el.style.filter=depth>0?'grayscale('+Math.min(1,depth).toFixed(2)+')':'none';});
+  el.style.zIndex=10+j;});
  setSceneText(cur);
 }
 stack.addEventListener('click',()=>scrollToStep(document.getElementById('scenes'),Math.min(.98,(sceneK+1.2)/scenes.length)));
@@ -1052,7 +1112,7 @@ flip.addEventListener('pointerleave',()=>{tFX=tFY=0;paintFlip();});
 /* ---------- projeto: boneco anda com a rolagem ---------- */
 let walkK=reduce?1:0;
 // desenhos p5 só trabalham quando o palco deles está na tela
-const onStage=el=>{const st=el&&el.closest('.stage');return !st||st.style.visibility!=='hidden';};
+const onStage=el=>{const st=el&&el.closest('.stage');if(!st)return true;if(st.style.visibility==='hidden')return false;const r=st.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;};
 new p5(p=>{
  let W,H,t=0;
  function size(){const w=document.getElementById('distancia').clientWidth||600;W=w;H=Math.round(w*.48);}
@@ -1125,6 +1185,7 @@ function makeStory(o){
  S.step=dt=>{
   if(!on())return false;
   const fT=progressOf(sec)*chapters.length,diff=fT-S.f;
+  if(o.direct){if(diff===0&&S.init)return false;S.f=fT;S.init=true;return true;}
   if(!S.init||Math.abs(diff)>2.5){S.f=fT;S.init=true;return true;}
   if(Math.abs(diff)<.0005)return false;
   const v=Math.sign(diff)*Math.min(.5,Math.max(.06,Math.abs(diff)*1.6)); // post-its por segundo
@@ -1143,7 +1204,7 @@ function makeStory(o){
    note.style.width=size+'px';
    // estado de cada post-it: na pilha → sobe (0–.3) → lido → cai para o fim da página (.72–1)
    let rise=0,fall=0;
-   if(i<cur){rise=1;fall=1;}else if(i===cur){rise=ez(clamp(ph/.3));fall=ez(clamp((ph-.72)/.28));}
+   if(i<cur){rise=1;fall=1;}else if(i===cur){rise=ez(clamp((ph-.12)/.3));fall=ez(clamp((ph-.66)/.24));} // pausa antes de subir (0–.12) e depois de cair (.9–1)
    if(f>=n-.001&&i===n-1){rise=1;fall=1;}
    if(fall>=1)fell++;
    note.style.transform='translate3d('+sp.x.toFixed(1)+'px,'+sp.y.toFixed(1)+'px,0) rotate('+sp.r+'deg)';
@@ -1151,7 +1212,7 @@ function makeStory(o){
    const ch=card.offsetHeight,cw=card.offsetWidth;
    const sx=(zr.left+sp.x)-cr.left,sy=(zr.top+sp.y)-cr.top;
    const er=ez(rise);
-   let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-14)/ch);}
+   let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-48)/ch);}
    const tx=sx*(1-er)+(cw*(1-fit)/2)*er,ty=sy*(1-er)+(G.mob?up:Math.max(0,(zone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+fit*er;
    const drop=fall*(innerHeight+ch);
    card.style.transform='translate3d('+tx.toFixed(1)+'px,'+(ty+drop).toFixed(1)+'px,'+(Math.sin(er*Math.PI)*80).toFixed(1)+'px) rotate('+(sp.r*(1-er)).toFixed(2)+'deg) scale('+sc.toFixed(3)+') rotateX('+(-fall*35).toFixed(1)+'deg)';
@@ -1168,7 +1229,7 @@ function makeStory(o){
  S.paintEnd=()=>{
   if(!endsec.offsetParent)return;const G=grid();
   const zw=endpile.clientWidth,zh=endpile.clientHeight,bh=G.mob?40:48,w=Math.min(zw,G.w(4));
-  const est=endpile.closest('.stage');const enter=est&&est._e!=null?est._e:1;const count=reduce?chapters.length:S.fallen;
+  const est=endpile.closest('.stage');const enter=est&&est._e!=null?est._e:clamp((innerHeight-endsec.getBoundingClientRect().top)/(innerHeight*.7));const count=reduce?chapters.length:S.fallen;
   eblks.forEach((b,j)=>{b.style.setProperty('--bh',bh+'px');b.style.width=w+'px';
    const x=(zw-w)/2+(hash(j*3+1)-.5)*Math.min(28,zw-w),y=zh-(j+1)*bh;
    const a=reduce?1:ez(clamp(enter*(count+1.2)-j));
@@ -1177,7 +1238,7 @@ function makeStory(o){
   endCount.textContent=count?count+' de '+chapters.length+' post-its caíram da história.':'Os post-its aparecem aqui quando caem da pilha lá em cima.';
  };
  /* a rolagem para em cada post-it: quando a pessoa solta, a página desliza até o post-it mais próximo aberto para leitura */
- S.snap=()=>{if(on())snapSec(sec,chapters.length);};
+ S.snap=()=>{if(on()&&!o.direct)snapSec(sec,chapters.length);};
  stories.push(S);return S;
 }
 const PC=['#fff3b0','#ffd9c7','#d9f0e4','#e4dcff','#fde7a8','#d6ecf5','#ffd0dc'];
@@ -1185,18 +1246,18 @@ const PC=['#fff3b0','#ffd9c7','#d9f0e4','#e4dcff','#fde7a8','#d6ecf5','#ffd0dc']
 // funciona para qualquer quantidade: depois do 8º, os lugares se repetem com um pequeno deslocamento.
 const SPOT=[[.5,.5,-3],[.1,.12,4],[.9,.18,-5],[.22,.86,3],[.82,.9,-2],[.55,.04,5],[.0,.55,-4],[1,.6,2]];
 function spot(i,zw,zh,size){const [fx,fy,r]=SPOT[i%SPOT.length],k=Math.floor(i/SPOT.length);return {x:fx*(zw-size)+k*10,y:fy*(zh-size)+k*10,r};}
-const S1=makeStory({view:'uma-viagem',chapters,sec:'story',pile:'pilezone',cards:'cardzone',bar:'storybar',count:'storycount',endsec:'endsec',endpile:'endpile',endcount:'endcount'});
+const S1=makeStory({direct:true,view:'uma-viagem',chapters,sec:'story',pile:'pilezone',cards:'cardzone',bar:'storybar',count:'storycount',endsec:'endsec',endpile:'endpile',endcount:'endcount'});
 window.__storyF=()=>S1.f;
 /* ---------- projeto 02 · Moov&Go ---------- */
 const mgChapters=[
  {k:'Contexto',t:'Um endereço, três negócios.',p:'A Moov&Go, em Curitiba, reúne fisioterapia e recovery, um salão rápido (o Fast Beauty) e uma cozinha de smoothies e lanches saudáveis. A identidade visual já existia. Eu entrei para cuidar do perfil nas redes e da comunicação dos eventos.',hand:'fisio + beleza + comida = wellness.'},
  {k:'Desafio',t:'Três públicos, uma conversa.',p:'Quem procura fisioterapia nem sempre pensa em salão, e quem pede um smoothie nem sempre pensa em recovery. O desafio era falar dos três sem parecer três lojas dividindo um perfil, e vender tudo junto para quem passa pela região com pouco tempo.',hand:'pouco tempo, três motivos para entrar.'},
  {k:'Decisão 01 · cor',t:'Uma cor para cada mercado.',p:'Verde para fisio e recovery, vermelho para o Fast Beauty, magenta para a comida. A cor diz do que o post fala antes da leitura, e as três lado a lado são a própria Moov&Go.',hand:'a cor avisa antes do texto.',svg:'<svg viewBox="0 0 260 40" aria-hidden="true"><rect x="0" y="8" width="80" height="24" fill="#94c943"/><rect x="88" y="8" width="80" height="24" fill="#c1272d"/><rect x="176" y="8" width="80" height="24" fill="#e3036e"/></svg>'},
- {k:'Decisão 02 · tempo',t:'Vender tempo, não serviço.',p:'Em vez de anunciar cada serviço sozinho, a comunicação vende o encaixe na rotina: blocos curtos que, somados, viram um ritual de 1h30, com corpo, visual e nutrição no mesmo lugar e sem deslocamento.',hand:'08:30 → 10:00, tudo resolvido.',img:'assets/caderno/moov-car-001.webp',alt:'Primeiro quadro do carrossel: tudo o que você resolve aqui em 1h30'},
- {k:'Decisão 03 · a rua',t:'Levar a Moov para fora.',p:'Quem passa na calçada precisa de um motivo para entrar. As datas viraram ativações: inauguração com Smoothie Day, CarnaRun no carnaval, Yoga para Mulheres, Semana do Consumidor e Dia Mundial da Saúde, com vouchers, placas e flyer no ponto.',hand:'cada data, um convite.',img:'assets/caderno/moov-carnarun-3.webp',alt:'Post da Moov&Go no CarnaRun'},
+ {k:'Decisão 02 · tempo',t:'Vender tempo, não serviço.',p:'Em vez de anunciar cada serviço sozinho, a comunicação vende o encaixe na rotina: blocos curtos que, somados, viram um ritual de 1h30, com corpo, visual e nutrição no mesmo lugar e sem deslocamento.',hand:'08:30 → 10:00, tudo resolvido.',img:'assets/caderno/moov-car-001.webp?v=4b6ba8b9',alt:'Primeiro quadro do carrossel: tudo o que você resolve aqui em 1h30'},
+ {k:'Decisão 03 · a rua',t:'Levar a Moov para fora.',p:'Quem passa na calçada precisa de um motivo para entrar. As datas viraram ativações: inauguração com Smoothie Day, CarnaRun no carnaval, Yoga para Mulheres, Semana do Consumidor e Dia Mundial da Saúde, com vouchers, placas e flyer no ponto.',hand:'cada data, um convite.',img:'assets/caderno/moov-carnarun-3.webp?v=5ad57ba7',alt:'Post da Moov&Go no CarnaRun'},
  {k:'O que eu fiz',t:'Perfil e eventos, de janeiro a abril.',p:'Posts, carrosséis, capas de reels e de destaques no Instagram, e as peças das ativações: save the date, cartazes, vouchers, placas de calçada, flyer e wide banner. Sem números de resultado para mostrar aqui; o que fica é o sistema.',hand:'redes e eventos: Pedro.fm. identidade: já existia.'}
 ];
-const S2=makeStory({view:'moov-go',chapters:mgChapters,sec:'mgstory',pile:'mgpile',cards:'mgcards',bar:'mgbar',count:'mgcount',endsec:'mgendsec',endpile:'mgendpile',endcount:'mgendcount'});
+const S2=makeStory({direct:true,view:'moov-go',chapters:mgChapters,sec:'mgstory',pile:'mgpile',cards:'mgcards',bar:'mgbar',count:'mgcount',endsec:'mgendsec',endpile:'mgendpile',endcount:'mgendcount'});
 window.__storyF2=()=>S2.f;
 
 // abertura: o vídeo toca sem som; o botão liga o som
@@ -1207,36 +1268,37 @@ function moovRoute(){if(current!=='moov-go'){mgFilm.pause();mgSetSound(false);}e
 
 // o ritual: o carrossel passa quadro a quadro e a linha do tempo de 1h30 enche com as cores dos três mercados
 const mgCar=document.getElementById('mgcar'),N_CAR=6;
-mgCar.innerHTML=Array.from({length:N_CAR},(_,i)=>'<figure><img src="assets/caderno/moov-car-00'+(i+1)+'.webp" alt=""></figure>').join('')+'<div class="dots">'+'<i></i>'.repeat(N_CAR)+'</div>';
+mgCar.innerHTML=Array.from({length:N_CAR},(_,i)=>'<figure><img src="assets/caderno/moov-car-00'+(i+1)+'.webp?v=7f3f0559" alt=""></figure>').join('')+'<div class="dots">'+'<i></i>'.repeat(N_CAR)+'</div>';
 const mgSlides=[...mgCar.querySelectorAll('figure')],mgDots=[...mgCar.querySelectorAll('.dots i')];
 const mgSegs=[...document.querySelectorAll('#mgtime .mg-bar i')],mgLegs=[...document.querySelectorAll('#mgtime .mg-legs span')],mgDot=document.getElementById('mgdot');
-let mgK=-1,mgT=0;
+let mgF=-1;
 function paintRitual(){
  const sec=document.getElementById('mgritual');if(!sec.offsetParent)return;
- const p=reduce?0:progressOf(sec),goal=Math.min(N_CAR-1,Math.floor(p*N_CAR*.999)),now=performance.now();
- let k=mgK<0?goal:mgK;if(goal!==k&&now-mgT>900)k+=Math.sign(goal-k);
- if(k!==mgK){mgK=k;mgT=now; // troca de quadro com calma (transição de 1,1 s no CSS), como passar o dedo no carrossel
-  mgSlides.forEach((f,i)=>{const d=i-k;f.style.opacity=d<0||d>2?0:1;f.style.zIndex=20-Math.abs(d);
-   f.style.transform=d<0?'translateX(-70%) rotate(-8deg)':'translate('+(d*14)+'px,'+(d*10)+'px) rotate('+(d*2.5)+'deg) scale('+(1-d*.04)+')';});
-  mgDots.forEach((el,i)=>el.classList.toggle('on',i===k));
-  // quadros 2 a 4 = os três mercados; 5 e 6 = ritual completo
-  mgSegs.forEach((s,i)=>s.style.setProperty('--f',k>i+1?1:k===i+1?.55:0));
-  mgLegs.forEach((s,i)=>s.classList.toggle('on',k===i+1||k>=4));
-  mgDot.style.left=(k<=0?0:k>=4?100:(k-1+.5)/3*100)+'%';
- }
+ // f vai de 0 a 5 junto com a rolagem: o quadro de cima sai pela esquerda na mesma medida em que se rola
+ const f=reduce?0:clamp((progressOf(sec)-.06)/.82)*(N_CAR-1);
+ if(Math.abs(f-mgF)<.0005)return;mgF=f;const k=Math.round(f);
+ mgSlides.forEach((el,i)=>{const d=i-f;
+  if(d<0){const a=Math.min(1,-d);el.style.transform='translateX('+(-a*75).toFixed(2)+'%) rotate('+(-a*9).toFixed(2)+'deg)';el.style.opacity=(1-a).toFixed(3);}
+  else{el.style.transform='translate('+(d*14).toFixed(1)+'px,'+(d*10).toFixed(1)+'px) rotate('+(d*2.5).toFixed(2)+'deg) scale('+(1-d*.04).toFixed(4)+')';el.style.opacity=d>2.6?0:Math.min(1,2.6-d).toFixed(3);}
+  el.style.zIndex=20-i;});
+ mgDots.forEach((el,i)=>el.classList.toggle('on',i===k));
+ // quadros 2 a 4 = os três mercados; 5 e 6 = ritual completo. A linha enche junto com a rolagem.
+ mgSegs.forEach((s,i)=>s.style.setProperty('--f',clamp(f-(i+.5)).toFixed(3)));
+ mgLegs.forEach((s,i)=>s.classList.toggle('on',k===i+1||k>=4));
+ mgDot.style.left=(clamp((f-.5)/3)*100).toFixed(2)+'%';
 }
 
 // agenda: as ativações passam da direita para a esquerda; a do meio da tela fica em destaque
 const mgEvents=[
- ['29 jan','save the date','assets/caderno/moov-save-the-date.webp','Save the date da inauguração, 7 de fevereiro'],
- ['3 fev','smoothie day','assets/caderno/moov-smoothie-day.webp','Smoothie Day na inauguração'],
- ['12 fev','carnarun','assets/caderno/moov-carnarun-3.webp','A Moov&Go estará presente no CarnaRun, de 14 a 17 de fevereiro'],
- ['18 fev','voucher recovery','assets/caderno/moov-voucher-recovery.webp','Voucher de recovery completo'],
- ['6 mar','yoga para mulheres','assets/caderno/moov-yoga.webp','Post Yoga para Mulheres'],
- ['11 mar','protocolos de recovery','assets/caderno/moov-recovery-1.webp','Post Protocolos de Recovery Moov'],
- ['17 mar','is coming','assets/caderno/moov-is-coming.webp','Post: algo grande está chegando, com um copo gigante de smoothie andando'],
- ['22 mar','semana do consumidor','assets/caderno/moov-consumidor.webp','Ofertas da Semana do Consumidor'],
- ['7 abr','dia mundial da saúde','assets/caderno/moov-dia-saude.webp','Post do Dia Mundial da Saúde']
+ ['29 jan','save the date','assets/caderno/moov-save-the-date.webp?v=c8b65b3e','Save the date da inauguração, 7 de fevereiro'],
+ ['3 fev','smoothie day','assets/caderno/moov-smoothie-day.webp?v=9042c97a','Smoothie Day na inauguração'],
+ ['12 fev','carnarun','assets/caderno/moov-carnarun-3.webp?v=5ad57ba7','A Moov&Go estará presente no CarnaRun, de 14 a 17 de fevereiro'],
+ ['18 fev','voucher recovery','assets/caderno/moov-voucher-recovery.webp?v=300713c3','Voucher de recovery completo'],
+ ['6 mar','yoga para mulheres','assets/caderno/moov-yoga.webp?v=d13c962d','Post Yoga para Mulheres'],
+ ['11 mar','protocolos de recovery','assets/caderno/moov-recovery-1.webp?v=f1428dc2','Post Protocolos de Recovery Moov'],
+ ['17 mar','is coming','assets/caderno/moov-is-coming.webp?v=3604a876','Post: algo grande está chegando, com um copo gigante de smoothie andando'],
+ ['22 mar','semana do consumidor','assets/caderno/moov-consumidor.webp?v=dc9bdff9','Ofertas da Semana do Consumidor'],
+ ['7 abr','dia mundial da saúde','assets/caderno/moov-dia-saude.webp?v=80207388','Post do Dia Mundial da Saúde']
 ];
 const mgTrack=document.getElementById('mgtrack'),mgAgNote=document.getElementById('mgagnote').querySelector('.swap');
 mgTrack.innerHTML=mgEvents.map(e=>'<figure><img src="'+e[2]+'" alt="'+e[3]+'"><figcaption><b>'+e[0]+'</b><span>'+e[1]+'</span></figcaption></figure>').join('');
@@ -1245,7 +1307,7 @@ let mgX=null;
 function paintAgenda(dt){
  const sec=document.getElementById('mgagenda');if(!sec.offsetParent||reduce)return;
  const p=clamp((progressOf(sec)-.05)/.9),run=Math.max(0,mgTrack.scrollWidth-innerWidth),goal=-p*run;
- if(mgX===null||Math.abs(goal-mgX)>innerWidth*3)mgX=goal;else{const v=Math.min(Math.abs(goal-mgX),(dt||16)*1.1); /* até ~1100 px/s */ mgX+=Math.sign(goal-mgX)*v;}
+ if(goal===mgX)return;mgX=goal; // anda exatamente com a rolagem
  mgTrack.style.transform='translate3d('+mgX.toFixed(1)+'px,0,0)';
  const mid=innerWidth/2;let best=0,bd=1e9;mgItems.forEach((f,i)=>{const r=f.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});
  if(best!==mgOn){mgOn=best;mgItems.forEach((f,i)=>f.classList.toggle('on',i===best));
@@ -1360,7 +1422,7 @@ function paintVirar(){document.querySelectorAll('.view:not([hidden]) .virar').fo
 /* ---------- rolagem ---------- */
 let dirty=true;
 function onScroll(){
- paintReveal(); // primeiro o palco lateral: as outras partes leem em que ponto da chegada cada palco está
+ paintFlowPins();paintReveal(); // primeiro o palco lateral: as outras partes leem em que ponto da chegada cada palco está
  if(current==='capa'&&!reduce)bookP=progressOf(document.getElementById('book'));
  paintVirar();
  if(current==='uma-viagem'){if(!reduce)walkK=clamp((progressOf(document.getElementById('walk'))-.08)/.84);paintFly();paintScenes();paintFlip();}
@@ -1368,13 +1430,13 @@ function onScroll(){
  stories.forEach(S=>S.paint());
  paintSteps();
 }
-addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(()=>{if(performance.now()<snapping)return;stories.forEach(S=>S.snap());if(current==='moov-go'&&!reduce)snapSec(document.getElementById('mgritual'),N_CAR);},320);},{passive:true});
+addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(()=>{if(performance.now()<snapping)return;stories.forEach(S=>S.snap());},320);},{passive:true});
 let snapT=0;
 addEventListener('resize',()=>{dirty=true;});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;
  // desliza com constante de tempo de 380 ms (mais calmo); saltos grandes (links, menu) não se arrastam pela página inteira
- if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/260));
+ if(reduce||isFlow()||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/260));
  if(dirty||Math.abs(d)>=.5){dirty=false;stories.forEach(S=>S.step(dt));onScroll();}else stories.forEach(S=>{if(S.step(dt))S.paint();});if(current==='moov-go')paintMoov(dt);requestAnimationFrame(loop);}
 setupPanels();layoutPanels();addEventListener('resize',()=>{layoutPanels();});
 route();

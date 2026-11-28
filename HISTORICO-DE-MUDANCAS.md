@@ -23,6 +23,20 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Rolagem presa ao dedo nos projetos
+
+- Problema relatado: a rolagem "travava e parava tudo". A página segurava a rolagem, suavizava com atraso, limitava a velocidade dos post-its, do carrossel e da agenda e puxava a página sozinha até o próximo post-it. Isso é scrolljacking (Nielsen Norman Group).
+- Pesquisa e plano: doc "Rolagem fluida no pedrofm.com" (NN/g, Chrome, Mozilla, WebKit, Motion, Cloudflare).
+- Uma viagem e Moov&Go agora usam a classe `flow`. Cada parte fica presa na tela (`position: sticky`) e a próxima é puxada por cima dela (margem negativa). Na troca, as colunas saem pela esquerda e as da próxima chegam pela direita. A segunda coluna anda 1,7 vez mais. Isso roda em CSS (`animation-timeline`), fora do JavaScript; no Firefox os blocos só aparecem.
+- Tudo anda na mesma medida da rolagem e para quando ela para: sem suavização, sem limite de velocidade, sem puxão automático. O carrossel, as cenas, a foto que gira e os post-its só começam depois da entrada lateral (`progressOf`).
+- Post-its: cerca de 140 vh por post-it, com pausa antes de subir e depois de cair.
+- Moov&Go: carrossel menor e alinhado com o título. Post-it aberto sempre na frente da pilha no celular.
+- Cenas sem filtro de cinza (pesava no vídeo). Desenhos p5 só trabalham quando a parte está na tela.
+- Topo: "Pedro." e o símbolo fm. Novo favicon.svg (fm com a onda).
+- Sobre: sai "Ferramentas", entra "Também: criações e inovações para a web". Contato com oi@pedrofm.com e link "ir para o formulário". Formulário ganhou a opção "outra ideia".
+- Cache: `_headers` mantém a página sempre conferida e guarda assets/ e vendor/ por 1 ano. Cada mídia tem `?v=<impressão digital>` no endereço, então uma troca de arquivo chega na hora.
+- Teste: rolagem pela página inteira no computador e no celular, 2 projetos. Em 256 paradas, nada se mexeu depois de parar e a página nunca andou sozinha. Nenhum quadro passou de 16,7 ms. Sem erros.
+
 ## 28/11/2026 — Navegação mais leve
 
 - Problema relatado: a navegação ainda parecia estranha, com piscadas e travadas.

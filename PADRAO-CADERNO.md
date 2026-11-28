@@ -15,10 +15,10 @@ Uma viagem (projeto 01) é o modelo. Todo projeto novo segue este padrão para a
 
 ## Movimento
 
-- A página não rola de verdade: cada parte é um palco parado. A rolagem transforma o que está dentro dele.
-- Trocas são transformações, não arrastos: texto é escrito e apagado, imagem se aproxima, gira e volta.
-- Trocas calmas: cerca de 1,1 s por bloco, rolagem suavizada em 600 ms. Blocos entram e saem em tempos diferentes.
-- O título da parte fica escrito na margem vertical. Os pontos do fundo viram onda durante a troca.
+- Projetos usam a classe `flow` na view: a tela parece parada (partes presas com sticky) e os elementos surgem pela direita e saem pela esquerda.
+- TUDO anda na medida da rolagem e para quando ela para: sem transição por cima, sem suavização, sem limite de velocidade, sem puxar a página sozinho.
+- Animar só translate, rotate, scale e opacity. Sem filtros e sombras pesadas em coisas que se mexem.
+- O título da parte fica escrito na margem vertical.
 - Títulos podem ter uma palavra em outra letra (classe hand-em). Textos podem ficar um pouco fora do eixo.
 - prefers-reduced-motion desliga as animações.
 
