@@ -330,7 +330,7 @@ body.show-grid .fig,body.show-grid .card,body.show-grid .note,body.show-grid h1,
 body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 #pontos{position:fixed;inset:0;z-index:0;pointer-events:none}
 #pontos canvas{width:100%!important;height:100%!important}
-.sidelabel{position:fixed;left:max(2px,calc(var(--gl) - 60px));top:calc(var(--hh) + 32px);z-index:6;writing-mode:vertical-rl;font:600 11px/1 var(--f-mono);letter-spacing:.24em;text-transform:uppercase;color:var(--violet);
+.sidelabel{position:fixed;left:max(4px,calc(var(--gl) - 52px));top:calc(var(--hh) + 32px);z-index:6;writing-mode:vertical-rl;font:600 11px/1 var(--f-mono);letter-spacing:.24em;text-transform:uppercase;color:var(--violet);
  max-height:calc(100vh - var(--hh) - 80px);overflow:hidden;white-space:nowrap;pointer-events:none;clip-path:inset(0 0 0 0);transition:clip-path .5s cubic-bezier(.6,0,.3,1)}
 .sidelabel.erase{clip-path:inset(100% 0 0 0)}
 .sidelabel.write{clip-path:inset(0 0 100% 0);transition:none}
@@ -539,7 +539,7 @@ const hash=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)
 
 /* ---------- grade única: as mesmas medidas no CSS e no JS ---------- */
 function grid(){const vw=document.documentElement.clientWidth,mob=vw<=900,cols=mob?4:12,gut=16;
- const off=Math.max(0,(vw-1240)/2),L=mob?36:off+88,R=mob?16:off+40;const cw=(vw-L-R-gut*(cols-1))/cols;
+ const off=Math.max(0,(vw-1440)/2),L=mob?36:off+(vw<1500?64:80),R=mob?16:off+40;const cw=(vw-L-R-gut*(cols-1))/cols;
  return {vw,cols,gut,cw,L,R,mob,x:c=>L+(c-1)*(cw+gut),w:n=>n*cw+(n-1)*gut,row:y=>Math.round(y/24)*24};}
 function syncGrid(){const G=grid(),r=document.documentElement.style;r.setProperty('--gl',G.L+'px');r.setProperty('--gr',G.R+'px');r.setProperty('--cols',G.cols);
  document.querySelector('.gridlay .lbl').textContent='grade de '+G.cols+' colunas, linha de base de 24 px';}
@@ -770,10 +770,12 @@ new p5(p=>{
  p.draw=()=>{
   if(current!=='capa')return;
   p.clear();t+=.012;if(!dragging){dragX*=.95;dragY*=.95;}
+  // lente mais fechada e câmera mais longe: a folha que vira não cresce para fora do quadro
+  {const fov=Math.PI/5.5,dist=(H/2)/Math.tan(fov/2);p.perspective(fov,W/H,dist*.1,dist*6);p.camera(0,0,dist,0,0,0,0,1,0);}
   vel+=((bookP-lastP)*60-vel)*.08;lastP=bookP;
   const f=bookP*(N_FLIP+.4),open=clamp(f);
   // o caderno aberto (duas páginas) sempre cabe inteiro na área dele
-  const unit=Math.min(W/2.12,H/1.36),pw=unit*.98,ph=pw*4/3;
+  const unit=Math.min(W/2.2,H/1.42),pw=unit*.98,ph=pw*4/3;
   const tilt=grid().mob?.06:.3;
   p.push();
   p.rotateX(tilt+dragY+tiltX*.05+(reduce?0:clamp(vel,-1,1)*.15));p.rotateY(tiltY*.08+dragX+(reduce?0:Math.sin(t*.7)*.02));

@@ -23,6 +23,12 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Caderno em notebooks de 14 polegadas
+
+- Margem lateral menor entre 1280 e 1536 px: a área do conteúdo vai até 1440 px (antes 1240) e a margem esquerda caiu de 88 para 64 px. O nome do projeto na margem fica mais perto do conteúdo.
+- Caderno 3D da capa: lente mais fechada e câmera mais longe. A folha que vira não aumenta mais para fora do quadro e nada fica cortado ao virar ou arrastar.
+- Verificado em 1280×720, 1366×768 e 1536×864, e no teste completo no computador e no celular.
+
 ## 28/11/2026 — Ajustes do caderno no ar
 
 - As cinco cenas de Uma viagem agora usam os GIFs prontos do projeto (convertidos para WebP animado, mais leve): ônibus, passagem, cidade, corpo escrito e frase. As imagens da passagem e da cidade estavam trocadas.
