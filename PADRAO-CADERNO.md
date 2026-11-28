@@ -1,0 +1,42 @@
+# Padrão do caderno de ondas — como fazer a página de um projeto
+
+A identidade do site é um caderno de anotações de estudos de ondas sonoras (o que as ondas causam, não músicas).
+Uma viagem (projeto 01) é o modelo. Todo projeto novo segue este padrão para a navegação continuar igual.
+
+## Regras fixas
+
+- Fundo de papel quadriculado claro. Tinta quase preta. Roxo #6a4bc4 só em detalhes (linhas, palavra destacada, links).
+- Sem som de fundo. Vídeo do projeto começa sem som e tem botão para ligar.
+- Escrever "projeto", nunca "estudo".
+- Ícone fm sempre legível: letras f e m cortadas por uma onda que muda por projeto.
+- Menu de post-its com o nome completo de cada projeto. Cursor de lápis em links; borracha no fundo.
+- Formulário de contato em todas as páginas (FormSubmit, oi@pedrofm.com).
+- Grade única de 12 colunas (4 no celular), calha de 16 px, linha de base de 24 px. O botão "Ver a grade" mostra essa grade.
+
+## Movimento
+
+- A página não rola de verdade: cada parte é um palco parado. A rolagem transforma o que está dentro dele.
+- Trocas são transformações, não arrastos: texto é escrito e apagado, imagem se aproxima, gira e volta.
+- Trocas calmas: cerca de 1,1 s por bloco, rolagem suavizada em 600 ms. Blocos entram e saem em tempos diferentes.
+- O título da parte fica escrito na margem vertical. Os pontos do fundo viram onda durante a troca.
+- Títulos podem ter uma palavra em outra letra (classe hand-em). Textos podem ficar um pouco fora do eixo.
+- prefers-reduced-motion desliga as animações.
+
+## Ordem das partes de um projeto
+
+1. Abertura: vídeo grande no centro, que vai para a esquerda com texto à direita e depois para a direita com notas à esquerda.
+2. Cenas do projeto (pilha de cartões, clique avança).
+3. Uma figura que gira em 3D (frente e verso).
+4. Uma interação p5.js ligada ao tema do projeto (em Uma viagem: andar e ouvir pela distância).
+5. A história: post-its vistos de cima, colados e sobrepostos. O de cima sai, é lido e cai.
+6. Formulário de contato.
+7. A pilha lateral, só com os post-its que caíram.
+8. Virar a página: uma folha gira como num livro e mostra o começo do próximo projeto.
+
+O número de post-its muda por projeto; a interação é a mesma.
+
+## Onde mexer
+
+Tudo está em `index.html`: cada projeto é uma `<section class="view" data-view="id">`.
+Mídia fica em `assets/caderno/`. p5.js 1.9.4 fica em `vendor/p5-1.9.4/`.
+Os arquivos antigos (app.js, conteudo.js e os demais) não são mais carregados pela página inicial, mas continuam no repositório como referência.

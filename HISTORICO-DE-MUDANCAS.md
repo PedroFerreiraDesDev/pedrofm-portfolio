@@ -23,6 +23,24 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Nova identidade: caderno de ondas
+
+### O que mudou
+
+- `index.html` agora é o caderno de ondas (versão 14 do protótipo aprovado): capa com caderno 3D, página Uma viagem e página Sobre.
+- p5.js 1.9.4 passou a ser servido pelo próprio site (`vendor/p5-1.9.4/`). Vídeo e imagens de Uma viagem estão em `assets/caderno/`.
+- O formulário continua indo para o mesmo endereço do FormSubmit (envio em segundo plano, honeypot, aviso de falha sem apagar os campos). O e-mail traz a página de origem.
+- Endereços antigos como `#projeto/uma-viagem` são levados para a página nova.
+- O padrão para os próximos projetos está em `PADRAO-CADERNO.md`.
+
+### O que saiu
+
+A página inicial deixou de carregar app.js, conteudo.js, render-conteudo.js e os outros scripts da versão anterior. Os arquivos continuam no repositório como referência. Os testes da pasta `tests/` se referem à versão anterior.
+
+### Como foi verificado
+
+Teste automatizado no computador (1440 px) e no celular (390 px): 11 verificações de clique, envio simulado do formulário e redirecionamento do link antigo; sem erros no console e sem rolagem horizontal. O envio real pelo FormSubmit precisa ser conferido no site publicado.
+
 ## 13/10/2026 — Ativação do formulário e atualização sem limpeza recorrente de cache
 
 ### Problema
