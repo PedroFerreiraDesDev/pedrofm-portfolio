@@ -23,6 +23,18 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Projetos 04 Laura Figueredo e 05 Seven Glow
+
+- Pedido: duas páginas de identidade visual. Na Seven Glow, uma interação: cada pessoa chega por um caminho diferente e todos fecham no mesmo símbolo.
+- Laura Figueredo (`data-view="laura-figueredo"`): o símbolo se monta com a rolagem em três partes (ondas = presença, árvore = desenvolvimento, casa = sustentação), desenhadas em vetor a partir do SIMBOLO.pdf. Depois vêm as cores em forma de folha, sete aplicações (`#lfdeck`), seis post-its, formulário, pilha e folha que vira para a Seven Glow.
+- Seven Glow (`data-view="seven-glow"`): no anel (`#sgring`), a pessoa toca os sete pilares na ordem em que chegaria à clínica. Cada ordem desenha uma figura diferente (são 5.040 ordens). No sétimo ponto a figura gira e some, e o símbolo aprovado (três círculos entrelaçados num círculo maior) se desenha no lugar. O botão "chegar de outro jeito" recomeça.
+- O símbolo da Seven Glow foi vetorizado a partir do arquivo "Artboard 1v2.png". A primeira versão usava a espiral da proposta não aprovada e foi trocada a pedido do Pedro. As cores foram tiradas das peças aprovadas.
+- Novo `makeDeck(secId, deckId)`: pilha de cartões que sai um a um na medida da rolagem, usada nas construções e aplicações das duas páginas.
+- Moov&Go agora vira a página para Laura Figueredo, e Seven Glow vira para Sobre. O caderno da capa ganhou as páginas 04 e 05.
+- Mídia nova em `assets/caderno/laura-*.webp` e `seven-*.webp` (cerca de 1,2 MB). A recepção e os cartazes da Seven Glow vieram de imagens em resolução menor.
+- Fontes novas no link do Google Fonts: DM Serif Display (Laura) e Cormorant Garamond (nomes da paleta e do anel).
+- Verificado no computador (1440×900) e no celular (390×664): rolagem das duas páginas, anel com sete toques, símbolo da Laura e folhas que viram, sem erros.
+
 ## 28/11/2026 — Topo: "PEDRO.FM" antes do símbolo
 
 - Pedido: voltar ao estilo anterior do topo (PEDRO.FM em letra mono, maiúscula e cinza), mas com o nome antes do símbolo fm.
