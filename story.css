@@ -33,9 +33,11 @@
 .map-node:nth-child(2n){--paper-angle:7deg}
 @media(prefers-reduced-motion:reduce){.map-node{transform:translate3d(calc(var(--entry-x) * var(--outside)),calc(var(--entry-y) * var(--outside)),0)}}
 
-/* Capa com imagem animada (campo cover em conteudo.js) */
-.card.has-cover{overflow:hidden;background-color:#050505!important}.card.has-cover .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}.card.has-cover .card-face{position:relative;z-index:2}.card.has-cover .cover-word{text-shadow:0 2px 24px #000c}
-.slide.has-cover .cover-image{position:absolute;z-index:3;right:5%;top:56%;width:min(44vw,720px);height:auto;aspect-ratio:16/9;object-fit:cover;background:#050505;transform:translateY(-50%) rotate(-2deg);box-shadow:0 30px 80px #0006;pointer-events:none;animation:none}
-.slide.has-cover .slot,.slide.has-cover .cover-word{position:relative;z-index:2}
-@media(max-width:700px){.slide.has-cover .cover-image{right:auto;left:7%;top:auto;bottom:22%;width:86vw;transform:rotate(-2deg)}}
+/* Capa animada (campo cover): a propria animacao e a capa, tingida pela cor do projeto */
+.slide.has-cover,.card.has-cover{overflow:hidden;isolation:isolate}
+.slide.has-cover .cover-image,.card.has-cover .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;animation:none}
+.slide.has-cover .cover-word,.card.has-cover .cover-word{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slide.has-cover .slot,.card.has-cover .card-face{position:relative;z-index:2}
+/* Pagina do projeto na cor da capa (campo tinted) */
+.experience-flow.is-tinted{background:var(--project-color)}
 .story-youtube iframe{display:block;width:100%;height:auto;aspect-ratio:var(--image-ratio,16/9);border:0;background:#000}

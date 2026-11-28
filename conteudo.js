@@ -2,13 +2,14 @@
 const portfolioData = {
   "projects": [
     {
-      "id": "onibus-tipografico",
+      "id": "uma-viagem",
       "summary": "Instalação interativa: letras formam um ônibus, BH passa pela janela e o público vira texto.",
-      "word": "ÔNIBUS\nTIPO\nGRÁFICO.",
-      "title": "Ônibus Tipográfico",
+      "word": "UMA\nVIAGEM.",
+      "title": "Uma viagem",
       "category": "INSTALAÇÃO INTERATIVA",
       "color": "#e8c872",
       "cover": "assets/onibus-capa.gif",
+      "tinted": true,
       "lens": "A cidade escrita no corpo",
       "provisional": false,
       "metadata": [
