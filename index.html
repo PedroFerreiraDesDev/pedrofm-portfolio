@@ -157,7 +157,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .scenes{height:560vh}
 .stack{position:relative;aspect-ratio:16/10.4;perspective:1600px;perspective-origin:50% 0;clip-path:inset(-40% -12% -4px -12%)}
 .sc{position:absolute;inset:0;margin:0;background:var(--sheet);padding:10px 10px 34px;box-shadow:0 18px 30px -20px rgba(29,35,33,.8);transform-origin:50% 0;will-change:transform,opacity}
-.sc img{width:100%;height:100%;object-fit:cover;background:#000}
+.sc img{width:100%;height:100%;object-fit:contain;background:#000}
 .sc .tag{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;font:400 12px var(--f-mono);color:var(--ink-soft)}
 .scene-text{position:relative;min-height:360px}
 .scene-text .body{position:absolute;inset:0 0 auto 0}
@@ -372,7 +372,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 <header class="top g">
  <a class="brand" href="#capa" aria-label="Pedro.fm, voltar ao caderno"><canvas id="brandmark" width="152" height="64" aria-hidden="true"></canvas><span>Pedro.fm</span></a>
  <nav class="postits" id="postits" aria-label="Páginas do caderno"></nav>
- <button type="button" class="eye" id="eye" aria-pressed="false" title="Mostrar a grade"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7 C6 0,18 0,23 7 C18 14,6 14,1 7Z"/><circle cx="12" cy="7" r="3"/></svg><span>Ver a grade</span></button>
+ 
 </header>
 
 <!-- ================= CAPA ================= -->
@@ -428,7 +428,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
     <div class="c1-7"><p class="eyebrow">Fig. 3 · role e a foto gira</p>
      <div class="flip" id="flip" role="button" tabindex="0" aria-label="Girar a foto e ver o vídeo da interação">
       <div class="flip-inner">
-       <div class="flip-face"><img alt="Interior de ônibus desenhado com letras, como a tela aparece de longe" src="assets/caderno/cena-1-onibus.webp"><div class="figcap"><span><b>Fig. 3</b> a tela vista de longe · 2,0 m</span><span>role ↓</span></div></div>
+       <div class="flip-face"><img alt="Interior de ônibus desenhado com letras, como a tela aparece de longe" src="assets/caderno/viagem-poster.webp"><div class="figcap"><span><b>Fig. 3</b> a tela vista de longe · 2,0 m</span><span>role ↓</span></div></div>
        <div class="flip-face flip-back"><div class="vl" id="vletras" role="img" aria-label="O vídeo da interação redesenhado com as letras da frase A cidade mora em mim"></div><video class="vsrc" muted loop playsinline preload="auto" aria-hidden="true"><source src="assets/caderno/interacao.mp4" type="video/mp4"></video><div class="figcap"><span><b>Fig. 3′</b> quando a pessoa chega perto · 1,0 m</span><span>o vídeo refeito em letras · Video Capture, p5.js</span></div></div>
       </div>
      </div>
@@ -465,7 +465,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
     <div class="story-head"><p class="eyebrow">A história do projeto · role: o post-it de cima sai da pilha, é lido e cai para o fim da página</p><h2 data-rl>O que a câmera vê, <em>e por quê.</em></h2></div>
     <div class="pilezone" id="pilezone" aria-hidden="true"></div>
     <div class="cardzone" id="cardzone" aria-live="polite"></div>
-    <div class="story-foot"><span class="count" id="storycount"></span><span class="stepbar" id="storybar"></span></div>
+    <div class="story-foot"><span class="count" id="storycount" hidden></span><span class="stepbar" id="storybar"></span></div>
    </div>
   </div>
  </div>
@@ -548,7 +548,7 @@ const HH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyVa
 
 /* ---------- projetos ---------- */
 const projects=[
- {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cena-3-cidade.webp',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
+ {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
  {n:'02',title:'Identidade visual',f:'Harmônicos: uma nota, várias formas',c:'#c4c96a',fm:{r:3,i:1.2},desc:'Um sistema de marca que se desdobra como os harmônicos de uma nota. Projeto a selecionar.'},
  {n:'03',title:'Direção criativa',f:'Interferência: duas fontes, um desenho',c:'#b8a8e0',fm:{r:1.05,i:3},desc:'Duas ideias que se somam ou se apagam até virar uma direção. Projeto a selecionar.'},
  {n:'04',title:'Design editorial',f:'Batimentos: o ritmo de duas frequências',c:'#ef795b',fm:{r:.5,i:4},desc:'Ritmo de leitura feito do encontro de duas grades. Projeto a selecionar.'},
@@ -594,7 +594,7 @@ function route(){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-back]');if(a)returnTo=Number(a.dataset.back)/(N_FLIP+.4);});
 addEventListener('hashchange',route);
-const eye=document.getElementById('eye');eye.addEventListener('click',()=>{const on=!document.body.classList.contains('show-grid');document.body.classList.toggle('show-grid',on);eye.setAttribute('aria-pressed',String(on));eye.querySelector('span').textContent=on?'Esconder a grade':'Ver a grade';});
+const eye=document.getElementById('eye');if(eye)eye.addEventListener('click',()=>{const on=!document.body.classList.contains('show-grid');document.body.classList.toggle('show-grid',on);eye.setAttribute('aria-pressed',String(on));eye.querySelector('span').textContent=on?'Esconder a grade':'Ver a grade';});
 
 /* ---------- formulário em todas as páginas ---------- */
 const tpl=document.getElementById('contact-tpl');
@@ -840,7 +840,7 @@ function paintFly(){
 /* ---------- projeto: cenas empilhadas em 3D (entram por baixo, as anteriores recuam) ---------- */
 const scenes=[
  {img:'assets/caderno/cena-1-onibus.webp',t:'O ônibus',d:'2,0 m',sem:'O ônibus é o lugar de onde a cidade é vista de passagem, de fora. A pessoa ainda é passageira.',cam:'O rosto aparece pequeno. Os olhos estão próximos na imagem, então a medida diz 2 metros e a tela fica dentro do ônibus.'},
- {img:'assets/caderno/cena-2-transicao.webp',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
+ {img:'assets/caderno/cena-2-passagem.webp',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
  {img:'assets/caderno/cena-3-cidade.webp',t:'A cidade',d:'1,4 m',sem:'O horizonte de Belo Horizonte escrito em texto. A cidade vira algo que se lê, como os letreiros da rua.',cam:'O MediaPipe recorta a silhueta do corpo e a coloca diante da cidade. Entra o baixo da BaianaSystem.'},
  {img:'assets/caderno/cena-4-corpo.webp',t:'O corpo escrito',d:'1,0 m',sem:'“A cidade mora em mim”: o corpo vira o suporte do texto da cidade. A pessoa deixa de olhar e passa a fazer parte.',cam:'A máscara do corpo é preenchida pela frase, letra por letra, na mesma grade do resto da imagem.'},
  {img:'assets/caderno/cena-5-detalhe.webp',t:'A frase acende',d:'1,0 m',sem:'O destaque nasce do movimento. Quem se mexe escreve a frase no próprio corpo.',cam:'A diferença entre um quadro e outro mostra onde houve movimento, e é ali que as letras acendem.'}
@@ -961,7 +961,8 @@ function paintStory(){
   const ch=card.offsetHeight,cw=card.offsetWidth;
   const sx=(zr.left+sp.x)-cr.left,sy=(zr.top+sp.y)-cr.top;
   const er=ez(rise);
-  const tx=sx*(1-er),ty=sy*(1-er)+(G.mob?0:Math.max(0,(cardzone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+er;
+  let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-14)/ch);}
+  const tx=sx*(1-er)+(cw*(1-fit)/2)*er,ty=sy*(1-er)+(G.mob?up:Math.max(0,(cardzone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+fit*er;
   const drop=Math.pow(fall,2)*(innerHeight+ch);
   card.style.transform='translate3d('+tx.toFixed(1)+'px,'+(ty+drop).toFixed(1)+'px,'+(Math.sin(er*Math.PI)*80).toFixed(1)+'px) rotate('+(sp.r*(1-er)).toFixed(2)+'deg) scale('+sc.toFixed(3)+') rotateX('+(-fall*35).toFixed(1)+'deg)';
   card.style.transformOrigin='0 0';

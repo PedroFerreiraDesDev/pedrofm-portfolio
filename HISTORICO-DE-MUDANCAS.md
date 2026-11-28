@@ -23,6 +23,14 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Ajustes do caderno no ar
+
+- As cinco cenas de Uma viagem agora usam os GIFs prontos do projeto (convertidos para WebP animado, mais leve): ônibus, passagem, cidade, corpo escrito e frase. As imagens da passagem e da cidade estavam trocadas.
+- A cena da cidade usa o trecho inicial do GIF da transição, em que só aparece o horizonte de BH.
+- Saiu a legenda "na pilha · lendo · caíram" da história e o botão "Ver a grade".
+- No celular, o post-it lido sobe por cima da pilha e diminui para caber inteiro na tela.
+- Verificado com teste automatizado no computador (1440×900) e num celular com tela baixa (390×664).
+
 ## 28/11/2026 — Nova identidade: caderno de ondas
 
 ### O que mudou
