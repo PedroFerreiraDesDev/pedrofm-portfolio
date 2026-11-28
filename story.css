@@ -43,3 +43,6 @@
 .story-youtube iframe{display:block;width:100%;height:auto;aspect-ratio:var(--image-ratio,16/9);border:0;background:#000}
 .experience-flow .story-youtube{width:min(1120px,calc(100vw - 48px));max-width:none;margin:12vh auto;position:relative;z-index:2}
 #case .experience-flow .story-youtube figcaption{background:transparent;padding:14px 0 0}
+/* Hover da capa animada na cor do projeto, no lugar do verde padrao */
+.project-map .card.has-cover .card-hover-tint{background:radial-gradient(circle 150px at var(--sx,50%) var(--sy,50%),var(--hover-tint,#e5ff5448),transparent 75%)}
+.project-map .card.has-cover:not(:disabled):is(:hover,:focus-visible){outline-color:var(--hover-color,#e5ff54)}

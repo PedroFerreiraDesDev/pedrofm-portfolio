@@ -9,7 +9,6 @@ const portfolioData = {
       "category": "INSTALAÇÃO INTERATIVA",
       "color": "#e8c872",
       "cover": "assets/onibus-capa.gif",
-      "tinted": true,
       "lens": "A cidade escrita no corpo",
       "provisional": false,
       "metadata": [
@@ -100,6 +99,26 @@ const portfolioData = {
             "width": 640,
             "height": 360
           }
+        },
+        {
+          "type": "text",
+          "title": "Um exemplo: chegar perto.",
+          "pending": false,
+          "paragraphs": [
+            "A webcam mede a distância da pessoa pelos olhos, com o MediaPipe. Essa distância conduz a viagem: ela começa a 2 metros da tela e termina a 1 metro.",
+            "A 2 metros, a pessoa vê o interior do ônibus feito de letras e ouve “Tambolelê” inteira, com as vozes.",
+            "Nos primeiros passos, a imagem vai para a janela e a cidade toma a tela. “Tambolelê” fica mais baixa e distante, com eco.",
+            "Perto da metade do caminho, entra o baixo da BaianaSystem e a silhueta da pessoa aparece diante da cidade. A bateria, que de longe soa com eco, fica seca e próxima.",
+            "Perto de 1 metro, “Tambolelê” some, entra a voz da BaianaSystem e o corpo passa a ser escrito com a frase “A CIDADE MORA EM MIM”. Se a pessoa recua, a viagem volta."
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Por que a distância.",
+          "pending": false,
+          "paragraphs": [
+            "A interação usa só o gesto de se aproximar, sem botão, toque ou instrução. É o mesmo gesto de chegar perto da janela do ônibus para ver a cidade: quanto mais perto, mais a pessoa entra na paisagem, até ser escrita por ela."
+          ]
         },
         {
           "type": "image",
