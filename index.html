@@ -128,7 +128,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 #notebook{grid-column:1/span 9;grid-row:2;position:relative;min-height:0;cursor:grab;touch-action:pan-y}
 #notebook.link{cursor:var(--pencil),pointer}
 #notebook.dragging{cursor:grabbing}
-#notebook canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+#notebook canvas{position:absolute;inset:0;width:100%!important;height:100%!important;filter:drop-shadow(0 14px 18px rgba(29,35,33,.16))}
 .book-anno{grid-column:10/span 3;grid-row:2;align-self:center}
 .w{margin:0 0 8px;clip-path:inset(-10px 100% -10px -10px)}
 .w.n{font:600 12px/24px var(--f-mono);letter-spacing:.12em;color:var(--violet);margin:0}
@@ -192,7 +192,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .meter.hl i b{background:var(--mark)}
 
 /* ---- projeto: história em pilha de post-its ---- */
-.story{height:calc(var(--n,7) * 100vh + 60vh)}
+.story{height:calc(var(--n,7) * 160vh + 60vh)}
 .story .stage>.g{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;padding-top:24px;padding-bottom:24px}
 .story-head{grid-column:1/span 8}
 .story-head h2{margin:0}
@@ -780,7 +780,6 @@ new p5(p=>{
   p.push();
   p.rotateX(tilt+dragY+tiltX*.05+(reduce?0:clamp(vel,-1,1)*.15));p.rotateY(tiltY*.08+dragX+(reduce?0:Math.sin(t*.7)*.02));
   p.translate(-pw/2*(1-open),0,0);
-  p.push();p.translate(pw/2*(1-open),ph*.02,-6);p.noStroke();p.fill(29,35,33,30);p.plane(pw*(1+open)+20,ph+20);p.pop();
   if(!ready){p.pop();return;}
   p.noStroke();
   p.push();p.translate(pw/2,0,-4);p.texture(tex.backCover);p.plane(pw,ph);p.pop();
@@ -954,7 +953,7 @@ function paintStory(){
   note.style.width=size+'px';
   // estado de cada post-it: na pilha → sobe (0–.2) → lido → cai para o fim da página (.8–1)
   let rise=0,fall=0;
-  if(i<cur){rise=1;fall=1;}else if(i===cur){rise=clamp(ph/.2);fall=clamp((ph-.8)/.2);}
+  if(i<cur){rise=1;fall=1;}else if(i===cur){rise=ez(clamp(ph/.3));fall=ez(clamp((ph-.72)/.28));}
   if(f>=n-.001&&i===n-1){rise=1;fall=1;}
   if(fall>=1)fell++;
   note.style.transform='translate3d('+sp.x.toFixed(1)+'px,'+sp.y.toFixed(1)+'px,0) rotate('+sp.r+'deg)';
@@ -965,7 +964,7 @@ function paintStory(){
   const er=ez(rise);
   let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-14)/ch);}
   const tx=sx*(1-er)+(cw*(1-fit)/2)*er,ty=sy*(1-er)+(G.mob?up:Math.max(0,(cardzone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+fit*er;
-  const drop=Math.pow(fall,2)*(innerHeight+ch);
+  const drop=fall*(innerHeight+ch);
   card.style.transform='translate3d('+tx.toFixed(1)+'px,'+(ty+drop).toFixed(1)+'px,'+(Math.sin(er*Math.PI)*80).toFixed(1)+'px) rotate('+(sp.r*(1-er)).toFixed(2)+'deg) scale('+sc.toFixed(3)+') rotateX('+(-fall*35).toFixed(1)+'deg)';
   card.style.transformOrigin='0 0';
   card.style.opacity=rise>0&&fall<1?1:0;card.style.zIndex=10+i;
@@ -1102,7 +1101,16 @@ function onScroll(){
  if(current==='uma-viagem'){if(!reduce)walkK=clamp((progressOf(document.getElementById('walk'))-.08)/.84);paintFly();paintScenes();paintFlip();paintStory();}
  paintSteps();
 }
-addEventListener('scroll',()=>{dirty=true;},{passive:true});
+addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(snapStory,240);},{passive:true});
+/* a rolagem para em cada post-it: quando a pessoa solta, a página desliza até o post-it mais próximo aberto para leitura */
+let snapT=0;
+function snapStory(){
+ if(reduce||current!=='uma-viagem'||!storySec.offsetParent)return;
+ const n=chapters.length,r=storySec.getBoundingClientRect(),hh=HH(),run=r.height-(innerHeight-hh);if(run<=0)return;
+ const f=((hh-r.top)/run)*n;if(f<.15||f>n-.2)return; // entrando ou saindo da história: deixa livre
+ const k=Math.max(0,Math.min(n-1,Math.round(f-.5))),target=r.top+scrollY-hh+((k+.5)/n)*run;
+ if(Math.abs(target-scrollY)>4)scrollTo({top:target,behavior:'smooth'});
+}
 addEventListener('resize',()=>{dirty=true;});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;

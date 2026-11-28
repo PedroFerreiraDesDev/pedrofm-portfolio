@@ -23,6 +23,13 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Caderno sem o quadrado de sombra e post-its mais calmos
+
+- Saiu o retângulo cinza de sombra desenhado atrás do caderno 3D. Ele aparecia como um quadrado ao virar a página. A sombra agora segue o contorno do caderno (drop-shadow no canvas).
+
+- Post-its da história mais calmos: cada post-it ganhou 60% mais rolagem (160vh em vez de 100vh). A subida e a queda usam curva suave em vez de cair de repente.
+- A rolagem para em cada post-it: quando a pessoa para de rolar, a página desliza até o post-it mais próximo aberto para leitura. Na entrada e na saída da história a rolagem fica livre.
+
 ## 28/11/2026 — Caderno em notebooks de 14 polegadas
 
 - Margem lateral menor entre 1280 e 1536 px: a área do conteúdo vai até 1440 px (antes 1240) e a margem esquerda caiu de 88 para 64 px. O nome do projeto na margem fica mais perto do conteúdo.
