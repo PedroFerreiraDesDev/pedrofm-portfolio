@@ -23,6 +23,15 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Rolagem da Moov&Go sem idas e voltas
+
+- Problema relatado: na página da Moov&Go a rolagem parecia travada; as imagens passavam rápido demais ou era preciso rolar para frente e para trás até funcionar.
+- Causa: a parada automática nos post-its (e no carrossel) levava a página ao passo MAIS PRÓXIMO 240 ms depois de cada pausa. Quem rolava devagar era puxado de volta ao post-it anterior a cada pausa.
+- Agora a parada segue o sentido da rolagem: rolar um pouco para baixo já leva ao próximo post-it ou quadro, e rolar para cima leva ao anterior. Ela nunca puxa de volta. Vale também para Uma viagem.
+- O carrossel do ritual troca no máximo um quadro a cada 0,9 s, e a agenda desliza a até cerca de 1.100 px/s, mesmo com a rolagem rápida.
+- Tela de carregamento ao abrir um projeto: mostra o ícone fm e "x de y imagens" até as imagens dele estarem prontas, por no máximo 8 s. As imagens não usam mais carregamento preguiçoso (lazy).
+- Verificado com rolagem contínua por roda do mouse no computador e no celular, com rede lenta simulada, além dos testes de cliques dos projetos 01 e 02.
+
 ## 28/11/2026 — Moov&Go entra como projeto 02
 
 - O caderno agora mostra só os projetos com conteúdo: capa, 01 Uma viagem, 02 Moov&Go e Sobre. Os projetos 03 a 07, que estavam vazios, saíram do caderno 3D, do menu de post-its e dos pontos de navegação. O número de folhas segue a lista `projects`.

@@ -421,6 +421,10 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  .mg-vouchers{height:250px}.mg-vouchers img{width:min(72%,250px)}
 }
 @media(prefers-reduced-motion:reduce){.mg-ritual,.mg-agenda{height:auto}.mg-track{position:relative;flex-wrap:wrap}}
+.loading{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--paper);transition:opacity .5s ease}
+.loading[hidden]{display:none}.loading.out{opacity:0;pointer-events:none}
+.loading>div{text-align:center}.loading canvas{width:240px;height:120px}
+.loading-t{font:400 30px/1.1 var(--f-hand);color:var(--ink);margin:8px 0 4px}.loading-n{font:400 12px/24px var(--f-mono);color:var(--ink-soft);margin:0}
 </style>
 </head>
 <body>
@@ -433,6 +437,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 </header>
 
 <!-- ================= CAPA ================= -->
+<div class="loading" id="loading" role="status" aria-live="polite" hidden><div><canvas id="loadfm" width="240" height="120" aria-hidden="true"></canvas><p class="loading-t">abrindo o projeto…</p><p class="loading-n" id="loadn"></p></div></div>
 <div id="pontos" aria-hidden="true"></div>
 <div class="sidelabel" id="sidelabel" aria-hidden="true"><span></span></div>
 <main>
@@ -583,9 +588,9 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
    <p>Nos destaques, nos posts e nas placas, verde é fisio e recovery, vermelho é o Fast Beauty e magenta é a comida. As três juntas são a Moov&amp;Go.</p>
    <p class="note v in">verde · vermelho · magenta<small>o código do perfil</small></p></div>
   <div class="c7-12"><div class="mg-trio">
-   <figure style="--m:var(--mg-fisio)"><img src="assets/caderno/moov-destaque-fisio.webp" alt="Destaque Fisio: fisioterapia ortopédica, recovery, fisioterapia geriátrica e yoga" loading="lazy"><figcaption>fisio</figcaption></figure>
-   <figure style="--m:var(--mg-beauty)"><img src="assets/caderno/moov-destaque-beauty.webp" alt="Destaque Fast Beauty: corte, barba, camuflagem de brancos e acabamento" loading="lazy"><figcaption>fast beauty</figcaption></figure>
-   <figure style="--m:var(--mg-food)"><img src="assets/caderno/moov-destaque-food.webp" alt="Destaque Healthy Food: faça seu pedido pelo iFood" loading="lazy"><figcaption>healthy food</figcaption></figure>
+   <figure style="--m:var(--mg-fisio)"><img src="assets/caderno/moov-destaque-fisio.webp" alt="Destaque Fisio: fisioterapia ortopédica, recovery, fisioterapia geriátrica e yoga"><figcaption>fisio</figcaption></figure>
+   <figure style="--m:var(--mg-beauty)"><img src="assets/caderno/moov-destaque-beauty.webp" alt="Destaque Fast Beauty: corte, barba, camuflagem de brancos e acabamento"><figcaption>fast beauty</figcaption></figure>
+   <figure style="--m:var(--mg-food)"><img src="assets/caderno/moov-destaque-food.webp" alt="Destaque Healthy Food: faça seu pedido pelo iFood"><figcaption>healthy food</figcaption></figure>
   </div></div>
  </div>
 
@@ -611,10 +616,10 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  </div>
 
  <div class="g block mg-pecas">
-  <div class="c1-7"><p class="eyebrow">Fig. 5 · na loja e na calçada</p><figure class="fig"><img src="assets/caderno/moov-placa-mockup-fisio.webp" alt="Placa preta da Moov&amp;Go com a lista de serviços de fisio, na calçada" loading="lazy"><figcaption class="figcap"><span><b>Fig. 5</b> Placa de calçada · frente Fisio, verso Fast Beauty</span></figcaption></figure></div>
+  <div class="c1-7"><p class="eyebrow">Fig. 5 · na loja e na calçada</p><figure class="fig"><img src="assets/caderno/moov-placa-mockup-fisio.webp" alt="Placa preta da Moov&amp;Go com a lista de serviços de fisio, na calçada"><figcaption class="figcap"><span><b>Fig. 5</b> Placa de calçada · frente Fisio, verso Fast Beauty</span></figcaption></figure></div>
   <div class="c9-12"><h2 data-rl>O post vira <em>papel.</em></h2>
    <div class="mg-vouchers" aria-label="Vouchers da Moov&amp;Go">
-    <img src="assets/caderno/moov-voucher-recovery.webp" alt="Voucher: você ganhou um recovery completo" loading="lazy"><img src="assets/caderno/moov-voucher-smoothie.webp" alt="Voucher: você ganhou um smoothie" loading="lazy"><img src="assets/caderno/moov-voucher-salao.webp" alt="Voucher: você ganhou salão" loading="lazy"><img src="assets/caderno/moov-voucher-yoga.webp" alt="Voucher: você ganhou um mês de yoga gratuito" loading="lazy">
+    <img src="assets/caderno/moov-voucher-recovery.webp" alt="Voucher: você ganhou um recovery completo"><img src="assets/caderno/moov-voucher-smoothie.webp" alt="Voucher: você ganhou um smoothie"><img src="assets/caderno/moov-voucher-salao.webp" alt="Voucher: você ganhou salão"><img src="assets/caderno/moov-voucher-yoga.webp" alt="Voucher: você ganhou um mês de yoga gratuito">
    </div>
    <p class="note v in">vouchers para parceiros e eventos, placa, flyer e wide banner.<small>as peças impressas</small></p></div>
  </div>
@@ -735,6 +740,21 @@ function route(){
  const film=document.getElementById('film');if(current!=='uma-viagem'){film.pause();setSound(false);flipVid.pause();}else if(!reduce)film.play().catch(()=>{});
  moovRoute();
  dispatchEvent(new Event('resize'));setTimeout(()=>{dirty=true;},60);
+ preload(v);
+}
+/* tela de carregamento: ao abrir um projeto, espera as imagens dele (no máximo 8 s) para a rolagem não mostrar quadros vazios */
+const loadEl=document.getElementById('loading'),loadN=document.getElementById('loadn'),loaded=new Set();
+function preload(v){
+ if(v.dataset.view==='capa'||v.dataset.view==='sobre'||loaded.has(v.dataset.view))return;
+ const imgs=[...v.querySelectorAll('img')].filter(i=>!(i.complete&&i.naturalWidth));
+ if(!imgs.length){loaded.add(v.dataset.view);return;}
+ let done=0;const total=imgs.length,t0=performance.now();loadEl.hidden=false;loadEl.classList.remove('out');
+ const fin=()=>{if(loadEl.hidden)return;loaded.add(v.dataset.view);loadEl.classList.add('out');setTimeout(()=>{loadEl.hidden=true;},520);layoutPanels();dirty=true;};
+ const tickL=()=>{done++;loadN.textContent=done+' de '+total+' imagens';if(done>=total)fin();};
+ loadN.textContent='0 de '+total+' imagens';
+ imgs.forEach(i=>{const d=i.decode?i.decode():Promise.reject();d.then(tickL,()=>{if(i.complete)tickL();else{i.addEventListener('load',tickL,{once:true});i.addEventListener('error',tickL,{once:true});}});});
+ setTimeout(fin,8000);
+ (function spin(){if(loadEl.hidden)return;const c=document.getElementById('loadfm');drawFM(c.getContext('2d'),c.width,c.height,brandSpec,(performance.now()-t0)/1000,{cycles:3,amp:.18});requestAnimationFrame(spin);})();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-back]');if(a)returnTo=Number(a.dataset.back)/(N_FLIP+.4);});
 addEventListener('hashchange',route);
@@ -1074,13 +1094,23 @@ const chapters=[
 ];
 /* a mesma interação serve para todos os projetos: makeStory recebe o projeto (view), os elementos e os post-its */
 const stories=[];
+/* parada da rolagem: quando a pessoa solta, a página desliza até o próximo passo NO SENTIDO em que ela rolava.
+   Nunca puxa de volta: rolar um pouco para baixo já leva ao próximo post-it (ou quadro), rolar para cima leva ao anterior. */
+let scrollDir=1,lastScrollY=scrollY,snapping=0;
+addEventListener('scroll',()=>{const d=scrollY-lastScrollY;if(Math.abs(d)>1&&performance.now()>snapping)scrollDir=Math.sign(d);lastScrollY=scrollY;},{passive:true});
+function snapSec(sec,n){
+ const r=sec.getBoundingClientRect(),hh=HH(),run=r.height-(innerHeight-hh);if(run<=0)return;
+ const f=((hh-r.top)/run)*n;if(f<.15||f>n-.2)return; // entrando ou saindo da seção: deixa livre
+ const c=f-.5,k=Math.max(0,Math.min(n-1,scrollDir>0?Math.ceil(c-.06):Math.floor(c+.06))),target=r.top+scrollY-hh+((k+.5)/n)*run;
+ if(Math.abs(target-scrollY)>4){snapping=performance.now()+900;scrollTo({top:target,behavior:'smooth'});}
+}
 function makeStory(o){
  const {view,chapters}=o,$=id=>document.getElementById(id);
  const sec=$(o.sec),pile=$(o.pile),zone=$(o.cards),bar=$(o.bar),cnt=$(o.count),endpile=$(o.endpile),endCount=$(o.endcount),endsec=$(o.endsec);
  sec.style.setProperty('--n',chapters.length);
  bar.innerHTML='<i></i>'.repeat(chapters.length);
  pile.innerHTML=chapters.map((c,i)=>'<article class="pn" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' · '+c.k+'</p><p class="h">'+c.hand+'</p></article>').join('');
- zone.innerHTML=chapters.map((c,i)=>'<article class="card'+(c.img?' has-img':'')+'" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' de '+String(chapters.length).padStart(2,'0')+' · '+c.k+'</p><h3>'+c.t+'</h3><p>'+c.p+'</p>'+(c.svg||'')+(c.img?'<img class="card-img" src="'+c.img+'" alt="'+(c.alt||'')+'" loading="lazy">':'')+'<p class="hand">'+c.hand+'</p></article>').join('');
+ zone.innerHTML=chapters.map((c,i)=>'<article class="card'+(c.img?' has-img':'')+'" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' de '+String(chapters.length).padStart(2,'0')+' · '+c.k+'</p><h3>'+c.t+'</h3><p>'+c.p+'</p>'+(c.svg||'')+(c.img?'<img class="card-img" src="'+c.img+'" alt="'+(c.alt||'')+'">':'')+'<p class="hand">'+c.hand+'</p></article>').join('');
  const notes=[...pile.children],cards=[...zone.children];
  endpile.innerHTML=chapters.map((c,i)=>'<div class="blk" style="--pc:'+PC[i%PC.length]+'"><span>'+String(i+1).padStart(2,'0')+' · '+c.k+'</span></div>').join('');
  const eblks=[...endpile.children];
@@ -1143,13 +1173,7 @@ function makeStory(o){
   endCount.textContent=count?count+' de '+chapters.length+' post-its caíram da história.':'Os post-its aparecem aqui quando caem da pilha lá em cima.';
  };
  /* a rolagem para em cada post-it: quando a pessoa solta, a página desliza até o post-it mais próximo aberto para leitura */
- S.snap=()=>{
-  if(!on())return;
-  const n=chapters.length,r=sec.getBoundingClientRect(),hh=HH(),run=r.height-(innerHeight-hh);if(run<=0)return;
-  const f=((hh-r.top)/run)*n;if(f<.15||f>n-.2)return;
-  const k=Math.max(0,Math.min(n-1,Math.round(f-.5))),target=r.top+scrollY-hh+((k+.5)/n)*run;
-  if(Math.abs(target-scrollY)>4)scrollTo({top:target,behavior:'smooth'});
- };
+ S.snap=()=>{if(on())snapSec(sec,chapters.length);};
  stories.push(S);return S;
 }
 const PC=['#fff3b0','#ffd9c7','#d9f0e4','#e4dcff','#fde7a8','#d6ecf5','#ffd0dc'];
@@ -1179,14 +1203,15 @@ function moovRoute(){if(current!=='moov-go'){mgFilm.pause();mgSetSound(false);}e
 
 // o ritual: o carrossel passa quadro a quadro e a linha do tempo de 1h30 enche com as cores dos três mercados
 const mgCar=document.getElementById('mgcar'),N_CAR=6;
-mgCar.innerHTML=Array.from({length:N_CAR},(_,i)=>'<figure><img src="assets/caderno/moov-car-00'+(i+1)+'.webp" alt="" loading="lazy"></figure>').join('')+'<div class="dots">'+'<i></i>'.repeat(N_CAR)+'</div>';
+mgCar.innerHTML=Array.from({length:N_CAR},(_,i)=>'<figure><img src="assets/caderno/moov-car-00'+(i+1)+'.webp" alt=""></figure>').join('')+'<div class="dots">'+'<i></i>'.repeat(N_CAR)+'</div>';
 const mgSlides=[...mgCar.querySelectorAll('figure')],mgDots=[...mgCar.querySelectorAll('.dots i')];
 const mgSegs=[...document.querySelectorAll('#mgtime .mg-bar i')],mgLegs=[...document.querySelectorAll('#mgtime .mg-legs span')],mgDot=document.getElementById('mgdot');
-let mgK=-1;
+let mgK=-1,mgT=0;
 function paintRitual(){
  const sec=document.getElementById('mgritual');if(!sec.offsetParent)return;
- const p=reduce?0:progressOf(sec),k=Math.min(N_CAR-1,Math.floor(p*N_CAR*.999));
- if(k!==mgK){mgK=k; // troca de quadro com calma (transição de 1,1 s no CSS), como passar o dedo no carrossel
+ const p=reduce?0:progressOf(sec),goal=Math.min(N_CAR-1,Math.floor(p*N_CAR*.999)),now=performance.now();
+ let k=mgK<0?goal:mgK;if(goal!==k&&now-mgT>900)k+=Math.sign(goal-k);
+ if(k!==mgK){mgK=k;mgT=now; // troca de quadro com calma (transição de 1,1 s no CSS), como passar o dedo no carrossel
   mgSlides.forEach((f,i)=>{const d=i-k;f.style.opacity=d<0||d>2?0:1;f.style.zIndex=20-Math.abs(d);
    f.style.transform=d<0?'translateX(-70%) rotate(-8deg)':'translate('+(d*14)+'px,'+(d*10)+'px) rotate('+(d*2.5)+'deg) scale('+(1-d*.04)+')';});
   mgDots.forEach((el,i)=>el.classList.toggle('on',i===k));
@@ -1210,17 +1235,19 @@ const mgEvents=[
  ['7 abr','dia mundial da saúde','assets/caderno/moov-dia-saude.webp','Post do Dia Mundial da Saúde']
 ];
 const mgTrack=document.getElementById('mgtrack'),mgAgNote=document.getElementById('mgagnote').querySelector('.swap');
-mgTrack.innerHTML=mgEvents.map(e=>'<figure><img src="'+e[2]+'" alt="'+e[3]+'" loading="lazy"><figcaption><b>'+e[0]+'</b><span>'+e[1]+'</span></figcaption></figure>').join('');
+mgTrack.innerHTML=mgEvents.map(e=>'<figure><img src="'+e[2]+'" alt="'+e[3]+'"><figcaption><b>'+e[0]+'</b><span>'+e[1]+'</span></figcaption></figure>').join('');
 const mgItems=[...mgTrack.children];let mgOn=-1;
-function paintAgenda(){
+let mgX=null;
+function paintAgenda(dt){
  const sec=document.getElementById('mgagenda');if(!sec.offsetParent||reduce)return;
- const p=clamp((progressOf(sec)-.05)/.9),run=Math.max(0,mgTrack.scrollWidth-innerWidth);
- mgTrack.style.transform='translate3d('+(-p*run).toFixed(1)+'px,0,0)';
+ const p=clamp((progressOf(sec)-.05)/.9),run=Math.max(0,mgTrack.scrollWidth-innerWidth),goal=-p*run;
+ if(mgX===null||Math.abs(goal-mgX)>innerWidth*3)mgX=goal;else{const v=Math.min(Math.abs(goal-mgX),(dt||16)*1.1); /* até ~1100 px/s */ mgX+=Math.sign(goal-mgX)*v;}
+ mgTrack.style.transform='translate3d('+mgX.toFixed(1)+'px,0,0)';
  const mid=innerWidth/2;let best=0,bd=1e9;mgItems.forEach((f,i)=>{const r=f.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});
  if(best!==mgOn){mgOn=best;mgItems.forEach((f,i)=>f.classList.toggle('on',i===best));
   mgAgNote.style.opacity=0;setTimeout(()=>{mgAgNote.textContent=mgEvents[best][0]+' · '+mgEvents[best][1];mgAgNote.style.opacity=1;},200);}
 }
-function paintMoov(){paintRitual();paintAgenda();}
+function paintMoov(dt){paintRitual();paintAgenda(dt);}
 
 /* ---------- p5 · Video Capture: no verso da foto, cada quadro do vídeo vira letras (brilho = tamanho e cor) ---------- */
 new p5(p=>{
@@ -1335,14 +1362,14 @@ function onScroll(){
  stories.forEach(S=>S.paint());
  paintSteps();
 }
-addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(()=>stories.forEach(S=>S.snap()),240);},{passive:true});
+addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(()=>{if(performance.now()<snapping)return;stories.forEach(S=>S.snap());if(current==='moov-go'&&!reduce)snapSec(document.getElementById('mgritual'),N_CAR);},320);},{passive:true});
 let snapT=0;
 addEventListener('resize',()=>{dirty=true;});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;
  // desliza com constante de tempo de 380 ms (mais calmo); saltos grandes (links, menu) não se arrastam pela página inteira
  if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/600));
- if(dirty||Math.abs(d)>=.5){dirty=false;stories.forEach(S=>S.step(dt));onScroll();}else stories.forEach(S=>{if(S.step(dt))S.paint();});requestAnimationFrame(loop);}
+ if(dirty||Math.abs(d)>=.5){dirty=false;stories.forEach(S=>S.step(dt));onScroll();}else stories.forEach(S=>{if(S.step(dt))S.paint();});if(current==='moov-go')paintMoov(dt);requestAnimationFrame(loop);}
 setupPanels();layoutPanels();addEventListener('resize',()=>{layoutPanels();});
 route();
 document.querySelectorAll('.gridlay .cols i').forEach((c,i)=>c.style.setProperty('--d',(i*45)+'ms'));
