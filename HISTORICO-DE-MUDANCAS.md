@@ -23,6 +23,16 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Marte Um entra como projeto 01
+
+- Pedido: o cartaz tipográfico de Marte Um vira o primeiro projeto, em contraponto ao cartaz original e à cena original do filme. Uma viagem passa a 02 e Moov&Go a 03 (menu, caderno da capa, títulos, folhas que viram e botões "voltar ao caderno").
+- Comparação com lupa (`#mtlens`): o cartaz original fica embaixo; cada passada do mouse (ou do dedo) pinta o cartaz novo por cima, como spray. Com mais da metade revelada, o resto se completa em 0,45 s; um clique ou toque abre tudo em 0,65 s. Antes da primeira passada, uma lupa passeia mostrando o cartaz novo. No teste, 4 passadas rápidas revelaram tudo em 1,4 s. O botão "ver o original" volta ao começo.
+- Fig. 2: o recorte vertical se fecha sobre o menino na cena do filme e o cartaz aparece dentro dele, na medida da rolagem.
+- Fig. 3: as páginas do processo (filme, pixo na rua, esboços, letra em vetor, versões à noite) saem uma a uma com a rolagem.
+- Seis post-its da história (makeStory), formulário, pilha final e folha que vira para Uma viagem.
+- Mídia nova em `assets/caderno/marte-*.webp` (cerca de 790 KB).
+- Verificado no computador (1440×900) e no celular (390×664): lupa, rolagem pelos três projetos, caderno da capa e botões, sem erros.
+
 ## 28/11/2026 — Trocas mais lentas e tela de carregamento sempre
 
 - Pedido: as transições ainda pareciam rápidas; carregar tudo antes ao entrar e ao trocar de projeto.

@@ -464,6 +464,44 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 .loading[hidden]{display:none}.loading.out{opacity:0;pointer-events:none}
 .loading>div{text-align:center}.loading canvas{width:240px;height:120px}
 .loading-t{font:400 30px/1.1 var(--f-hand);color:var(--ink);margin:8px 0 4px}.loading-n{font:400 12px/24px var(--f-mono);color:var(--ink-soft);margin:0}
+
+/* ---------- projeto 01 · Marte Um ---------- */
+.mt-open h1{font-size:clamp(48px,6vw,96px);margin:0 0 16px}
+.mt-open .lead{font-size:19px;max-width:38ch}
+.mt-fig{width:min(100%,calc((100svh - var(--hh) - 160px) * .7071));margin-inline:auto}
+.mt-lens{position:relative;aspect-ratio:3508/4961;overflow:hidden;background:#0d1016;cursor:var(--pencil),crosshair;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.mt-lens:focus-visible{box-shadow:0 0 0 3px var(--violet)}
+.mt-lens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0d1016;pointer-events:none}
+.mt-lens canvas{position:absolute;inset:0;width:100%!important;height:100%!important;pointer-events:none}
+.mt-lens .mt-mine{opacity:0}.mt-lens.done .mt-mine{opacity:1}.mt-lens.done canvas{opacity:0}
+.mt-tag{position:absolute;top:10px;z-index:3;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 8px;background:var(--sheet);color:var(--ink);transition:opacity .4s;pointer-events:none}
+.mt-tag.l{left:10px}.mt-tag.r{right:10px;background:var(--violet);color:#fff;opacity:0}
+.mt-lens.done .mt-tag.l{opacity:0}.mt-lens.done .mt-tag.r{opacity:1}
+.mt-hint{position:absolute;left:0;right:0;bottom:16px;margin:0;z-index:3;text-align:center;font:400 28px/1 var(--f-hand);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8);transition:opacity .4s;pointer-events:none}
+.mt-lens.touched .mt-hint{opacity:0}
+.mt-meter{display:flex;gap:4px;margin-top:8px}.mt-meter i{flex:1;height:3px;background:var(--grid-strong);transition:background .25s}.mt-meter i.on{background:var(--violet)}
+#mtreset{padding:7px 10px;font-size:11px}#mtreset[hidden]{display:none}
+.mt-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+.mt-frame .mt-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mt-crop{position:absolute;top:0;bottom:0;left:0;width:100%;overflow:hidden;outline:2px dashed rgba(106,75,196,0);outline-offset:-2px}
+.mt-crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mt-crop .mt-poster{opacity:0}.mt-crop .mt-still{right:auto}
+.mt-shade{position:absolute;inset:0;background:#111413;opacity:0;pointer-events:none}
+.mt-deck{position:relative;width:100%;aspect-ratio:16/9;max-height:56vh;margin-inline:auto}
+.mt-deck figure{position:absolute;inset:0;margin:0;background:var(--sheet);padding:10px 10px 0;box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 26px -18px rgba(29,35,33,.55);transform-origin:50% 90%}
+.mt-deck img{display:block;width:100%;height:calc(100% - 32px);object-fit:cover;background:#000}
+.mt-deck figcaption{font:400 12px/32px var(--f-mono);color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt-deck figcaption b{color:var(--ink)}
+.flow .mt-cena{height:340vh}
+.flow .mt-proc{height:440vh}
+.flow .mt-deck figure{transition:none}
+@media(max-width:900px){
+ .mt-fig{width:min(80%,calc((100svh - var(--hh) - 250px) * .7071))}
+ .mt-open h1{font-size:52px}.mt-open .lead{font-size:17px}
+ .mt-open .c1-5,.mt-open .c7-12,.mt-cena .c1-7,.mt-cena .c9-12,.mt-proc .c1-7,.mt-proc .c9-12{grid-column:1/-1}
+ .mt-hint{font-size:22px}
+ .mt-deck{max-height:34vh}
+}
+@media(prefers-reduced-motion:reduce){.mt-cena,.mt-proc{height:auto}}
 </style>
 </head>
 <body>
@@ -494,7 +532,82 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  <div class="g block"><div class="wide" data-contact></div></div>
 </section>
 
-<!-- ================= PROJETO 01 ================= -->
+<!-- ================= PROJETO 01 · MARTE UM ================= -->
+<section class="view flow" data-view="marte-um" hidden>
+ <div class="g block mt-open">
+  <div class="c1-5"><figure class="fig mt-fig">
+   <div class="mt-lens" id="mtlens" role="button" tabindex="0" aria-label="Cartaz original de Marte Um. Passe o mouse ou toque para revelar por cima o cartaz tipográfico de Pedro.">
+    <img class="mt-orig" src="assets/caderno/marte-original.webp?v=4271d4a1" alt="Cartaz original do filme Marte Um: o planeta vermelho no céu e um menino deitado olhando para cima">
+    <img class="mt-mine" src="assets/caderno/marte-cartaz.webp?v=3be4c2bc" alt="Cartaz tipográfico de Pedro para Marte Um: o título escrito como pixo, em laranja aceso, no céu de um bairro, com o menino de bicicleta de costas">
+    <canvas aria-hidden="true"></canvas>
+    <span class="mt-tag l">original · 2022</span><span class="mt-tag r">o meu · 2025</span>
+    <p class="mt-hint" id="mthint" aria-hidden="true">passe o lápis aqui ↔</p>
+   </div>
+   <div class="mt-meter" id="mtmeter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+   <figcaption class="figcap"><span><b>Fig. 1</b> <span id="mtcap">o cartaz original</span></span><button type="button" id="mtreset" hidden>↺ ver o original</button></figcaption>
+  </figure></div>
+  <div class="c7-12">
+   <p class="eyebrow">Projeto 01 · Cartaz tipográfico · 2025 · Contagem</p>
+   <h1 data-rl>Marte <span class="hand-em">Um.</span></h1>
+   <p class="lead">Um novo cartaz para o filme de Gabriel Martins. O original olha para o céu: um planeta e um título limpo. O meu olha para o bairro: <mark>o título escrito como pixo, no céu de onde o Deivinho sonha.</mark></p>
+   <p class="note v in" id="mtnote"><span class="swap">passe o mouse 3 ou 4 vezes sobre o cartaz, ou clique nele.</span><small>contraponto</small></p>
+  </div>
+ </div>
+
+ <div class="scrolly mt-cena" id="mtcena">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-7"><p class="eyebrow">Fig. 2 · role: da cena do filme ao cartaz</p>
+     <figure class="fig"><div class="mt-frame"><img class="mt-still" src="assets/caderno/marte-cena.webp?v=dd34af9d" alt="Cena do filme Marte Um: Deivinho de bicicleta, de costas, no alto de uma rua, olhando o bairro"><div class="mt-shade" id="mtshade"></div><div class="mt-crop" id="mtcrop"><img class="mt-still" src="assets/caderno/marte-cena.webp?v=dd34af9d" alt=""><img class="mt-poster" src="assets/caderno/marte-cartaz.webp?v=3be4c2bc" alt=""></div></div>
+      <figcaption class="figcap"><span><b>Fig. 2</b> <span id="mtcenacap">cena do filme · Marte Um, 2022</span></span></figcaption></figure></div>
+    <div class="c9-12"><h2 data-rl>A cena vira <span class="hand-em">cartaz.</span></h2>
+     <p class="note v in" data-track="#mtcena" data-steps='["a cena do filme: Deivinho de bicicleta, de costas, olhando o bairro.", "o recorte vertical fica no menino e no morro.", "o céu, vazio na cena, recebe o título.", "a cena vira cartaz: o sonho escrito no céu do bairro."]'><span class="swap">a cena do filme: Deivinho de bicicleta, de costas, olhando o bairro.</span><small>da cena ao cartaz</small></p>
+     <p class="note in">a mesma rua, o mesmo menino. muda o que está escrito no céu.<small>contraponto</small></p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="scrolly mt-proc" id="mtproc">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-7"><p class="eyebrow">Fig. 3 · role: as páginas do processo passam</p><div class="mt-deck" id="mtdeck"><figure><img src="assets/caderno/marte-proc-filme.webp?v=248de88b" alt="Quadros do filme: muros pichados, cartaz de oferta de pastel escrito à mão e faixa de festa"><figcaption><b>Fig. 3a</b> o filme: muro, oferta, faixa de festa</figcaption></figure><figure><img src="assets/caderno/marte-proc-rua.webp?v=fed9d440" alt="Fotos de pixação em portas de aço, muros e prédios"><figcaption><b>Fig. 3b</b> o pixo nas fachadas da cidade</figcaption></figure><figure><img src="assets/caderno/marte-proc-esbocos.webp?v=2edbbb71" alt="Esboços do título Marte Um escrito à mão, com caneta e pincel"><figcaption><b>Fig. 3c</b> esboços à mão: Marte Um muitas vezes</figcaption></figure><figure><img src="assets/caderno/marte-proc-letra.webp?v=f3f6de00" alt="O título Marte Um redesenhado em vetor, branco sobre fundo preto"><figcaption><b>Fig. 3d</b> a letra escolhida, em vetor</figcaption></figure><figure><img src="assets/caderno/marte-proc-versoes.webp?v=b0ace464" alt="Duas versões do cartaz à noite, com o título em laranja aceso"><figcaption><b>Fig. 3e</b> versões à noite, o título aceso</figcaption></figure></div></div>
+    <div class="c9-12"><h2 data-rl>Da rua para <em>a letra.</em></h2>
+     <p class="note v in" data-track="#mtproc" data-steps='["no filme, a letra já está em todo lugar: muro, oferta, faixa.", "na rua, o pixo assina as fachadas da cidade.", "à mão: o título escrito até achar o traço.", "a letra escolhida vira vetor.", "testes à noite: o título aceso como letreiro."]'><span class="swap">no filme, a letra já está em todo lugar: muro, oferta, faixa.</span><small>o processo</small></p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="scrolly story" id="mtstory">
+  <div class="stage">
+   <div class="g">
+    <div class="story-head"><p class="eyebrow">A história do projeto · role: o post-it de cima sai da pilha, é lido e cai para o fim da página</p><h2 data-rl>Por que <em>pixo.</em></h2></div>
+    <div class="pilezone" id="mtpile" aria-hidden="true"></div>
+    <div class="cardzone" id="mtcards" aria-live="polite"></div>
+    <div class="story-foot"><span class="count" id="mtcount" hidden></span><span class="stepbar" id="mtbar"></span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="g block"><div class="wide" data-contact></div></div>
+ <div class="g block" id="mtendsec" data-label="O que caiu da pilha">
+  <p class="count" id="mtendcount" style="grid-column:1/-1;text-align:center;margin:0 0 12px"></p>
+  <div class="c3-10"><div class="endpile" id="mtendpile" aria-label="Pilha com os post-its que caíram da história"></div></div>
+ </div>
+
+ <div class="scrolly virar" id="mtvirar">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-7"><p class="eyebrow">Projeto 02 · Instalação interativa · 2026 · Belo Horizonte</p><h1 data-rl>Uma <em>viagem.</em></h1>
+     <p class="lead">Distância e intensidade. Uma viagem de ônibus por Belo Horizonte feita só de letras: quanto mais perto da tela, mais a pessoa entra na cidade.</p>
+     <p><a class="btn" href="#uma-viagem">Abrir projeto 02 →</a> <a class="btn" href="#capa" data-back="2">← Voltar ao caderno</a></p></div>
+    <div class="c9-12"><canvas id="mtnextfm" width="480" height="300" aria-label="Ícone fm do projeto 02: uma onda que perde força com a distância"></canvas><p class="note v in">mais perto, mais forte.<small>projeto 02</small></p></div>
+   </div>
+   <div class="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 01 · Marte Um</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PROJETO 02 · UMA VIAGEM ================= -->
 <section class="view flow" data-view="uma-viagem" hidden>
  <div class="scrolly fly" id="fly">
   <div class="stage">
@@ -504,7 +617,7 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
    </figure>
    <div class="fly-text" id="flytext" aria-live="polite">
     <div class="fly-note fly-intro on">
-     <p class="eyebrow w">Projeto 01 · Instalação interativa · 2026 · Belo Horizonte</p>
+     <p class="eyebrow w">Projeto 02 · Instalação interativa · 2026 · Belo Horizonte</p>
      <h1 class="w">Uma <em>viagem.</em></h1>
      <p class="lead w">Uma viagem de ônibus por Belo Horizonte feita só de letras. Quanto mais perto da tela, <mark>mais a pessoa entra na cidade, na imagem e no som.</mark></p>
      <p class="w f">role: o vídeo anda pela grade e a viagem é anotada.</p>
@@ -581,23 +694,23 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  <div class="scrolly virar" id="virar">
   <div class="stage">
    <div class="g">
-    <div class="c1-7"><p class="eyebrow">Projeto 02 · Redes sociais e ativações · 2026 · Curitiba</p><h1 data-rl>Moov<span class="hand-em">&amp;</span>Go.</h1>
+    <div class="c1-7"><p class="eyebrow">Projeto 03 · Redes sociais e ativações · 2026 · Curitiba</p><h1 data-rl>Moov<span class="hand-em">&amp;</span>Go.</h1>
      <p class="lead">Acorde: três notas, um som só. Fisioterapia, beleza e comida saudável numa comunicação só, para quem passa por ali.</p>
-     <p><a class="btn" href="#moov-go">Abrir projeto 02 →</a> <a class="btn" href="#capa" data-back="2">← Voltar ao caderno</a></p></div>
-    <div class="c9-12"><canvas id="nextfm" width="480" height="300" aria-label="Ícone fm do projeto 02: três ondas que soam juntas"></canvas><p class="note v in">três mercados, um ritual de 1h30.<small>projeto 02</small></p></div>
+     <p><a class="btn" href="#moov-go">Abrir projeto 03 →</a> <a class="btn" href="#capa" data-back="3">← Voltar ao caderno</a></p></div>
+    <div class="c9-12"><canvas id="nextfm" width="480" height="300" aria-label="Ícone fm do projeto 03: três ondas que soam juntas"></canvas><p class="note v in">três mercados, um ritual de 1h30.<small>projeto 03</small></p></div>
    </div>
-   <div class="folha" id="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 01 · Uma viagem</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
+   <div class="folha" id="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 02 · Uma viagem</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
   </div>
  </div>
 </section>
 
-<!-- ================= PROJETO 02 ================= -->
+<!-- ================= PROJETO 03 · MOOV&GO ================= -->
 <section class="view flow" data-view="moov-go" hidden>
  <div class="g block mg-open">
   <div class="c1-5"><figure class="fig mg-phone"><video id="mgfilm" autoplay muted loop playsinline preload="metadata" poster="assets/caderno/moov-video-poster.webp?v=04b40b4d" aria-label="Vídeo de abertura da Moov&amp;Go, 13 segundos com som"><source src="assets/caderno/moov-video.mp4?v=8f38007d" type="video/mp4"></video>
    <figcaption class="figcap"><span><b>Fig. 1</b> Estamos abertos · reels · 13 s</span><button type="button" class="sound" id="mgsound" aria-pressed="false"><canvas id="mgwave" width="92" height="36" aria-hidden="true"></canvas><span>Ouvir com som</span></button></figcaption></figure></div>
   <div class="c7-12">
-   <p class="eyebrow">Projeto 02 · Redes sociais e ativações · 2026 · Curitiba</p>
+   <p class="eyebrow">Projeto 03 · Redes sociais e ativações · 2026 · Curitiba</p>
    <h1 data-rl>Moov<span class="hand-em">&amp;</span>Go.</h1>
    <p class="lead">Um hub de saúde que junta fisioterapia, beleza e comida saudável no mesmo endereço. O desafio era <mark>falar dos três mercados numa voz só</mark> e vender tudo junto, em serviços curtos, para quem passa por ali.</p>
    <p class="note v in">a identidade já existia. a minha parte: o perfil nas redes e a comunicação dos eventos.<small>o que eu fiz</small></p>
@@ -674,10 +787,10 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
    <div class="g">
     <div class="c1-7"><p class="eyebrow">Última página · quem escreveu este caderno</p><h1 data-rl>Sobre <em>Pedro.</em></h1>
      <p class="lead">O resultado é o começo. As escolhas contam o resto.</p>
-     <p><a class="btn" href="#sobre">Ler sobre mim →</a> <a class="btn" href="#capa" data-back="3">← Voltar ao caderno</a></p></div>
+     <p><a class="btn" href="#sobre">Ler sobre mim →</a> <a class="btn" href="#capa" data-back="4">← Voltar ao caderno</a></p></div>
     <div class="c9-12"><canvas id="mgnextfm" width="480" height="300" aria-label="Ícone fm do Pedro"></canvas><p class="note v in">design, branding, direção criativa e instalações.<small>sobre</small></p></div>
    </div>
-   <div class="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 02 · Moov&amp;Go</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
+   <div class="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 03 · Moov&amp;Go</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
   </div>
  </div>
 </section>
@@ -740,8 +853,9 @@ const HH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyVa
 
 /* ---------- projetos ---------- */
 const projects=[
- {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp?v=89b3d503',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
- {n:'02',id:'moov-go',title:'Moov&Go',f:'Acorde: três notas, um som só',c:'#f3b8d6',fm:{r:3,i:1.2},img:'assets/caderno/moov-poster.webp?v=1fb0aa6c',desc:'Redes sociais e ativações para um hub de saúde em Curitiba: fisioterapia, beleza e comida saudável numa comunicação só.'}
+ {n:'01',id:'marte-um',title:'Marte Um',f:'Ressonância: a letra da rua no cartaz',c:'#f7b267',fm:{r:1.25,i:1.8},img:'assets/caderno/marte-capa.webp?v=26bfe20d',desc:'Um cartaz tipográfico para o filme Marte Um: o título escrito como pixo no céu do bairro, em contraponto ao cartaz original.'},
+ {n:'02',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp?v=89b3d503',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
+ {n:'03',id:'moov-go',title:'Moov&Go',f:'Acorde: três notas, um som só',c:'#f3b8d6',fm:{r:3,i:1.2},img:'assets/caderno/moov-poster.webp?v=1fb0aa6c',desc:'Redes sociais e ativações para um hub de saúde em Curitiba: fisioterapia, beleza e comida saudável numa comunicação só.'}
 ];
 const ME={fm:{r:1.5,i:2},c:'#6a4bc4'};
 
@@ -1269,6 +1383,86 @@ const mgChapters=[
 const S2=makeStory({direct:true,view:'moov-go',chapters:mgChapters,sec:'mgstory',pile:'mgpile',cards:'mgcards',bar:'mgbar',count:'mgcount',endsec:'mgendsec',endpile:'mgendpile',endcount:'mgendcount'});
 window.__storyF2=()=>S2.f;
 
+/* ---------- projeto 01 · Marte Um ----------
+   Lupa: o cartaz original fica embaixo; passar o mouse (ou o dedo) pinta o meu por cima, como um spray.
+   Três ou quatro passadas bastam: quando mais da metade aparece, o resto se completa sozinho. Um clique abre tudo de uma vez. */
+const mtChapters=[
+ {"k": "Contexto", "t": "Um filme sobre sonhar alto.", "p": "Marte Um (2022), de Gabriel Martins, acompanha uma família negra da periferia de Contagem, em Minas Gerais. Deivinho, o caçula, quer ser astronauta e ir para Marte; o pai quer que ele vire jogador de futebol.", "hand": "o sonho é Marte. a rua é Contagem."},
+ {"k": "Desafio", "t": "Um cartaz feito de letra.", "p": "A proposta era um cartaz tipográfico para o filme. O original resolve com um planeta e um título limpo, e fala do sonho. Faltava o lugar de onde o sonho sai: o bairro, a rua, a família.", "hand": "o título precisava de endereço."},
+ {"k": "Decisão 01 · referência", "t": "A letra vem da rua.", "p": "Nas cenas do filme aparecem muros pichados, cartazes de oferta escritos à mão e faixas de festa. Junto com fotos do pixo nas fachadas da cidade, isso virou a referência: a letra que o Deivinho vê todo dia.", "hand": "muro, faixa, oferta: tudo é letra.", "img": "assets/caderno/marte-proc-rua.webp?v=fed9d440", "alt": "Fotos de pixação em portas, muros e prédios"},
+ {"k": "Decisão 02 · à mão", "t": "Escrever antes de desenhar.", "p": "O título foi escrito muitas vezes à mão, com caneta e pincel, até achar um traço com os ângulos do pixo e leitura clara. Depois a letra escolhida foi redesenhada em vetor.", "hand": "muitos MARTE UM até o certo.", "img": "assets/caderno/marte-proc-esbocos.webp?v=2edbbb71", "alt": "Esboços do título escrito à mão"},
+ {"k": "Decisão 03 · a cena", "t": "O sonho escrito no céu.", "p": "No lugar do planeta entra a cena do filme: Deivinho de bicicleta, de costas, olhando o bairro. O título acende no céu em laranja, a cor de Marte, como um letreiro ou um pixo que brilha.", "hand": "Marte não está longe: está escrito ali."},
+ {"k": "Resultado", "t": "O mesmo filme, outro olhar.", "p": "O cartaz original fala do sonho; o meu fala de onde ele nasce. Projeto apresentado em grupo com Ana Laura, Felipe Ávila, Maria Clara Nunes, Patrícia Gregório e Yasmin Cavalcanti.", "hand": "cartaz tipográfico: Pedro.fm."}
+];
+const S3=makeStory({direct:true,view:'marte-um',chapters:mtChapters,sec:'mtstory',pile:'mtpile',cards:'mtcards',bar:'mtbar',count:'mtcount',endsec:'mtendsec',endpile:'mtendpile',endcount:'mtendcount'});
+const mtLens=document.getElementById('mtlens'),mtCv=mtLens.querySelector('canvas'),mtCtx=mtCv.getContext('2d'),mtMine=mtLens.querySelector('.mt-mine');
+const mtMask=document.createElement('canvas');mtMask.width=48;mtMask.height=68;const mtM=mtMask.getContext('2d',{willReadFrequently:true});
+const mtMix=document.createElement('canvas');mtMix.width=240;mtMix.height=340;const mtX=mtMix.getContext('2d');
+const mtCap=document.getElementById('mtcap'),mtReset=document.getElementById('mtreset'),mtNote=document.getElementById('mtnote').querySelector('.swap'),mtBars=[...document.querySelectorAll('#mtmeter i')];
+const mtTouch=matchMedia('(hover: none)').matches;
+if(mtTouch){document.getElementById('mthint').textContent='passe o dedo ou toque';mtNote.textContent='passe o dedo 3 ou 4 vezes sobre o cartaz, ou toque nele.';}
+let mtP=null,mtLast=null,mtCov=0,mtFill=-1,mtBurst=null,mtDone=false,mtDirty=true,mtT0=performance.now(),mtNext=0;
+const MT_R=.21; // raio do spray, em fração da largura
+function mtSetNote(t){mtNote.style.opacity=0;setTimeout(()=>{mtNote.textContent=t;mtNote.style.opacity=1;},200);}
+function mtStamp(x,y){const W=mtMask.width,H=mtMask.height,R=MT_R*W;const g=mtM.createRadialGradient(x*W,y*H,0,x*W,y*H,R);
+ g.addColorStop(0,'rgba(0,0,0,.9)');g.addColorStop(.55,'rgba(0,0,0,.7)');g.addColorStop(1,'rgba(0,0,0,0)');mtM.fillStyle=g;mtM.beginPath();mtM.arc(x*W,y*H,R,0,7);mtM.fill();}
+function mtStroke(a,b){const d=Math.hypot(b.x-a.x,(b.y-a.y)*1.414),n=Math.max(1,Math.ceil(d/(MT_R*.35)));for(let i=1;i<=n;i++)mtStamp(a.x+(b.x-a.x)*i/n,a.y+(b.y-a.y)*i/n);}
+function mtCoverage(){const d=mtM.getImageData(0,0,mtMask.width,mtMask.height).data;let s=0;for(let i=3;i<d.length;i+=4)s+=d[i]>110?1:0;return s/(d.length/4);}
+function mtPos(e){const r=mtLens.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width),y:clamp((e.clientY-r.top)/r.height)};}
+function mtFinish(){if(mtDone)return;mtDone=true;mtLens.classList.add('done','touched');mtCap.textContent='o meu cartaz · tipografia em pixo';mtReset.hidden=false;
+ mtBars.forEach(b=>b.classList.add('on'));mtSetNote('o original olha para o céu. o meu olha para o bairro.');}
+function mtRevealAll(p){if(mtDone||mtFill>=0)return;mtLens.classList.add('touched');if(reduce){mtFinish();return;}mtBurst={x:p.x,y:p.y,t:performance.now()};mtDirty=true;}
+mtLens.addEventListener('pointermove',e=>{if(mtDone)return;if(e.pointerType!=='mouse'&&e.buttons===0&&e.pressure===0)return;const p=mtPos(e);
+ if(mtLast)mtStroke(mtLast,p);else mtStamp(p.x,p.y);mtLast=p;mtP=p;mtLens.classList.add('touched');mtDirty=true;
+ if(performance.now()>mtNext){mtNext=performance.now()+90;mtCov=mtCoverage();mtBars.forEach((b,i)=>b.classList.toggle('on',mtCov>i*.14+.04));if(mtCov>.55&&mtFill<0&&!mtBurst){mtFill=performance.now();}}});
+mtLens.addEventListener('pointerleave',()=>{mtP=null;mtLast=null;mtDirty=true;});
+mtLens.addEventListener('pointercancel',()=>{mtP=null;mtLast=null;mtDirty=true;});
+mtLens.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){mtP=null;mtLast=null;mtDirty=true;}});
+mtLens.addEventListener('click',e=>mtRevealAll(mtPos(e)));
+mtLens.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(mtDone)mtReset.click();else mtRevealAll({x:.5,y:.5});}});
+mtReset.addEventListener('click',()=>{mtM.clearRect(0,0,mtMask.width,mtMask.height);mtDone=false;mtFill=-1;mtBurst=null;mtCov=0;mtLast=null;mtP=null;
+ mtLens.classList.remove('done','touched');mtCap.textContent='o cartaz original';mtReset.hidden=true;mtBars.forEach(b=>b.classList.remove('on'));
+ mtSetNote(mtTouch?'passe o dedo 3 ou 4 vezes sobre o cartaz, ou toque nele.':'passe o mouse 3 ou 4 vezes sobre o cartaz, ou clique nele.');mtT0=performance.now();mtDirty=true;});
+function mtPaint(now){requestAnimationFrame(mtPaint);
+ if(current!=='marte-um'||mtDone||!mtMine.complete||!mtMine.naturalWidth)return;
+ const r=mtLens.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||r.width<10)return;
+ const idle=!mtLens.classList.contains('touched')&&!reduce;if(!mtDirty&&!idle&&!mtBurst&&mtFill<0)return;mtDirty=false;
+ const dpr=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(mtCv.width!==W||mtCv.height!==H){mtCv.width=W;mtCv.height=H;}
+ const MW=mtMix.width,MH=mtMix.height;mtX.globalCompositeOperation='source-over';mtX.clearRect(0,0,MW,MH);mtX.drawImage(mtMask,0,0,MW,MH);mtX.fillStyle='#000';
+ let ring=null;
+ if(mtP){ring={x:mtP.x,y:mtP.y,r:MT_R*.8};}
+ else if(idle){const t=(now-mtT0)/1000;ring={x:.5+.28*Math.sin(t*.9),y:.42+.22*Math.sin(t*.6+1),r:MT_R*.62};} // lupa fantasma: mostra que há outro cartaz embaixo
+ if(ring){mtX.beginPath();mtX.arc(ring.x*MW,ring.y*MH,ring.r*MW,0,7);mtX.fill();}
+ if(mtBurst){const k=clamp((now-mtBurst.t)/650),e=1-Math.pow(1-k,3);mtX.beginPath();mtX.arc(mtBurst.x*MW,mtBurst.y*MH,e*Math.hypot(MW,MH),0,7);mtX.fill();if(k>=1){mtBurst=null;mtFinish();}}
+ if(mtFill>=0){const k=clamp((now-mtFill)/450);mtX.globalAlpha=k*k;mtX.fillRect(0,0,MW,MH);mtX.globalAlpha=1;if(k>=1){mtFill=-1;mtFinish();}}
+ const c=mtCtx;c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.drawImage(mtMine,0,0,W,H);
+ c.globalCompositeOperation='destination-in';c.imageSmoothingEnabled=true;c.drawImage(mtMix,0,0,W,H);c.globalCompositeOperation='source-over';
+ if(ring){const x=ring.x*W,y=ring.y*H,rr=ring.r*W;c.lineWidth=2*dpr;c.strokeStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(x,y,rr,0,7);c.stroke();
+  c.strokeStyle='#6a4bc4';c.lineWidth=3*dpr;c.beginPath();c.arc(x,y,rr+2.5*dpr,0,7);c.stroke();
+  c.lineCap='round';c.lineWidth=7*dpr;c.beginPath();c.moveTo(x+rr*.72,y+rr*.72);c.lineTo(x+rr*1.12,y+rr*1.12);c.stroke();}
+}
+requestAnimationFrame(mtPaint);
+
+// Fig. 2: o recorte vertical se fecha sobre o menino e o cartaz aparece dentro dele
+const mtCrop=document.getElementById('mtcrop'),mtShade=document.getElementById('mtshade'),mtPoster=mtCrop.querySelector('.mt-poster'),mtCropStill=mtCrop.querySelector('.mt-still'),mtCenaCap=document.getElementById('mtcenacap');
+let mtCenaP=-1;
+function paintCena(){const sec=document.getElementById('mtcena');if(!sec.offsetParent)return;const p=reduce?1:progressOf(sec);if(Math.abs(p-mtCenaP)<.0005)return;mtCenaP=p;
+ const a=ez(clamp((p-.1)/.3)),b=ez(clamp((p-.48)/.3));
+ const L=.31*a,Wd=1-(1-.398)*a; // o menino está a 51% da largura; o cartaz tem 0,707 da altura
+ mtCrop.style.left=(L*100).toFixed(2)+'%';mtCrop.style.width=(Wd*100).toFixed(2)+'%';
+ mtCropStill.style.left=(-L/Wd*100).toFixed(2)+'%';mtCropStill.style.width=(100/Wd).toFixed(2)+'%';
+ mtCrop.style.outlineColor='rgba(106,75,196,'+(a*(1-b*.4)).toFixed(3)+')';mtShade.style.opacity=(a*.6+b*.25).toFixed(3);mtPoster.style.opacity=b.toFixed(3);
+ const t=b>.5?'o cartaz: a mesma cena, com o título no céu':a>.5?'o recorte vertical da cena':'cena do filme · Marte Um, 2022';if(mtCenaCap.textContent!==t)mtCenaCap.textContent=t;}
+// Fig. 3: as páginas do processo saem pela esquerda, uma a uma, na medida da rolagem
+const mtCards=[...document.querySelectorAll('#mtdeck figure')];let mtDeckF=-1;
+function paintDeck(){const sec=document.getElementById('mtproc');if(!sec.offsetParent)return;const n=mtCards.length;const f=reduce?0:clamp((progressOf(sec)-.06)/.82)*(n-1);
+ if(Math.abs(f-mtDeckF)<.0005)return;mtDeckF=f;
+ mtCards.forEach((el,i)=>{const d=i-f;
+  if(d<0){const a=Math.min(1,-d);el.style.transform='translateX('+(-a*70).toFixed(2)+'%) rotate('+(-a*7).toFixed(2)+'deg)';el.style.opacity=(1-a).toFixed(3);}
+  else{el.style.transform='translate('+(d*12).toFixed(1)+'px,'+(d*-10).toFixed(1)+'px) rotate('+(d*1.6).toFixed(2)+'deg) scale('+(1-d*.035).toFixed(4)+')';el.style.opacity=d>2.6?0:Math.min(1,2.6-d).toFixed(3);}
+  el.style.zIndex=20-i;});}
+function paintMarte(){paintCena();paintDeck();}
+
 // abertura: o vídeo toca sem som; o botão liga o som
 const mgFilm=document.getElementById('mgfilm'),mgSound=document.getElementById('mgsound');
 function mgSetSound(on){mgFilm.muted=!on;mgSound.setAttribute('aria-pressed',String(on));mgSound.querySelector('span').textContent=on?'Desligar o som':'Ouvir com som';}
@@ -1414,8 +1608,9 @@ function tick(ts){
  const t=reduce?0:ts/1000;
  drawFM(brand.getContext('2d'),brand.width,brand.height,brandSpec,t,{cycles:4});
  if(current==='uma-viagem'){
-  {const c=document.getElementById('nextfm');drawFM(c.getContext('2d'),c.width,c.height,projects[1],t,{cycles:3,amp:.16});}
+  {const c=document.getElementById('nextfm');drawFM(c.getContext('2d'),c.width,c.height,projects.find(p=>p.id==='moov-go'),t,{cycles:3,amp:.16});}
   const g=soundWave.getContext('2d');g.clearRect(0,0,92,36);g.strokeStyle='#1d2321';g.lineWidth=2;g.beginPath();const on=!film.muted;for(let x=0;x<=92;x+=2){const y=18-(on?12:2)*Math.sin(x*.25+t*8)*Math.sin(x*.035+t);x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+ if(current==='marte-um'){const c=document.getElementById('mtnextfm');drawFM(c.getContext('2d'),c.width,c.height,projects.find(p=>p.id==='uma-viagem'),t,{cycles:3,amp:.16});}
  if(current==='moov-go'){
   {const c=document.getElementById('mgnextfm');drawFM(c.getContext('2d'),c.width,c.height,ME,t,{cycles:3,amp:.16});}
   const g=document.getElementById('mgwave').getContext('2d');g.clearRect(0,0,92,36);g.strokeStyle='#1d2321';g.lineWidth=2;g.beginPath();const on=!mgFilm.muted;for(let x=0;x<=92;x+=2){const y=18-(on?12:2)*Math.sin(x*.25+t*8)*Math.sin(x*.035+t);x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
@@ -1436,6 +1631,7 @@ function onScroll(){
  paintVirar();
  if(current==='uma-viagem'){if(!reduce)walkK=clamp((progressOf(document.getElementById('walk'))-.08)/.84);paintFly();paintScenes();paintFlip();}
  if(current==='moov-go')paintMoov();
+ if(current==='marte-um')paintMarte();
  stories.forEach(S=>S.paint());
  paintSteps();
 }
