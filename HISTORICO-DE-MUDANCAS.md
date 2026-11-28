@@ -23,6 +23,13 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Ícone para o Google
+
+- Problema relatado: o resultado do Google aparecia sem o ícone do site.
+- Causa provável: o site só tinha o ícone em SVG, com o "fm" escrito como texto que depende da fonte. O Google procura também /favicon.ico e prefere imagens em tamanhos múltiplos de 48 px.
+- Novos arquivos na raiz, desenhados a partir do favicon.svg: favicon.ico (16, 32 e 48 px), icon-48.png, icon-96.png, icon-192.png, icon-512.png e apple-touch-icon.png (180 px). O index.html aponta para eles; o SVG continua para os navegadores.
+- O Google só troca o ícone quando volta a visitar o site, o que pode levar de alguns dias a algumas semanas. Pedir nova indexação no Search Console acelera.
+
 ## 28/11/2026 — Marte Um entra como projeto 01
 
 - Pedido: o cartaz tipográfico de Marte Um vira o primeiro projeto, em contraponto ao cartaz original e à cena original do filme. Uma viagem passa a 02 e Moov&Go a 03 (menu, caderno da capa, títulos, folhas que viram e botões "voltar ao caderno").
