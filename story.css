@@ -38,11 +38,27 @@
 .slide.has-cover .cover-image,.card.has-cover .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;animation:none}
 .slide.has-cover .cover-word,.card.has-cover .cover-word{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .slide.has-cover .slot,.card.has-cover .card-face{position:relative;z-index:2}
-/* Pagina do projeto na cor da capa (campo tinted) */
-.experience-flow.is-tinted{background:var(--project-color)}
 .story-youtube iframe{display:block;width:100%;height:auto;aspect-ratio:var(--image-ratio,16/9);border:0;background:#000}
 .experience-flow .story-youtube{width:min(1120px,calc(100vw - 48px));max-width:none;margin:12vh auto;position:relative;z-index:2}
 #case .experience-flow .story-youtube figcaption{background:transparent;padding:14px 0 0}
 /* Hover da capa animada na cor do projeto, no lugar do verde padrao */
 .project-map .card.has-cover .card-hover-tint{background:radial-gradient(circle 150px at var(--sx,50%) var(--sy,50%),var(--hover-tint,#e5ff5448),transparent 75%)}
 .project-map .card.has-cover:not(:disabled):is(:hover,:focus-visible){outline-color:var(--hover-color,#e5ff54)}
+/* Pagina escura com destaque na cor do projeto (campo dark) */
+body:has(.experience-flow.is-dark) #case,.experience-flow.is-dark{background:#0b0b0b;color:#f4f4ec}
+#case .experience-flow.is-dark :is(h1,h2,h3,p,li,strong,figcaption,.eyebrow,.flow-heading,.case-nav-label,.case-nav-next,.back,label,legend){color:#f4f4ec}
+#case .experience-flow.is-dark :is(figcaption,.eyebrow){color:#bdb7a8}
+#case .experience-flow.is-dark :is(input,textarea){background:#161616;color:#f4f4ec;border-color:#444}
+body:has(.experience-flow.is-dark) #signal-cursor .signal-ring{border-color:color-mix(in srgb,var(--accent-color,#e8c872) 60%,transparent)}
+body:has(.experience-flow.is-dark) #signal-cursor.action .signal-ring{background:color-mix(in srgb,var(--accent-color,#e8c872) 15%,transparent);border-color:var(--accent-color,#e8c872)}
+body:has(.experience-flow.is-dark) :is(button,a[href]):not(:disabled):hover{outline-color:#e8c872aa}
+body:has(.experience-flow.is-dark) :is(button,a[href]):not(:disabled):focus-visible{outline-color:#e8c872}
+body:has(.experience-flow.is-dark) :is(#gallery button:not(:disabled):hover,#case .back:hover){background:#e8c872;color:#101010;border-color:#e8c872}
+body:has(.experience-flow.is-dark) #sound-toggle[aria-pressed=true]{border-color:#e8c872;color:#e8c872}
+.story-youtube iframe{display:block;width:100%;height:auto;aspect-ratio:var(--image-ratio,16/9);border:0;background:#000}
+.experience-flow .story-youtube{width:min(1120px,calc(100vw - 48px));max-width:none;margin:12vh auto;position:relative;z-index:2}
+#case .experience-flow .story-youtube figcaption{background:transparent;padding:14px 0 0}
+#case .experience-flow.is-dark :is(.case-nav-next,.case-nav-back,.back){background:#141414;border-color:#333;color:#f4f4ec}
+#case .experience-flow.is-dark :is(.case-nav-next,.case-nav-back,.back) *{color:#f4f4ec}
+#case .experience-flow.is-dark :is(.case-nav-next,.case-nav-back,.back):hover{background:#e8c872;border-color:#e8c872}
+#case .experience-flow.is-dark :is(.case-nav-next,.case-nav-back,.back):hover *{color:#101010}

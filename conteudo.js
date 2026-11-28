@@ -9,6 +9,7 @@ const portfolioData = {
       "category": "INSTALAÇÃO INTERATIVA",
       "color": "#e8c872",
       "cover": "assets/onibus-capa.gif",
+      "dark": true,
       "lens": "A cidade escrita no corpo",
       "provisional": false,
       "metadata": [
@@ -85,19 +86,19 @@ const portfolioData = {
         },
         {
           "type": "pair",
-          "title": "Som que acompanha a distância.",
+          "title": "Como a interação funciona.",
           "pending": false,
           "imageSide": "right",
           "paragraphs": [
-            "A trilha mistura “Tambolelê”, de Carijós com Paraná, e BaianaSystem. A distância do público controla a mistura: de longe predomina uma, de perto entra a outra.",
-            "O áudio também mexe nas letras, que respondem aos graves, médios e agudos da música."
+            "Não há botão, toque ou instrução. A webcam acompanha o rosto de quem está diante da tela e a distância do corpo conduz a viagem, a imagem e o som ao mesmo tempo.",
+            "Quando a pessoa se mexe, a frase acende exatamente onde houve movimento. Se ela recua, a viagem volta para dentro do ônibus."
           ],
           "image": {
-            "src": "assets/onibus-03-cidade-silhueta.gif",
-            "alt": "Silhueta de uma pessoa formada por letras brancas diante do horizonte de Belo Horizonte, também feito de letras",
-            "caption": "03 / A SILHUETA NA CIDADE · INTERAÇÃO PELA WEBCAM",
-            "width": 640,
-            "height": 360
+            "src": "assets/onibus-06-interacao.gif",
+            "alt": "Uma pessoa vista pela janela do ônibus se aproxima e, perto da tela, vira uma silhueta de letras diante da cidade",
+            "caption": "03 / EXEMPLO DE INTERAÇÃO · A PESSOA SE APROXIMA E ENTRA NA CIDADE",
+            "width": 560,
+            "height": 315
           }
         },
         {
@@ -110,6 +111,15 @@ const portfolioData = {
             "Nos primeiros passos, a imagem vai para a janela e a cidade toma a tela. “Tambolelê” fica mais baixa e distante, com eco.",
             "Perto da metade do caminho, entra o baixo da BaianaSystem e a silhueta da pessoa aparece diante da cidade. A bateria, que de longe soa com eco, fica seca e próxima.",
             "Perto de 1 metro, “Tambolelê” some, entra a voz da BaianaSystem e o corpo passa a ser escrito com a frase “A CIDADE MORA EM MIM”. Se a pessoa recua, a viagem volta."
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Por que essa trilha.",
+          "pending": false,
+          "paragraphs": [
+            "O som conta a mesma viagem que a imagem. “Tambolelê”, de Carijós com Paraná, acompanha quem ainda está longe, dentro do ônibus. BaianaSystem chega com a cidade: mais urbana, coletiva, de rua.",
+            "A passagem de uma para a outra não é uma edição fixa. Quem mistura é o público, com o próprio corpo, como se a distância fosse o controle de um DJ. As letras também respondem aos graves, médios e agudos da música, então som e tipografia se movem juntos."
           ]
         },
         {
