@@ -120,7 +120,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .stage>.g{height:100%;align-content:center;row-gap:24px}
 
 /* ---- capa ---- */
-.book{height:620vh}
+.book{height:calc(var(--nf,8.4) * 74vh)}
 .book .stage>.g{grid-template-rows:auto minmax(0,1fr);align-content:stretch;padding-top:24px;padding-bottom:24px}
 .book-head{grid-column:1/span 8;display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
 .book-head h1{font-size:clamp(36px,4.2vw,60px);margin:0}
@@ -364,6 +364,63 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
 .folha-t{font:400 clamp(52px,8vw,120px)/1 var(--f-text);letter-spacing:-.03em;margin:0 0 12px}
 .folha-s{font:400 30px/1 var(--f-hand);color:var(--violet);margin:0}
 #nextfm{width:100%;height:auto;margin-bottom:12px}
+/* ---- projeto 02 · Moov&Go: as cores da marca só aparecem no material e na linha do tempo ---- */
+:root{--mg-fisio:#94c943;--mg-beauty:#c1272d;--mg-food:#e3036e}
+.mg-phone{max-width:340px;margin-inline:auto}
+.mg-phone video{display:block;width:100%;aspect-ratio:9/16;max-height:62vh;object-fit:cover;background:#000}
+.mg-open h1{font-size:clamp(48px,6vw,96px);margin:0 0 16px}
+.mg-open .lead{font-size:19px;max-width:38ch}
+.mg-ritual{height:520vh}
+.mg-car{position:relative;aspect-ratio:3/4;max-height:66vh;margin-inline:auto;perspective:1400px}
+.mg-car figure{position:absolute;inset:0;margin:0;background:var(--sheet);padding:10px;box-shadow:0 18px 30px -20px rgba(29,35,33,.8);transition:transform 1.1s cubic-bezier(.22,.61,.36,1),opacity .9s ease;will-change:transform,opacity}
+.mg-car img{display:block;width:100%;height:100%;object-fit:cover}
+.mg-car .dots{position:absolute;left:0;right:0;bottom:-26px;display:flex;justify-content:center;gap:6px}
+.mg-car .dots i{width:6px;height:6px;border-radius:50%;background:var(--grid-strong);transition:background .4s,transform .4s}
+.mg-car .dots i.on{background:var(--violet);transform:scale(1.3)}
+.mg-time{margin:8px 0 28px;max-width:520px}
+.mg-bar{position:relative;display:flex;gap:4px;height:14px}
+.mg-bar i{flex:1;background:color-mix(in srgb,var(--m) 22%,transparent);position:relative;overflow:hidden}
+.mg-bar i::after{content:"";position:absolute;inset:0;background:var(--m);transform:scaleX(var(--f,0));transform-origin:0 50%}
+.mg-bar b{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink);transition:left .9s cubic-bezier(.22,.61,.36,1)}
+.mg-hours,.mg-legs{display:flex;justify-content:space-between;font:400 12px/24px var(--f-mono);color:var(--ink-soft)}
+.mg-legs{font:400 22px/1.1 var(--f-hand);color:var(--ink)}
+.mg-legs span{flex:1;opacity:.35;transition:opacity .6s}.mg-legs span.on{opacity:1}
+.mg-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mg-trio figure{margin:0;background:var(--sheet);padding:8px 8px 0;box-shadow:0 14px 26px -18px rgba(29,35,33,.55)}
+.mg-trio figure:nth-child(1){rotate:-2deg}.mg-trio figure:nth-child(2){rotate:1.5deg;translate:0 18px}.mg-trio figure:nth-child(3){rotate:-1deg}
+.mg-trio img{display:block;width:100%;aspect-ratio:9/16;max-height:52vh;object-fit:cover}
+.mg-trio figcaption{font:400 22px/36px var(--f-hand);color:var(--ink);border-top:4px solid var(--m)}
+.card .card-img{display:block;max-width:180px;max-height:180px;object-fit:contain;margin:0 0 12px;box-shadow:0 8px 16px -10px rgba(29,35,33,.6)}
+.mg-agenda{height:560vh}
+.mg-agenda .stage>.g{height:auto;padding-top:24px}
+.mg-track{position:absolute;left:0;bottom:4vh;display:flex;gap:40px;padding:0 var(--gr) 0 var(--gl);will-change:transform}
+.mg-track figure{flex:none;margin:0;width:clamp(200px,22vw,300px);background:var(--sheet);padding:10px 10px 0;box-shadow:0 18px 30px -20px rgba(29,35,33,.8);transition:rotate .9s cubic-bezier(.22,.61,.36,1),scale .9s cubic-bezier(.22,.61,.36,1)}
+.mg-track figure:nth-child(odd){rotate:-1.5deg}.mg-track figure:nth-child(even){rotate:1.5deg;translate:0 -24px}
+.mg-track figure.on{scale:1.06;rotate:0deg}
+.mg-track img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000}
+.mg-track figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 2px 8px}
+.mg-track figcaption b{font:600 12px/24px var(--f-mono);letter-spacing:.1em;color:var(--violet);text-transform:uppercase}
+.mg-track figcaption span{font:400 22px/1.1 var(--f-hand)}
+.mg-vouchers{position:relative;height:370px;margin:8px 0 16px}
+.mg-vouchers img{position:absolute;left:0;top:0;width:min(88%,320px);box-shadow:0 14px 22px -16px rgba(29,35,33,.7);transition:rotate .6s,translate .6s}
+.mg-vouchers img:nth-child(1){rotate:-6deg;translate:0 10px}.mg-vouchers img:nth-child(2){rotate:3deg;translate:24px 60px}.mg-vouchers img:nth-child(3){rotate:-2deg;translate:8px 110px}.mg-vouchers img:nth-child(4){rotate:5deg;translate:30px 160px}
+.mg-vouchers:hover img:nth-child(2){translate:60px 70px}.mg-vouchers:hover img:nth-child(3){translate:-10px 130px}.mg-vouchers:hover img:nth-child(4){translate:70px 190px}
+#mgnextfm{width:100%;height:auto;margin-bottom:12px}
+@media(max-width:900px){
+ .mg-phone{max-width:min(200px,46vw)}.mg-phone video{max-height:34vh}
+ .mg-legs,#mgagnote{display:none}
+ .mg-phone .figcap>span{display:none}.mg-phone .figcap{justify-content:center}
+ .mg-open h1{font-size:52px}
+ .mg-ritual .c1-5,.mg-ritual .c7-12,.mg-cores .c1-5,.mg-cores .c7-12,.mg-pecas .c1-7,.mg-pecas .c9-12,.mg-agenda .c1-7,.mg-agenda .c9-12{grid-column:1/-1}
+ .mg-car{max-height:40vh;max-width:30vh}
+ .mg-ritual h2{font-size:30px;margin:0 0 8px}
+ .mg-legs{font-size:17px}
+ .mg-trio{gap:8px}.mg-trio img{max-height:34vh}.mg-trio figcaption{font-size:17px;line-height:28px}
+ .card .card-img{max-width:120px;max-height:120px}
+ .mg-track{gap:20px}.mg-track figure{width:58vw}
+ .mg-vouchers{height:250px}.mg-vouchers img{width:min(72%,250px)}
+}
+@media(prefers-reduced-motion:reduce){.mg-ritual,.mg-agenda{height:auto}.mg-track{position:relative;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -480,12 +537,103 @@ body.erasing,body.erasing *{cursor:var(--eraser),auto!important}
  <div class="scrolly virar" id="virar">
   <div class="stage">
    <div class="g">
-    <div class="c1-7"><p class="eyebrow">Projeto 02 · Identidade visual · em preparação</p><h1 data-rl>Identidade <span class="hand-em">visual.</span></h1>
-     <p class="lead">Harmônicos: uma nota, várias formas. Um sistema de marca que se desdobra como os harmônicos de uma nota.</p>
-     <p><a class="btn" href="#capa" data-back="2">← Voltar ao caderno</a></p></div>
-    <div class="c9-12"><canvas id="nextfm" width="480" height="300" aria-label="Ícone fm do projeto 02: uma onda com harmônicos"></canvas><p class="note v in">esta página ainda está sendo escrita.<small>projeto 02</small></p></div>
+    <div class="c1-7"><p class="eyebrow">Projeto 02 · Redes sociais e ativações · 2026 · Curitiba</p><h1 data-rl>Moov<span class="hand-em">&amp;</span>Go.</h1>
+     <p class="lead">Acorde: três notas, um som só. Fisioterapia, beleza e comida saudável numa comunicação só, para quem passa por ali.</p>
+     <p><a class="btn" href="#moov-go">Abrir projeto 02 →</a> <a class="btn" href="#capa" data-back="2">← Voltar ao caderno</a></p></div>
+    <div class="c9-12"><canvas id="nextfm" width="480" height="300" aria-label="Ícone fm do projeto 02: três ondas que soam juntas"></canvas><p class="note v in">três mercados, um ritual de 1h30.<small>projeto 02</small></p></div>
    </div>
    <div class="folha" id="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 01 · Uma viagem</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PROJETO 02 ================= -->
+<section class="view" data-view="moov-go" hidden>
+ <div class="g block mg-open">
+  <div class="c1-5"><figure class="fig mg-phone"><video id="mgfilm" autoplay muted loop playsinline preload="metadata" poster="assets/caderno/moov-video-poster.webp" aria-label="Vídeo de abertura da Moov&amp;Go, 13 segundos com som"><source src="assets/caderno/moov-video.mp4" type="video/mp4"></video>
+   <figcaption class="figcap"><span><b>Fig. 1</b> Estamos abertos · reels · 13 s</span><button type="button" class="sound" id="mgsound" aria-pressed="false"><canvas id="mgwave" width="92" height="36" aria-hidden="true"></canvas><span>Ouvir com som</span></button></figcaption></figure></div>
+  <div class="c7-12">
+   <p class="eyebrow">Projeto 02 · Redes sociais e ativações · 2026 · Curitiba</p>
+   <h1 data-rl>Moov<span class="hand-em">&amp;</span>Go.</h1>
+   <p class="lead">Um hub de saúde que junta fisioterapia, beleza e comida saudável no mesmo endereço. O desafio era <mark>falar dos três mercados numa voz só</mark> e vender tudo junto, em serviços curtos, para quem passa por ali.</p>
+   <p class="note v in">a identidade já existia. a minha parte: o perfil nas redes e a comunicação dos eventos.<small>o que eu fiz</small></p>
+  </div>
+ </div>
+
+ <div class="scrolly mg-ritual" id="mgritual">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-5"><p class="eyebrow">Fig. 2 · role: o carrossel passa como no celular</p>
+     <div class="mg-car" id="mgcar" role="img" aria-label="Carrossel do Instagram: tudo o que você resolve aqui em 1h30"></div></div>
+    <div class="c7-12">
+     <h2 data-rl>Três mercados, <span class="hand-em">um ritual.</span></h2>
+     <div class="mg-time" id="mgtime" aria-hidden="true">
+      <div class="mg-bar"><i style="--m:var(--mg-fisio)"></i><i style="--m:var(--mg-beauty)"></i><i style="--m:var(--mg-food)"></i><b id="mgdot"></b></div>
+      <div class="mg-hours"><span>08:30</span><span>09:00</span><span>09:30</span><span>10:00</span></div>
+      <div class="mg-legs"><span>recuperar o corpo</span><span>cuidar do visual</span><span>nutrir o corpo</span></div>
+     </div>
+     <p class="note v in" data-track="#mgritual" data-steps='["a promessa: tudo o que você resolve aqui em 1h30.","08:30 · recuperar o corpo: fisio, liberação, drenagem.","09:00 · cuidar do visual: escova, manicure, barba.","09:30 · nutrir o corpo: smoothie, salada, café.","10:00 · ritual concluído. três lojas viram uma rotina.","o fim vende a ideia, não um serviço: seu novo ritual."]'><span class="swap">a promessa: tudo o que você resolve aqui em 1h30.</span><small>o carrossel, quadro a quadro</small></p>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="g block mg-cores">
+  <div class="c1-5"><p class="eyebrow">Fig. 3 · uma cor para cada mercado</p><h2 data-rl>Antes de ler, <em>a cor avisa.</em></h2>
+   <p>Nos destaques, nos posts e nas placas, verde é fisio e recovery, vermelho é o Fast Beauty e magenta é a comida. As três juntas são a Moov&amp;Go.</p>
+   <p class="note v in">verde · vermelho · magenta<small>o código do perfil</small></p></div>
+  <div class="c7-12"><div class="mg-trio">
+   <figure style="--m:var(--mg-fisio)"><img src="assets/caderno/moov-destaque-fisio.webp" alt="Destaque Fisio: fisioterapia ortopédica, recovery, fisioterapia geriátrica e yoga" loading="lazy"><figcaption>fisio</figcaption></figure>
+   <figure style="--m:var(--mg-beauty)"><img src="assets/caderno/moov-destaque-beauty.webp" alt="Destaque Fast Beauty: corte, barba, camuflagem de brancos e acabamento" loading="lazy"><figcaption>fast beauty</figcaption></figure>
+   <figure style="--m:var(--mg-food)"><img src="assets/caderno/moov-destaque-food.webp" alt="Destaque Healthy Food: faça seu pedido pelo iFood" loading="lazy"><figcaption>healthy food</figcaption></figure>
+  </div></div>
+ </div>
+
+ <div class="scrolly story" id="mgstory">
+  <div class="stage">
+   <div class="g">
+    <div class="story-head"><p class="eyebrow">A história do projeto · role: o post-it de cima sai da pilha, é lido e cai para o fim da página</p><h2 data-rl>Como três lojas <em>viram uma.</em></h2></div>
+    <div class="pilezone" id="mgpile" aria-hidden="true"></div>
+    <div class="cardzone" id="mgcards" aria-live="polite"></div>
+    <div class="story-foot"><span class="count" id="mgcount" hidden></span><span class="stepbar" id="mgbar"></span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="scrolly mg-agenda" id="mgagenda">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-7"><p class="eyebrow">Fig. 4 · role: a agenda anda de janeiro a abril</p><h2 data-rl>Uma data, <span class="hand-em">um motivo para entrar.</span></h2></div>
+    <div class="c9-12"><p class="note v in" id="mgagnote"><span class="swap">29 jan · save the date</span><small>ativações de 2026</small></p></div>
+   </div>
+   <div class="mg-track" id="mgtrack"></div>
+  </div>
+ </div>
+
+ <div class="g block mg-pecas">
+  <div class="c1-7"><p class="eyebrow">Fig. 5 · na loja e na calçada</p><figure class="fig"><img src="assets/caderno/moov-placa-mockup-fisio.webp" alt="Placa preta da Moov&amp;Go com a lista de serviços de fisio, na calçada" loading="lazy"><figcaption class="figcap"><span><b>Fig. 5</b> Placa de calçada · frente Fisio, verso Fast Beauty</span></figcaption></figure></div>
+  <div class="c9-12"><h2 data-rl>O post vira <em>papel.</em></h2>
+   <div class="mg-vouchers" aria-label="Vouchers da Moov&amp;Go">
+    <img src="assets/caderno/moov-voucher-recovery.webp" alt="Voucher: você ganhou um recovery completo" loading="lazy"><img src="assets/caderno/moov-voucher-smoothie.webp" alt="Voucher: você ganhou um smoothie" loading="lazy"><img src="assets/caderno/moov-voucher-salao.webp" alt="Voucher: você ganhou salão" loading="lazy"><img src="assets/caderno/moov-voucher-yoga.webp" alt="Voucher: você ganhou um mês de yoga gratuito" loading="lazy">
+   </div>
+   <p class="note v in">vouchers para parceiros e eventos, placa, flyer e wide banner.<small>as peças impressas</small></p></div>
+ </div>
+
+ <div class="g block"><div class="wide" data-contact></div></div>
+ <div class="g block" id="mgendsec" data-label="O que caiu da pilha">
+  <p class="count" id="mgendcount" style="grid-column:1/-1;text-align:center;margin:0 0 12px"></p>
+  <div class="c3-10"><div class="endpile" id="mgendpile" aria-label="Pilha com os post-its que caíram da história"></div></div>
+ </div>
+
+ <div class="scrolly virar" id="mgvirar">
+  <div class="stage">
+   <div class="g">
+    <div class="c1-7"><p class="eyebrow">Última página · quem escreveu este caderno</p><h1 data-rl>Sobre <em>Pedro.</em></h1>
+     <p class="lead">O resultado é o começo. As escolhas contam o resto.</p>
+     <p><a class="btn" href="#sobre">Ler sobre mim →</a> <a class="btn" href="#capa" data-back="3">← Voltar ao caderno</a></p></div>
+    <div class="c9-12"><canvas id="mgnextfm" width="480" height="300" aria-label="Ícone fm do Pedro"></canvas><p class="note v in">design, branding, direção criativa e instalações.<small>sobre</small></p></div>
+   </div>
+   <div class="folha" aria-hidden="true"><div class="folha-in"><p class="eyebrow">Fim do projeto 02 · Moov&amp;Go</p><p class="folha-t">Virar a <em>página</em></p><p class="folha-s">role para virar →</p></div></div>
   </div>
  </div>
 </section>
@@ -549,12 +697,7 @@ const HH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyVa
 /* ---------- projetos ---------- */
 const projects=[
  {n:'01',id:'uma-viagem',title:'Uma viagem',f:'Distância e intensidade',c:'#e8c872',fm:{r:2,i:2.2,decay:1},img:'assets/caderno/cidade-poster.webp',desc:'Instalação em Belo Horizonte: letras formam um ônibus, a cidade passa pela janela e, de perto, o corpo de quem chega vira texto.'},
- {n:'02',title:'Identidade visual',f:'Harmônicos: uma nota, várias formas',c:'#c4c96a',fm:{r:3,i:1.2},desc:'Um sistema de marca que se desdobra como os harmônicos de uma nota. Projeto a selecionar.'},
- {n:'03',title:'Direção criativa',f:'Interferência: duas fontes, um desenho',c:'#b8a8e0',fm:{r:1.05,i:3},desc:'Duas ideias que se somam ou se apagam até virar uma direção. Projeto a selecionar.'},
- {n:'04',title:'Design editorial',f:'Batimentos: o ritmo de duas frequências',c:'#ef795b',fm:{r:.5,i:4},desc:'Ritmo de leitura feito do encontro de duas grades. Projeto a selecionar.'},
- {n:'05',title:'Design de experiência',f:'Difração: a onda contorna o obstáculo',c:'#9fc3d1',fm:{r:4,i:1.6},desc:'O caminho de quem usa, que contorna os obstáculos e continua. Projeto a selecionar.'},
- {n:'06',title:'Redes sociais',f:'Eco: a mensagem que volta',c:'#d9c5ef',fm:{r:2.5,i:2.8},desc:'Conteúdo que bate no público e volta em resposta. Projeto a selecionar.'},
- {n:'07',title:'Endomarketing',f:'Ressonância: quando o grupo vibra junto',c:'#8fcfc1',fm:{r:1,i:1},desc:'Comunicação interna que acerta a frequência da equipe. Projeto a selecionar.'}
+ {n:'02',id:'moov-go',title:'Moov&Go',f:'Acorde: três notas, um som só',c:'#f3b8d6',fm:{r:3,i:1.2},img:'assets/caderno/moov-poster.webp',desc:'Redes sociais e ativações para um hub de saúde em Curitiba: fisioterapia, beleza e comida saudável numa comunicação só.'}
 ];
 const ME={fm:{r:1.5,i:2},c:'#6a4bc4'};
 
@@ -590,6 +733,7 @@ function route(){
  ss=scrollY;
  v.querySelectorAll('.note:not(.in)').forEach(n=>{if(io)io.observe(n);});
  const film=document.getElementById('film');if(current!=='uma-viagem'){film.pause();setSound(false);flipVid.pause();}else if(!reduce)film.play().catch(()=>{});
+ moovRoute();
  dispatchEvent(new Event('resize'));setTimeout(()=>{dirty=true;},60);
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-back]');if(a)returnTo=Number(a.dataset.back)/(N_FLIP+.4);});
@@ -642,7 +786,7 @@ function layoutPanels(){
   sp.style.height=Math.round(vhS*1.6+over)+'px';});
 }
 let lateralX=0,waveE=0;
-const MEDIA='figure,video,canvas,img,.stack,.flip,.pilezone,.cardzone,#notebook,.endpile,.portrait,.fly-video';
+const MEDIA='figure,video,canvas,img,.stack,.flip,.pilezone,.cardzone,#notebook,.endpile,.portrait,.fly-video,.mg-car,.mg-trio,.mg-vouchers';
 const sideEl=document.getElementById('sidelabel');let sideTxt='';
 function setLabel(t){if(!t||t===sideTxt)return;sideTxt=t;sideEl.classList.add('erase');clearTimeout(sideEl._t);
  sideEl._t=setTimeout(()=>{ // espera a borracha terminar antes de escrever
@@ -689,7 +833,8 @@ function paintSteps(){
 }
 
 /* ---------- capa: caderno 3D, sempre inteiro e legível ---------- */
-const N_FLIP=8;let bookP=0,spread=-1;
+const N_FLIP=projects.length+1;let bookP=0,spread=-1;
+document.getElementById('book').style.setProperty('--nf',N_FLIP+.4);
 const anno=document.getElementById('bookanno'),dots=document.getElementById('bookdots');
 dots.innerHTML=Array.from({length:N_FLIP+1},(_,s)=>'<button type="button" aria-label="'+(s===0?'Capa':s===N_FLIP?'Sobre Pedro':'Projeto '+projects[s-1].n)+'"><i></i></button>').join('');
 [...dots.children].forEach((b,s)=>b.addEventListener('click',()=>{const bk=document.getElementById('book');const run=bk.offsetHeight-(innerHeight-HH());scrollTo({top:bk.getBoundingClientRect().top+scrollY-HH()+run*Math.min(.999,(s+.08)/(N_FLIP+.4)),behavior:'smooth'});}));
@@ -698,7 +843,7 @@ function paintCard(s){
  if(s===spread)return;spread=s;
  [...dots.children].forEach((el,i)=>el.classList.toggle('on',i===s));
  let h;
- if(s===0)h='<p class="w n">CADERNO DE PROJETOS · 2026</p><p class="w t">Caderno de ondas</p><p class="w h">sete projetos de design, instalação e direção criativa.</p><p class="w h">cada um contado como um estudo de onda sonora.</p><p class="w f">role para abrir ↓</p>';
+ if(s===0)h='<p class="w n">CADERNO DE PROJETOS · 2026</p><p class="w t">Caderno de ondas</p><p class="w h">projetos de design, instalação e comunicação.</p><p class="w h">cada um contado como um estudo de onda sonora.</p><p class="w f">role para abrir ↓</p>';
  else if(s===N_FLIP)h='<p class="w n">ÚLTIMA PÁGINA</p><p class="w t">Sobre Pedro</p><p class="w h">quem escreveu este caderno.</p><p class="w f">base: Belo Horizonte</p><p class="w b"><a class="btn" href="#sobre">Ler sobre mim →</a></p>';
  else{const p=projects[s-1];h='<p class="w n">PROJETO '+p.n+'</p><p class="w t">'+p.title+'</p>'+sentences(p.desc).map(x=>'<p class="w h">'+x+'</p>').join('')+'<p class="w f">'+p.f+'</p>'+(p.id?'<p class="w b"><a class="btn" href="#'+p.id+'">Abrir projeto →</a></p>':'<p class="w b"><span class="btn" style="opacity:.45">Em preparação</span></p>');}
  anno.innerHTML=h;anno._lines=[...anno.querySelectorAll('.w')];
@@ -721,8 +866,8 @@ new p5(p=>{
   g.fill(...VIOLET);g.textFont('JetBrains Mono');g.textStyle(p.BOLD);g.textSize(11*S);g.text('CADERNO DE PROJETOS',76,116);
   fmOn(g,ME,70,124,170,60);
   g.fill(...INK);g.textFont('Newsreader');g.textStyle(p.ITALIC);g.textSize(32*S);let y=wrap(g,'Caderno de ondas',76,226,280,34*S);
-  g.textFont('Nanum Pen Script');g.textStyle(p.NORMAL);g.textSize(22*S);g.fill(...INK,190);y=wrap(g,S>1?'7 projetos + sobre mim':'design, instalações e direção criativa',76,y+6,280,22*S);
-  if(S===1){g.textSize(20);g.text('7 projetos + um pouco sobre mim, no fim',76,y+4);}
+  g.textFont('Nanum Pen Script');g.textStyle(p.NORMAL);g.textSize(22*S);g.fill(...INK,190);y=wrap(g,S>1?projects.length+' projetos + sobre mim':'design, instalações e direção criativa',76,y+6,280,22*S);
+  if(S===1){g.textSize(20);g.text(projects.length+' projetos + um pouco sobre mim, no fim',76,y+4);}
   g.textFont('JetBrains Mono');g.textStyle(p.NORMAL);g.textSize(10*S);g.fill(205);
   if(S===1)projects.forEach((s,i)=>g.text(s.n+'  '+s.title.toUpperCase(),60,402+i*18));
   g.textSize(11*S);g.fill(220);g.text('PEDRO.FM · Nº 01 · 2026',60,560);return g;}
@@ -785,8 +930,8 @@ new p5(p=>{
   p.push();p.translate(pw/2,0,-4);p.texture(tex.backCover);p.plane(pw,ph);p.pop();
   p.stroke(...VIOLET);p.strokeWeight(2);p.noFill();for(let k=0;k<13;k++){const y=-ph/2+ph*(k+.5)/13;p.push();p.translate(0,y,0);p.rotateX(Math.PI/2);p.ellipse(0,0,unit*.05,unit*.05,12);p.pop();}
   p.noStroke();
-  for(let i=7;i>=0;i--){
-   const a=clamp(f-i);const lift=Math.sin(a*Math.PI)*unit*.05;const zRest=(1-a)*(8-i)*.9+a*(i+1)*.9;
+  for(let i=N_FLIP-1;i>=0;i--){
+   const a=clamp(f-i);const lift=Math.sin(a*Math.PI)*unit*.05;const zRest=(1-a)*(N_FLIP-i)*.9+a*(i+1)*.9;
    p.push();p.translate(0,0,zRest+lift);p.rotateY(-a*Math.PI);
    if(i===0)page(tex.cover,tex.inside,pw,ph);else page(tex.front[i-1],tex.back[i-1],pw,ph);
    p.pop();
@@ -927,81 +1072,155 @@ const chapters=[
  {k:'Decisão 03 · o som',t:'Por que essa trilha.',p:'Tambolelê acompanha quem ainda está longe, dentro do ônibus. BaianaSystem chega com a cidade: urbana, coletiva, de rua. Quem mistura as duas é o público, com o corpo, como se a distância fosse o controle de um DJ.',hand:'vozes, baixo e bateria entram pelo caminho.',svg:'<svg viewBox="0 0 260 72" aria-hidden="true"><text x="0" y="12">TAMBOLELÊ</text><path d="M0 22 H200" stroke="#1d2321" stroke-width="6" opacity=".85"/><text x="0" y="46">BAIANASYSTEM</text><path d="M70 56 H260" stroke="#e8c872" stroke-width="6"/><text x="0" y="72">2 m</text><text x="225" y="72">1 m</text></svg>'},
  {k:'Resultado',t:'A cidade mora em mim.',p:'Sem público, a tela fica parada dentro do ônibus. Com alguém diante dela, a viagem anda, a trilha muda e a frase passa a ser escrita no corpo de quem chegou perto. Roda a 60 quadros por segundo e grava a própria sessão com som.',hand:'conceito, design, programação e trilha: Pedro.fm.',svg:''}
 ];
+/* a mesma interação serve para todos os projetos: makeStory recebe o projeto (view), os elementos e os post-its */
+const stories=[];
+function makeStory(o){
+ const {view,chapters}=o,$=id=>document.getElementById(id);
+ const sec=$(o.sec),pile=$(o.pile),zone=$(o.cards),bar=$(o.bar),cnt=$(o.count),endpile=$(o.endpile),endCount=$(o.endcount),endsec=$(o.endsec);
+ sec.style.setProperty('--n',chapters.length);
+ bar.innerHTML='<i></i>'.repeat(chapters.length);
+ pile.innerHTML=chapters.map((c,i)=>'<article class="pn" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' · '+c.k+'</p><p class="h">'+c.hand+'</p></article>').join('');
+ zone.innerHTML=chapters.map((c,i)=>'<article class="card'+(c.img?' has-img':'')+'" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' de '+String(chapters.length).padStart(2,'0')+' · '+c.k+'</p><h3>'+c.t+'</h3><p>'+c.p+'</p>'+(c.svg||'')+(c.img?'<img class="card-img" src="'+c.img+'" alt="'+(c.alt||'')+'" loading="lazy">':'')+'<p class="hand">'+c.hand+'</p></article>').join('');
+ const notes=[...pile.children],cards=[...zone.children];
+ endpile.innerHTML=chapters.map((c,i)=>'<div class="blk" style="--pc:'+PC[i%PC.length]+'"><span>'+String(i+1).padStart(2,'0')+' · '+c.k+'</span></div>').join('');
+ const eblks=[...endpile.children];
+ const S={view,sec,f:0,init:false,fallen:0};
+ const on=()=>!reduce&&current===view&&!!sec.offsetParent;
+ /* a história anda no próprio ritmo: a rolagem diz para qual post-it ir, e a animação chega lá com velocidade
+    máxima de ~0,5 post-it por segundo. Assim, mesmo rolando rápido, cada post-it sobe, fica e cai com calma. */
+ S.step=dt=>{
+  if(!on())return false;
+  const fT=progressOf(sec)*chapters.length,diff=fT-S.f;
+  if(!S.init||Math.abs(diff)>2.5){S.f=fT;S.init=true;return true;}
+  if(Math.abs(diff)<.0005)return false;
+  const v=Math.sign(diff)*Math.min(.5,Math.max(.06,Math.abs(diff)*1.6)); // post-its por segundo
+  const step=v*dt/1000;S.f=Math.abs(step)>=Math.abs(diff)?fT:S.f+step;return true;
+ };
+ S.paint=()=>{
+  if(current!==view||!sec.offsetParent)return;
+  const n=chapters.length,G=grid();
+  const f=reduce?0:S.f;
+  const cur=Math.min(n-1,Math.floor(f)),ph=f-cur;
+  const zw=pile.clientWidth,zh=pile.clientHeight,size=G.mob?Math.min(zh*.72,zw*.3):Math.min(zw*.56,zh*.5);
+  const zr=pile.getBoundingClientRect(),cr=zone.getBoundingClientRect();
+  let fell=0;
+  chapters.forEach((c,i)=>{
+   const sp=spot(i,zw,zh,size),note=notes[i],card=cards[i];
+   note.style.width=size+'px';
+   // estado de cada post-it: na pilha → sobe (0–.3) → lido → cai para o fim da página (.72–1)
+   let rise=0,fall=0;
+   if(i<cur){rise=1;fall=1;}else if(i===cur){rise=ez(clamp(ph/.3));fall=ez(clamp((ph-.72)/.28));}
+   if(f>=n-.001&&i===n-1){rise=1;fall=1;}
+   if(fall>=1)fell++;
+   note.style.transform='translate3d('+sp.x.toFixed(1)+'px,'+sp.y.toFixed(1)+'px,0) rotate('+sp.r+'deg)';
+   note.style.opacity=rise>0?0:1;note.style.zIndex=10+(n-i);
+   const ch=card.offsetHeight,cw=card.offsetWidth;
+   const sx=(zr.left+sp.x)-cr.left,sy=(zr.top+sp.y)-cr.top;
+   const er=ez(rise);
+   let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-14)/ch);}
+   const tx=sx*(1-er)+(cw*(1-fit)/2)*er,ty=sy*(1-er)+(G.mob?up:Math.max(0,(zone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+fit*er;
+   const drop=fall*(innerHeight+ch);
+   card.style.transform='translate3d('+tx.toFixed(1)+'px,'+(ty+drop).toFixed(1)+'px,'+(Math.sin(er*Math.PI)*80).toFixed(1)+'px) rotate('+(sp.r*(1-er)).toFixed(2)+'deg) scale('+sc.toFixed(3)+') rotateX('+(-fall*35).toFixed(1)+'deg)';
+   card.style.transformOrigin='0 0';
+   card.style.opacity=rise>0&&fall<1?1:0;card.style.zIndex=10+i;
+  });
+  S.fallen=fell;
+  [...bar.children].forEach((b,i)=>b.classList.toggle('on',i<=cur));
+  cnt.textContent='na pilha: '+Math.max(0,n-cur-(ph>0?1:0))+' · lendo: '+String(cur+1).padStart(2,'0')+' · caíram: '+fell;
+  S.paintEnd();
+ };
+ /* fim da página: a pilha vista de lado, só com os post-its que caíram, centralizada.
+    Eles caem um a um quando a seção aparece e sobem de volta quando se rola para cima. */
+ S.paintEnd=()=>{
+  if(!endsec.offsetParent)return;const G=grid();
+  const zw=endpile.clientWidth,zh=endpile.clientHeight,bh=G.mob?40:48,w=Math.min(zw,G.w(4));
+  const est=endpile.closest('.stage');const enter=est&&est._e!=null?est._e:1;const count=reduce?chapters.length:S.fallen;
+  eblks.forEach((b,j)=>{b.style.setProperty('--bh',bh+'px');b.style.width=w+'px';
+   const x=(zw-w)/2+(hash(j*3+1)-.5)*Math.min(28,zw-w),y=zh-(j+1)*bh;
+   const a=reduce?1:ez(clamp(enter*(count+1.2)-j));
+   b.style.transform='translate3d('+x.toFixed(1)+'px,'+(y-(1-a)*innerHeight*.7).toFixed(1)+'px,0) rotateX('+((1-a)*40).toFixed(1)+'deg)';
+   b.style.opacity=j<count&&a>0?1:0;b.style.zIndex=10+j;});
+  endCount.textContent=count?count+' de '+chapters.length+' post-its caíram da história.':'Os post-its aparecem aqui quando caem da pilha lá em cima.';
+ };
+ /* a rolagem para em cada post-it: quando a pessoa solta, a página desliza até o post-it mais próximo aberto para leitura */
+ S.snap=()=>{
+  if(!on())return;
+  const n=chapters.length,r=sec.getBoundingClientRect(),hh=HH(),run=r.height-(innerHeight-hh);if(run<=0)return;
+  const f=((hh-r.top)/run)*n;if(f<.15||f>n-.2)return;
+  const k=Math.max(0,Math.min(n-1,Math.round(f-.5))),target=r.top+scrollY-hh+((k+.5)/n)*run;
+  if(Math.abs(target-scrollY)>4)scrollTo({top:target,behavior:'smooth'});
+ };
+ stories.push(S);return S;
+}
 const PC=['#fff3b0','#ffd9c7','#d9f0e4','#e4dcff','#fde7a8','#d6ecf5','#ffd0dc'];
-const storySec=document.getElementById('story');storySec.style.setProperty('--n',chapters.length);
-const pilezone=document.getElementById('pilezone'),cardzone=document.getElementById('cardzone');
-const storyBar=document.getElementById('storybar'),storyCount=document.getElementById('storycount');
-storyBar.innerHTML='<i></i>'.repeat(chapters.length);
-pilezone.innerHTML=chapters.map((c,i)=>'<article class="pn" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' · '+c.k+'</p><p class="h">'+c.hand+'</p></article>').join('');
-cardzone.innerHTML=chapters.map((c,i)=>'<article class="card" style="--pc:'+PC[i%PC.length]+'"><p class="k">'+String(i+1).padStart(2,'0')+' de '+String(chapters.length).padStart(2,'0')+' · '+c.k+'</p><h3>'+c.t+'</h3><p>'+c.p+'</p>'+(c.svg||'')+'<p class="hand">'+c.hand+'</p></article>').join('');
-const notes=[...pilezone.children],cards=[...cardzone.children];
-let fallen=0;
 // lugares na pilha de cima (fração do espaço livre + giro pequeno): post-its colados uns sobre os outros, como na foto de referência.
-// funciona para qualquer quantidade: depois do 7º, os lugares se repetem com um pequeno deslocamento.
+// funciona para qualquer quantidade: depois do 8º, os lugares se repetem com um pequeno deslocamento.
 const SPOT=[[.5,.5,-3],[.1,.12,4],[.9,.18,-5],[.22,.86,3],[.82,.9,-2],[.55,.04,5],[.0,.55,-4],[1,.6,2]];
 function spot(i,zw,zh,size){const [fx,fy,r]=SPOT[i%SPOT.length],k=Math.floor(i/SPOT.length);return {x:fx*(zw-size)+k*10,y:fy*(zh-size)+k*10,r};}
-/* a história anda no próprio ritmo: a rolagem diz para qual post-it ir, e a animação chega lá com velocidade
-   máxima de ~0,5 post-it por segundo. Assim, mesmo rolando rápido, cada post-it sobe, fica e cai com calma. */
-let storyF=0,storyInit=false;window.__storyF=()=>storyF;
-function storyStep(dt){
- if(reduce||current!=='uma-viagem'||!storySec.offsetParent)return false;
- const fT=progressOf(storySec)*chapters.length,diff=fT-storyF;
- if(!storyInit||Math.abs(diff)>2.5){storyF=fT;storyInit=true;return true;}
- if(Math.abs(diff)<.0005)return false;
- const v=Math.sign(diff)*Math.min(.5,Math.max(.06,Math.abs(diff)*1.6)); // post-its por segundo
- const step=v*dt/1000;storyF=Math.abs(step)>=Math.abs(diff)?fT:storyF+step;return true;
-}
-function paintStory(){
- if(!storySec.offsetParent)return;
- const n=chapters.length,G=grid();
- const f=reduce?0:storyF; // posição mostrada: segue a rolagem com velocidade máxima (ver storyStep)
- const cur=Math.min(n-1,Math.floor(f)),ph=f-cur;
- const zw=pilezone.clientWidth,zh=pilezone.clientHeight,size=G.mob?Math.min(zh*.72,zw*.3):Math.min(zw*.56,zh*.5);
- const zr=pilezone.getBoundingClientRect(),cr=cardzone.getBoundingClientRect();
- let fell=0;
- chapters.forEach((c,i)=>{
-  const sp=spot(i,zw,zh,size),note=notes[i],card=cards[i];
-  note.style.width=size+'px';
-  // estado de cada post-it: na pilha → sobe (0–.2) → lido → cai para o fim da página (.8–1)
-  let rise=0,fall=0;
-  if(i<cur){rise=1;fall=1;}else if(i===cur){rise=ez(clamp(ph/.3));fall=ez(clamp((ph-.72)/.28));}
-  if(f>=n-.001&&i===n-1){rise=1;fall=1;}
-  if(fall>=1)fell++;
-  note.style.transform='translate3d('+sp.x.toFixed(1)+'px,'+sp.y.toFixed(1)+'px,0) rotate('+sp.r+'deg)';
-  note.style.opacity=rise>0?0:1;note.style.zIndex=10+(n-i); // o 01 fica por cima
-  // o cartão nasce do post-it da pilha (mesmo lugar, tamanho e giro), endireita em 3D, é lido e cai
-  const ch=card.offsetHeight,cw=card.offsetWidth;
-  const sx=(zr.left+sp.x)-cr.left,sy=(zr.top+sp.y)-cr.top;
-  const er=ez(rise);
-  let fit=1,up=0;if(G.mob){up=zr.top-cr.top;fit=Math.min(1,(innerHeight-zr.top-14)/ch);}
-  const tx=sx*(1-er)+(cw*(1-fit)/2)*er,ty=sy*(1-er)+(G.mob?up:Math.max(0,(cardzone.clientHeight-ch)/2))*er,sc=(size/cw)*(1-er)+fit*er;
-  const drop=fall*(innerHeight+ch);
-  card.style.transform='translate3d('+tx.toFixed(1)+'px,'+(ty+drop).toFixed(1)+'px,'+(Math.sin(er*Math.PI)*80).toFixed(1)+'px) rotate('+(sp.r*(1-er)).toFixed(2)+'deg) scale('+sc.toFixed(3)+') rotateX('+(-fall*35).toFixed(1)+'deg)';
-  card.style.transformOrigin='0 0';
-  card.style.opacity=rise>0&&fall<1?1:0;card.style.zIndex=10+i;
- });
- fallen=fell;
- [...storyBar.children].forEach((b,i)=>b.classList.toggle('on',i<=cur));
- storyCount.textContent='na pilha: '+Math.max(0,n-cur-(ph>0?1:0))+' · lendo: '+String(cur+1).padStart(2,'0')+' · caíram: '+fell;
- paintEnd();
+const S1=makeStory({view:'uma-viagem',chapters,sec:'story',pile:'pilezone',cards:'cardzone',bar:'storybar',count:'storycount',endsec:'endsec',endpile:'endpile',endcount:'endcount'});
+window.__storyF=()=>S1.f;
+/* ---------- projeto 02 · Moov&Go ---------- */
+const mgChapters=[
+ {k:'Contexto',t:'Um endereço, três negócios.',p:'A Moov&Go, em Curitiba, reúne fisioterapia e recovery, um salão rápido (o Fast Beauty) e uma cozinha de smoothies e lanches saudáveis. A identidade visual já existia. Eu entrei para cuidar do perfil nas redes e da comunicação dos eventos.',hand:'fisio + beleza + comida = wellness.'},
+ {k:'Desafio',t:'Três públicos, uma conversa.',p:'Quem procura fisioterapia nem sempre pensa em salão, e quem pede um smoothie nem sempre pensa em recovery. O desafio era falar dos três sem parecer três lojas dividindo um perfil, e vender tudo junto para quem passa pela região com pouco tempo.',hand:'pouco tempo, três motivos para entrar.'},
+ {k:'Decisão 01 · cor',t:'Uma cor para cada mercado.',p:'Verde para fisio e recovery, vermelho para o Fast Beauty, magenta para a comida. A cor diz do que o post fala antes da leitura, e as três lado a lado são a própria Moov&Go.',hand:'a cor avisa antes do texto.',svg:'<svg viewBox="0 0 260 40" aria-hidden="true"><rect x="0" y="8" width="80" height="24" fill="#94c943"/><rect x="88" y="8" width="80" height="24" fill="#c1272d"/><rect x="176" y="8" width="80" height="24" fill="#e3036e"/></svg>'},
+ {k:'Decisão 02 · tempo',t:'Vender tempo, não serviço.',p:'Em vez de anunciar cada serviço sozinho, a comunicação vende o encaixe na rotina: blocos curtos que, somados, viram um ritual de 1h30, com corpo, visual e nutrição no mesmo lugar e sem deslocamento.',hand:'08:30 → 10:00, tudo resolvido.',img:'assets/caderno/moov-car-001.webp',alt:'Primeiro quadro do carrossel: tudo o que você resolve aqui em 1h30'},
+ {k:'Decisão 03 · a rua',t:'Levar a Moov para fora.',p:'Quem passa na calçada precisa de um motivo para entrar. As datas viraram ativações: inauguração com Smoothie Day, CarnaRun no carnaval, Yoga para Mulheres, Semana do Consumidor e Dia Mundial da Saúde, com vouchers, placas e flyer no ponto.',hand:'cada data, um convite.',img:'assets/caderno/moov-carnarun-3.webp',alt:'Post da Moov&Go no CarnaRun'},
+ {k:'O que eu fiz',t:'Perfil e eventos, de janeiro a abril.',p:'Posts, carrosséis, capas de reels e de destaques no Instagram, e as peças das ativações: save the date, cartazes, vouchers, placas de calçada, flyer e wide banner. Sem números de resultado para mostrar aqui; o que fica é o sistema.',hand:'redes e eventos: Pedro.fm. identidade: já existia.'}
+];
+const S2=makeStory({view:'moov-go',chapters:mgChapters,sec:'mgstory',pile:'mgpile',cards:'mgcards',bar:'mgbar',count:'mgcount',endsec:'mgendsec',endpile:'mgendpile',endcount:'mgendcount'});
+window.__storyF2=()=>S2.f;
+
+// abertura: o vídeo toca sem som; o botão liga o som
+const mgFilm=document.getElementById('mgfilm'),mgSound=document.getElementById('mgsound');
+function mgSetSound(on){mgFilm.muted=!on;mgSound.setAttribute('aria-pressed',String(on));mgSound.querySelector('span').textContent=on?'Desligar o som':'Ouvir com som';}
+mgSound.addEventListener('click',()=>{const on=mgFilm.muted;mgSetSound(on);if(on)mgFilm.play().catch(()=>{});});
+function moovRoute(){if(current!=='moov-go'){mgFilm.pause();mgSetSound(false);}else if(!reduce)mgFilm.play().catch(()=>{});}
+
+// o ritual: o carrossel passa quadro a quadro e a linha do tempo de 1h30 enche com as cores dos três mercados
+const mgCar=document.getElementById('mgcar'),N_CAR=6;
+mgCar.innerHTML=Array.from({length:N_CAR},(_,i)=>'<figure><img src="assets/caderno/moov-car-00'+(i+1)+'.webp" alt="" loading="lazy"></figure>').join('')+'<div class="dots">'+'<i></i>'.repeat(N_CAR)+'</div>';
+const mgSlides=[...mgCar.querySelectorAll('figure')],mgDots=[...mgCar.querySelectorAll('.dots i')];
+const mgSegs=[...document.querySelectorAll('#mgtime .mg-bar i')],mgLegs=[...document.querySelectorAll('#mgtime .mg-legs span')],mgDot=document.getElementById('mgdot');
+let mgK=-1;
+function paintRitual(){
+ const sec=document.getElementById('mgritual');if(!sec.offsetParent)return;
+ const p=reduce?0:progressOf(sec),k=Math.min(N_CAR-1,Math.floor(p*N_CAR*.999));
+ if(k!==mgK){mgK=k; // troca de quadro com calma (transição de 1,1 s no CSS), como passar o dedo no carrossel
+  mgSlides.forEach((f,i)=>{const d=i-k;f.style.opacity=d<0||d>2?0:1;f.style.zIndex=20-Math.abs(d);
+   f.style.transform=d<0?'translateX(-70%) rotate(-8deg)':'translate('+(d*14)+'px,'+(d*10)+'px) rotate('+(d*2.5)+'deg) scale('+(1-d*.04)+')';});
+  mgDots.forEach((el,i)=>el.classList.toggle('on',i===k));
+  // quadros 2 a 4 = os três mercados; 5 e 6 = ritual completo
+  mgSegs.forEach((s,i)=>s.style.setProperty('--f',k>i+1?1:k===i+1?.55:0));
+  mgLegs.forEach((s,i)=>s.classList.toggle('on',k===i+1||k>=4));
+  mgDot.style.left=(k<=0?0:k>=4?100:(k-1+.5)/3*100)+'%';
+ }
 }
 
-/* fim da página: a pilha vista de lado, só com os post-its que caíram, centralizada.
-   Eles caem um a um quando a seção aparece e sobem de volta quando se rola para cima. */
-const endpile=document.getElementById('endpile'),endCount=document.getElementById('endcount');
-endpile.innerHTML=chapters.map((c,i)=>'<div class="blk" style="--pc:'+PC[i%PC.length]+'"><span>'+String(i+1).padStart(2,'0')+' · '+c.k+'</span></div>').join('');
-const eblks=[...endpile.children];
-function paintEnd(){
- const sec=document.getElementById('endsec');if(!sec.offsetParent)return;const G=grid();
- const zw=endpile.clientWidth,zh=endpile.clientHeight,bh=G.mob?40:48,w=Math.min(zw,G.w(G.mob?4:4));
- const est=endpile.closest('.stage');const enter=est&&est._e!=null?est._e:1;const count=reduce?chapters.length:fallen;
- eblks.forEach((b,j)=>{b.style.setProperty('--bh',bh+'px');b.style.width=w+'px';
-  const x=(zw-w)/2+(hash(j*3+1)-.5)*Math.min(28,zw-w),y=zh-(j+1)*bh;          // de baixo para cima, com leve deslocamento como na foto
-  const a=reduce?1:ez(clamp(enter*(count+1.2)-j));                           // caem na ordem em que caíram lá em cima
-  b.style.transform='translate3d('+x.toFixed(1)+'px,'+(y-(1-a)*innerHeight*.7).toFixed(1)+'px,0) rotateX('+((1-a)*40).toFixed(1)+'deg)';
-  b.style.opacity=j<count&&a>0?1:0;b.style.zIndex=10+j;});
- endCount.textContent=count?count+' de '+chapters.length+' post-its caíram da história.':'Os post-its aparecem aqui quando caem da pilha lá em cima.';
+// agenda: as ativações passam da direita para a esquerda; a do meio da tela fica em destaque
+const mgEvents=[
+ ['29 jan','save the date','assets/caderno/moov-save-the-date.webp','Save the date da inauguração, 7 de fevereiro'],
+ ['3 fev','smoothie day','assets/caderno/moov-smoothie-day.webp','Smoothie Day na inauguração'],
+ ['12 fev','carnarun','assets/caderno/moov-carnarun-3.webp','A Moov&Go estará presente no CarnaRun, de 14 a 17 de fevereiro'],
+ ['18 fev','voucher recovery','assets/caderno/moov-voucher-recovery.webp','Voucher de recovery completo'],
+ ['6 mar','yoga para mulheres','assets/caderno/moov-yoga.webp','Post Yoga para Mulheres'],
+ ['11 mar','protocolos de recovery','assets/caderno/moov-recovery-1.webp','Post Protocolos de Recovery Moov'],
+ ['17 mar','is coming','assets/caderno/moov-is-coming.webp','Post: algo grande está chegando, com um copo gigante de smoothie andando'],
+ ['22 mar','semana do consumidor','assets/caderno/moov-consumidor.webp','Ofertas da Semana do Consumidor'],
+ ['7 abr','dia mundial da saúde','assets/caderno/moov-dia-saude.webp','Post do Dia Mundial da Saúde']
+];
+const mgTrack=document.getElementById('mgtrack'),mgAgNote=document.getElementById('mgagnote').querySelector('.swap');
+mgTrack.innerHTML=mgEvents.map(e=>'<figure><img src="'+e[2]+'" alt="'+e[3]+'" loading="lazy"><figcaption><b>'+e[0]+'</b><span>'+e[1]+'</span></figcaption></figure>').join('');
+const mgItems=[...mgTrack.children];let mgOn=-1;
+function paintAgenda(){
+ const sec=document.getElementById('mgagenda');if(!sec.offsetParent||reduce)return;
+ const p=clamp((progressOf(sec)-.05)/.9),run=Math.max(0,mgTrack.scrollWidth-innerWidth);
+ mgTrack.style.transform='translate3d('+(-p*run).toFixed(1)+'px,0,0)';
+ const mid=innerWidth/2;let best=0,bd=1e9;mgItems.forEach((f,i)=>{const r=f.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i;}});
+ if(best!==mgOn){mgOn=best;mgItems.forEach((f,i)=>f.classList.toggle('on',i===best));
+  mgAgNote.style.opacity=0;setTimeout(()=>{mgAgNote.textContent=mgEvents[best][0]+' · '+mgEvents[best][1];mgAgNote.style.opacity=1;},200);}
 }
+function paintMoov(){paintRitual();paintAgenda();}
 
 /* ---------- p5 · Video Capture: no verso da foto, cada quadro do vídeo vira letras (brilho = tamanho e cor) ---------- */
 new p5(p=>{
@@ -1093,41 +1312,37 @@ function tick(ts){
  if(current==='uma-viagem'){
   {const c=document.getElementById('nextfm');drawFM(c.getContext('2d'),c.width,c.height,projects[1],t,{cycles:3,amp:.16});}
   const g=soundWave.getContext('2d');g.clearRect(0,0,92,36);g.strokeStyle='#1d2321';g.lineWidth=2;g.beginPath();const on=!film.muted;for(let x=0;x<=92;x+=2){const y=18-(on?12:2)*Math.sin(x*.25+t*8)*Math.sin(x*.035+t);x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+ if(current==='moov-go'){
+  {const c=document.getElementById('mgnextfm');drawFM(c.getContext('2d'),c.width,c.height,ME,t,{cycles:3,amp:.16});}
+  const g=document.getElementById('mgwave').getContext('2d');g.clearRect(0,0,92,36);g.strokeStyle='#1d2321';g.lineWidth=2;g.beginPath();const on=!mgFilm.muted;for(let x=0;x<=92;x+=2){const y=18-(on?12:2)*Math.sin(x*.25+t*8)*Math.sin(x*.035+t);x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
  if(!reduce)requestAnimationFrame(tick);
 }
 
-/* ---------- fim do projeto: a folha vira (0° a -180°) e mostra o começo do projeto 02 ---------- */
-const folha=document.getElementById('folha');
-function paintVirar(){const sec=document.getElementById('virar');if(!sec.offsetParent)return;
+/* ---------- fim do projeto: a folha vira (0° a -180°) e mostra o começo do próximo projeto ---------- */
+function paintVirar(){document.querySelectorAll('.view:not([hidden]) .virar').forEach(sec=>{const folha=sec.querySelector('.folha');if(!folha||!sec.offsetParent)return;
  const k=reduce?1:progressOf(sec);const a=.5-.5*Math.cos(Math.PI*clamp((k-.08)/.72));const ang=-178*a;
  folha.style.transform='rotateY('+ang.toFixed(2)+'deg)';folha.style.setProperty('--sh',Math.sin(a*Math.PI).toFixed(3));
- folha.style.opacity=a>=.999?0:1;} // nunca muda a visibilidade: o palco escondido esconde a folha junto
+ folha.style.opacity=a>=.999?0:1;});} // nunca muda a visibilidade: o palco escondido esconde a folha junto
 
 /* ---------- rolagem ---------- */
 let dirty=true;
 function onScroll(){
  paintReveal(); // primeiro o palco lateral: as outras partes leem em que ponto da chegada cada palco está
  if(current==='capa'&&!reduce)bookP=progressOf(document.getElementById('book'));
- if(current==='uma-viagem'){paintVirar();}
- if(current==='uma-viagem'){if(!reduce)walkK=clamp((progressOf(document.getElementById('walk'))-.08)/.84);paintFly();paintScenes();paintFlip();paintStory();}
+ paintVirar();
+ if(current==='uma-viagem'){if(!reduce)walkK=clamp((progressOf(document.getElementById('walk'))-.08)/.84);paintFly();paintScenes();paintFlip();}
+ if(current==='moov-go')paintMoov();
+ stories.forEach(S=>S.paint());
  paintSteps();
 }
-addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(snapStory,240);},{passive:true});
-/* a rolagem para em cada post-it: quando a pessoa solta, a página desliza até o post-it mais próximo aberto para leitura */
+addEventListener('scroll',()=>{dirty=true;clearTimeout(snapT);snapT=setTimeout(()=>stories.forEach(S=>S.snap()),240);},{passive:true});
 let snapT=0;
-function snapStory(){
- if(reduce||current!=='uma-viagem'||!storySec.offsetParent)return;
- const n=chapters.length,r=storySec.getBoundingClientRect(),hh=HH(),run=r.height-(innerHeight-hh);if(run<=0)return;
- const f=((hh-r.top)/run)*n;if(f<.15||f>n-.2)return; // entrando ou saindo da história: deixa livre
- const k=Math.max(0,Math.min(n-1,Math.round(f-.5))),target=r.top+scrollY-hh+((k+.5)/n)*run;
- if(Math.abs(target-scrollY)>4)scrollTo({top:target,behavior:'smooth'});
-}
 addEventListener('resize',()=>{dirty=true;});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;
  // desliza com constante de tempo de 380 ms (mais calmo); saltos grandes (links, menu) não se arrastam pela página inteira
  if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/600));
- if(dirty||Math.abs(d)>=.5){dirty=false;storyStep(dt);onScroll();}else if(storyStep(dt))paintStory();requestAnimationFrame(loop);}
+ if(dirty||Math.abs(d)>=.5){dirty=false;stories.forEach(S=>S.step(dt));onScroll();}else stories.forEach(S=>{if(S.step(dt))S.paint();});requestAnimationFrame(loop);}
 setupPanels();layoutPanels();addEventListener('resize',()=>{layoutPanels();});
 route();
 document.querySelectorAll('.gridlay .cols i').forEach((c,i)=>c.style.setProperty('--d',(i*45)+'ms'));

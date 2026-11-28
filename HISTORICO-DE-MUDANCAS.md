@@ -23,6 +23,14 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Moov&Go entra como projeto 02
+
+- O caderno agora mostra só os projetos com conteúdo: capa, 01 Uma viagem, 02 Moov&Go e Sobre. Os projetos 03 a 07, que estavam vazios, saíram do caderno 3D, do menu de post-its e dos pontos de navegação. O número de folhas segue a lista `projects`.
+- Página nova da Moov&Go (`#moov-go`): vídeo de abertura com botão de som, carrossel do ritual de 1h30 com linha do tempo nas cores dos três mercados, os três destaques, seis post-its da história, agenda das ativações que anda com a rolagem, placa e vouchers, formulário, pilha final e folha que vira para Sobre.
+- A pilha de post-its virou uma função (`makeStory`), usada pelos dois projetos. A folha que vira também vale para qualquer projeto.
+- Mídia nova em `assets/caderno/moov-*` (imagens em WebP e vídeo recomprimido, cerca de 1,9 MB no total).
+- Verificado no computador e no celular: cliques, vídeo, som, pilha final, menu e formulário nos projetos 01 e 02, sem erros.
+
 ## 28/11/2026 — Post-its com ritmo próprio
 
 - Antes, a animação da história seguia a rolagem ao pé da letra: um giro rápido da roda do mouse (ou a parada automática) trocava o post-it quase na hora.

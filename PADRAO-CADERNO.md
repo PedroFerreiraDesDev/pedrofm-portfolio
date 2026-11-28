@@ -33,7 +33,8 @@ Uma viagem (projeto 01) é o modelo. Todo projeto novo segue este padrão para a
 7. A pilha lateral, só com os post-its que caíram.
 8. Virar a página: uma folha gira como num livro e mostra o começo do próximo projeto.
 
-O número de post-its muda por projeto; a interação é a mesma.
+O número de post-its muda por projeto; a interação é a mesma. Para um projeto novo, chame `makeStory({view, chapters, sec, pile, cards, bar, count, endsec, endpile, endcount})` com os ids da seção dele (veja Moov&Go, projeto 02).
+Só entram no caderno projetos com conteúdo: acrescente o item em `projects` quando a página existir.
 
 ## Onde mexer
 
