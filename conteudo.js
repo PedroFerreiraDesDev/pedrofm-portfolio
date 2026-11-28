@@ -119,6 +119,16 @@ const portfolioData = {
           }
         },
         {
+          "type": "video",
+          "video": {
+            "youtube": "Nzzh81aGCPQ",
+            "alt": "Uma viagem — trecho de 45 segundos da instalação interativa",
+            "caption": "06 / A INSTALAÇÃO EM FUNCIONAMENTO · TRECHO DE 45 S",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
           "type": "text",
           "title": "Créditos.",
           "pending": false,
