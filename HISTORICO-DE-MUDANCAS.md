@@ -23,6 +23,12 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Post-its com ritmo próprio
+
+- Antes, a animação da história seguia a rolagem ao pé da letra: um giro rápido da roda do mouse (ou a parada automática) trocava o post-it quase na hora.
+- Agora a rolagem só diz para qual post-it ir. A animação chega lá com velocidade máxima de meio post-it por segundo, então cada troca (subir, ficar, cair) leva cerca de 2,5 s, rolando rápido ou devagar. Pulos grandes, como os do menu, continuam imediatos.
+- Verificado com medição do tempo da troca no computador e no celular, além do teste completo de cliques.
+
 ## 28/11/2026 — Caderno sem o quadrado de sombra e post-its mais calmos
 
 - Saiu o retângulo cinza de sombra desenhado atrás do caderno 3D. Ele aparecia como um quadrado ao virar a página. A sombra agora segue o contorno do caderno (drop-shadow no canvas).

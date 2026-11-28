@@ -940,10 +940,21 @@ let fallen=0;
 // funciona para qualquer quantidade: depois do 7º, os lugares se repetem com um pequeno deslocamento.
 const SPOT=[[.5,.5,-3],[.1,.12,4],[.9,.18,-5],[.22,.86,3],[.82,.9,-2],[.55,.04,5],[.0,.55,-4],[1,.6,2]];
 function spot(i,zw,zh,size){const [fx,fy,r]=SPOT[i%SPOT.length],k=Math.floor(i/SPOT.length);return {x:fx*(zw-size)+k*10,y:fy*(zh-size)+k*10,r};}
+/* a história anda no próprio ritmo: a rolagem diz para qual post-it ir, e a animação chega lá com velocidade
+   máxima de ~0,5 post-it por segundo. Assim, mesmo rolando rápido, cada post-it sobe, fica e cai com calma. */
+let storyF=0,storyInit=false;window.__storyF=()=>storyF;
+function storyStep(dt){
+ if(reduce||current!=='uma-viagem'||!storySec.offsetParent)return false;
+ const fT=progressOf(storySec)*chapters.length,diff=fT-storyF;
+ if(!storyInit||Math.abs(diff)>2.5){storyF=fT;storyInit=true;return true;}
+ if(Math.abs(diff)<.0005)return false;
+ const v=Math.sign(diff)*Math.min(.5,Math.max(.06,Math.abs(diff)*1.6)); // post-its por segundo
+ const step=v*dt/1000;storyF=Math.abs(step)>=Math.abs(diff)?fT:storyF+step;return true;
+}
 function paintStory(){
  if(!storySec.offsetParent)return;
  const n=chapters.length,G=grid();
- const f=reduce?0:progressOf(storySec)*n; // um trecho de rolagem por post-it
+ const f=reduce?0:storyF; // posição mostrada: segue a rolagem com velocidade máxima (ver storyStep)
  const cur=Math.min(n-1,Math.floor(f)),ph=f-cur;
  const zw=pilezone.clientWidth,zh=pilezone.clientHeight,size=G.mob?Math.min(zh*.72,zw*.3):Math.min(zw*.56,zh*.5);
  const zr=pilezone.getBoundingClientRect(),cr=cardzone.getBoundingClientRect();
@@ -1116,7 +1127,7 @@ let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;
  // desliza com constante de tempo de 380 ms (mais calmo); saltos grandes (links, menu) não se arrastam pela página inteira
  if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/600));
- if(dirty||Math.abs(d)>=.5){dirty=false;onScroll();}requestAnimationFrame(loop);}
+ if(dirty||Math.abs(d)>=.5){dirty=false;storyStep(dt);onScroll();}else if(storyStep(dt))paintStory();requestAnimationFrame(loop);}
 setupPanels();layoutPanels();addEventListener('resize',()=>{layoutPanels();});
 route();
 document.querySelectorAll('.gridlay .cols i').forEach((c,i)=>c.style.setProperty('--d',(i*45)+'ms'));
