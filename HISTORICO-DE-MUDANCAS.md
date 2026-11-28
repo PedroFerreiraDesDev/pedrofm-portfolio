@@ -23,6 +23,11 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Topo: "PEDRO.FM" antes do símbolo
+
+- Pedido: voltar ao estilo anterior do topo (PEDRO.FM em letra mono, maiúscula e cinza), mas com o nome antes do símbolo fm.
+- No celular o nome fica menor (8,5 px) e o símbolo com 30 px, para caber na primeira coluna sem cortar.
+
 ## 28/11/2026 — Ícone para o Google
 
 - Problema relatado: o resultado do Google aparecia sem o ícone do site.
