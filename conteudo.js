@@ -8,6 +8,7 @@ const portfolioData = {
       "title": "Ônibus Tipográfico",
       "category": "INSTALAÇÃO INTERATIVA",
       "color": "#e8c872",
+      "cover": "assets/onibus-capa.gif",
       "lens": "A cidade escrita no corpo",
       "provisional": false,
       "metadata": [

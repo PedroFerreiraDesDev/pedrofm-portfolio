@@ -16,7 +16,7 @@ for(const p of data.projects){
   if(['text','pair'].includes(b.type)&&(!Array.isArray(b.paragraphs)||b.paragraphs.some(t=>typeof t!=='string')))errors.push(p.id+': paragraphs deve ser uma lista de textos');
   if(['pair','image'].includes(b.type))image(b.image,p.id);
   if(b.type==='pair'&&!['left','right'].includes(b.imageSide))errors.push(p.id+': imageSide deve ser left ou right');
-  if(b.type==='video'){asset(b.video?.src,p.id,8*1024*1024);dimensions(b.video,p.id);if(!/\.mp4(?:\?|$)/i.test(b.video?.src||''))errors.push(p.id+': o bloco de vídeo aceita MP4');if(b.video?.poster)asset(b.video.poster,p.id,200*1024);else warnings.push(p.id+': vídeo sem poster');if(b.video?.captions)asset(b.video.captions,p.id,300*1024);}
+  if(b.type==='video'&&typeof b.video?.youtube==='string'){if(!/^[A-Za-z0-9_-]{11}$/.test(b.video.youtube))errors.push(p.id+': ID do YouTube inválido');}else if(b.type==='video'){asset(b.video?.src,p.id,8*1024*1024);dimensions(b.video,p.id);if(!/\.mp4(?:\?|$)/i.test(b.video?.src||''))errors.push(p.id+': o bloco de vídeo aceita MP4');if(b.video?.poster)asset(b.video.poster,p.id,200*1024);else warnings.push(p.id+': vídeo sem poster');if(b.video?.captions)asset(b.video.captions,p.id,300*1024);}
   if(b.type==='file'){asset(b.file?.src,p.id,5*1024*1024);if(!b.file?.label)warnings.push(p.id+': informe tipo e tamanho no rótulo do arquivo');}
  }
 }

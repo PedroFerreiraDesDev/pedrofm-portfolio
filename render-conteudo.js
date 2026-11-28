@@ -23,6 +23,7 @@ function textContentBlock(block){
 }
 
 function videoContent(video){
+ if(video&&typeof video.youtube==='string'&&/^[A-Za-z0-9_-]{11}$/.test(video.youtube)){const yw=mediaDimension(video.width,1280),yh=mediaDimension(video.height,720);return '<figure class="story-visual story-video story-youtube" style="--image-ratio:'+yw+'/'+yh+'"><iframe src="https://www.youtube-nocookie.com/embed/'+video.youtube+'?rel=0" title="'+escapeContent(video.alt||'Vídeo do projeto')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'+(video.caption?'<figcaption>'+escapeContent(video.caption)+'</figcaption>':'')+'</figure>';}
  if(!video||!safeAsset(video.src))return '<p class="pending">Use um vídeo em assets/ ou um endereço HTTPS.</p>';
  const width=mediaDimension(video.width,1280),height=mediaDimension(video.height,720);
  const poster=safeAsset(video.poster)?' poster="'+escapeContent(video.poster)+'"':'';
