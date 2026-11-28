@@ -23,6 +23,17 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 28/11/2026 — Navegação mais leve
+
+- Problema relatado: a navegação ainda parecia estranha, com piscadas e travadas.
+- Medição feita durante a rolagem, quadro a quadro, com o perfil de desempenho do Chrome, em cada página.
+- Capa: o caderno 3D reenviava as 9 páginas (desenhadas em p5.Graphics) para a placa de vídeo a cada quadro. Era quase todo o trabalho da capa. Agora cada página é desenhada uma vez e guardada como imagem fixa. Tempo de script na rolagem: de 37,9 s para 0,4 s no teste.
+- Uma viagem: as 5 cenas eram WebP animados (5 MB, pesados de decodificar). Viraram vídeos mp4 mudos em loop (1,3 MB), e só a cena da frente toca. O vídeo principal foi de 4,1 MB para 3,1 MB. As letras do verso da foto desenham a 15 quadros/s e só quando aparecem; o desenho da distância, a 30 quadros/s. Tempo de script: de 2,1 s para 0,65 s, sem tarefas longas.
+- Pontos do fundo: canvas 2D simples, a 30 quadros/s, sem p5.
+- O conteúdo acompanha a rolagem mais de perto: o atraso caiu de 600 ms para 260 ms.
+- O menu do topo perdeu o desfoque de fundo, que pesava em toda a rolagem.
+- A mídia do site foi de cerca de 12 MB para 6,6 MB.
+
 ## 28/11/2026 — Rolagem da Moov&Go sem idas e voltas
 
 - Problema relatado: na página da Moov&Go a rolagem parecia travada; as imagens passavam rápido demais ou era preciso rolar para frente e para trás até funcionar.

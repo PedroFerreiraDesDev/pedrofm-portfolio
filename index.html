@@ -52,7 +52,7 @@ section.block{margin:0 0 120px}
 .view[hidden]{display:none!important}
 
 /* ---- topo: marca à esquerda, post-its no centro, olho à direita ---- */
-.top{position:sticky;top:0;z-index:40;height:var(--hh);align-items:center;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--grid-strong)}
+.top{position:sticky;top:0;z-index:40;height:var(--hh);align-items:center;background:var(--paper);border-bottom:1px solid var(--grid-strong)}
 .brand{grid-column:1/span 2;min-width:0;overflow:hidden;white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none;font:600 11px/1.25 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
 .brand canvas{width:76px;height:32px}
 .postits{grid-column:3/span 8;min-width:0;display:flex;justify-content:flex-start;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;padding:8px 2px}
@@ -157,7 +157,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .scenes{height:560vh}
 .stack{position:relative;aspect-ratio:16/10.4;perspective:1600px;perspective-origin:50% 0;clip-path:inset(-40% -12% -4px -12%)}
 .sc{position:absolute;inset:0;margin:0;background:var(--sheet);padding:10px 10px 34px;box-shadow:0 18px 30px -20px rgba(29,35,33,.8);transform-origin:50% 0;will-change:transform,opacity}
-.sc img{width:100%;height:100%;object-fit:contain;background:#000}
+.sc img,.sc video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .sc .tag{position:absolute;left:10px;right:10px;bottom:8px;display:flex;justify-content:space-between;font:400 12px var(--f-mono);color:var(--ink-soft)}
 .scene-text{position:relative;min-height:360px}
 .scene-text .body{position:absolute;inset:0 0 auto 0}
@@ -918,11 +918,12 @@ new p5(p=>{
   g.fill(255);g.rect(95,90,260,320);g.fill(...VIOLET,40);g.rect(109,104,232,260);g.fill(...VIOLET);g.textFont('Nanum Pen Script');g.textSize(30*S);g.text('foto do Pedro',125,240);
   tape(g,170,90);tape(g,290,90);
   g.fill(...VIOLET);g.textSize(30*S);wrap(g,'clique para ler sobre mim →',70,480,350,32*S);return g;}
+ const still=g=>{const im=g.get();g.remove();return im;}; // imagem fixa: vai para a placa de vídeo uma vez só
  function build(){const G=grid();S=G.mob?1.7:1;mobTex=G.mob;
-  tex.cover=makeCover();tex.inside=makeInside();tex.front=projects.map(makeProject);
-  tex.back=projects.map((s,i)=>i===projects.length-1?makeAboutL():makeBack(projects[i+1]));tex.backCover=makeAboutR();ready=true;}
+  tex.cover=still(makeCover());tex.inside=still(makeInside());tex.front=projects.map(s=>still(makeProject(s)));
+  tex.back=projects.map((s,i)=>still(i===projects.length-1?makeAboutL():makeBack(projects[i+1])));tex.backCover=still(makeAboutR());ready=true;}
  p.setup=()=>{size();const c=p.createCanvas(W,H,p.WEBGL);c.parent(host);p.pixelDensity(Math.min(2,devicePixelRatio||1));p.textureMode(p.NORMAL);
-  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();projects.forEach((s,k)=>{if(s.img)p.loadImage(s.img,img=>{photos[s.n]=img;tex.front[k]=makeProject(s);},()=>{});});});
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();projects.forEach((s,k)=>{if(s.img)p.loadImage(s.img,img=>{photos[s.n]=img;tex.front[k]=still(makeProject(s));},()=>{});});});
   c.elt.addEventListener('pointerdown',e=>{dragging=true;lastX=downX=e.clientX;lastY=e.clientY;host.classList.add('dragging');c.elt.setPointerCapture(e.pointerId);});
   const linkOf=()=>spread===N_FLIP?{id:'sobre'}:projects[spread-1];
   c.elt.addEventListener('pointermove',e=>{const r=c.elt.getBoundingClientRect();if(dragging){dragX=clamp(dragX+(e.clientX-lastX)*.005,-.6,.6);dragY=clamp(dragY-(e.clientY-lastY)*.004,-.35,.35);lastX=e.clientX;lastY=e.clientY;}else{tiltX=((e.clientY-r.top)/r.height-.5);tiltY=((e.clientX-r.left)/r.width-.5);}
@@ -930,7 +931,7 @@ new p5(p=>{
   c.elt.addEventListener('pointerup',e=>{dragging=false;host.classList.remove('dragging');if(Math.abs(e.clientX-downX)<4){const st=linkOf();const r=c.elt.getBoundingClientRect();if(spread>0&&st&&st.id&&(e.clientX-r.left)/r.width>.5)location.hash='#'+st.id;}});
   if(reduce)bookP=1/(N_FLIP+.4);
  };
- p.windowResized=()=>{size();p.resizeCanvas(W,H);if(ready&&grid().mob!==mobTex){build();projects.forEach((s,k)=>{if(photos[s.n])tex.front[k]=makeProject(s);});}};
+ p.windowResized=()=>{size();p.resizeCanvas(W,H);if(ready&&grid().mob!==mobTex){build();projects.forEach((s,k)=>{if(photos[s.n])tex.front[k]=still(makeProject(s));});}};
  function page(front,back,w,h){p.push();p.translate(w/2,0,.35);p.texture(front);p.plane(w,h);p.pop();p.push();p.translate(w/2,0,-.35);p.scale(-1,1,1);p.texture(back);p.plane(w,h);p.pop();}
  p.draw=()=>{
   if(current!=='capa')return;
@@ -1005,14 +1006,14 @@ function paintFly(){
 
 /* ---------- projeto: cenas empilhadas em 3D (entram por baixo, as anteriores recuam) ---------- */
 const scenes=[
- {img:'assets/caderno/cena-1-onibus.webp',t:'O ônibus',d:'2,0 m',sem:'O ônibus é o lugar de onde a cidade é vista de passagem, de fora. A pessoa ainda é passageira.',cam:'O rosto aparece pequeno. Os olhos estão próximos na imagem, então a medida diz 2 metros e a tela fica dentro do ônibus.'},
- {img:'assets/caderno/cena-2-passagem.webp',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
- {img:'assets/caderno/cena-3-cidade.webp',t:'A cidade',d:'1,4 m',sem:'O horizonte de Belo Horizonte escrito em texto. A cidade vira algo que se lê, como os letreiros da rua.',cam:'O MediaPipe recorta a silhueta do corpo e a coloca diante da cidade. Entra o baixo da BaianaSystem.'},
- {img:'assets/caderno/cena-4-corpo.webp',t:'O corpo escrito',d:'1,0 m',sem:'“A cidade mora em mim”: o corpo vira o suporte do texto da cidade. A pessoa deixa de olhar e passa a fazer parte.',cam:'A máscara do corpo é preenchida pela frase, letra por letra, na mesma grade do resto da imagem.'},
- {img:'assets/caderno/cena-5-detalhe.webp',t:'A frase acende',d:'1,0 m',sem:'O destaque nasce do movimento. Quem se mexe escreve a frase no próprio corpo.',cam:'A diferença entre um quadro e outro mostra onde houve movimento, e é ali que as letras acendem.'}
+ {img:'assets/caderno/cena-1-onibus.mp4',poster:'assets/caderno/cena-1-onibus-poster.webp',t:'O ônibus',d:'2,0 m',sem:'O ônibus é o lugar de onde a cidade é vista de passagem, de fora. A pessoa ainda é passageira.',cam:'O rosto aparece pequeno. Os olhos estão próximos na imagem, então a medida diz 2 metros e a tela fica dentro do ônibus.'},
+ {img:'assets/caderno/cena-2-passagem.mp4',poster:'assets/caderno/cena-2-passagem-poster.webp',t:'A passagem',d:'1,7 m',sem:'As letras se soltam: a leitura da cidade se desmonta antes de se refazer. É o momento de dúvida da viagem.',cam:'A pessoa deu os primeiros passos. A distância entre os olhos cresce e o ônibus começa a se desfazer em partículas.'},
+ {img:'assets/caderno/cena-3-cidade.mp4',poster:'assets/caderno/cena-3-cidade-poster.webp',t:'A cidade',d:'1,4 m',sem:'O horizonte de Belo Horizonte escrito em texto. A cidade vira algo que se lê, como os letreiros da rua.',cam:'O MediaPipe recorta a silhueta do corpo e a coloca diante da cidade. Entra o baixo da BaianaSystem.'},
+ {img:'assets/caderno/cena-4-corpo.mp4',poster:'assets/caderno/cena-4-corpo-poster.webp',t:'O corpo escrito',d:'1,0 m',sem:'“A cidade mora em mim”: o corpo vira o suporte do texto da cidade. A pessoa deixa de olhar e passa a fazer parte.',cam:'A máscara do corpo é preenchida pela frase, letra por letra, na mesma grade do resto da imagem.'},
+ {img:'assets/caderno/cena-5-detalhe.mp4',poster:'assets/caderno/cena-5-detalhe-poster.webp',t:'A frase acende',d:'1,0 m',sem:'O destaque nasce do movimento. Quem se mexe escreve a frase no próprio corpo.',cam:'A diferença entre um quadro e outro mostra onde houve movimento, e é ali que as letras acendem.'}
 ];
 const stack=document.getElementById('stack'),sceneText=document.getElementById('scenetext'),sceneBar=document.getElementById('scenebar');
-stack.innerHTML=scenes.map((s,k)=>'<figure class="sc"><img src="'+s.img+'" alt="Cena '+(k+1)+': '+s.t+'"><span class="tag"><span>cena 0'+(k+1)+' · '+s.t.toLowerCase()+'</span><span>'+s.d+'</span></span></figure>').join('');
+stack.innerHTML=scenes.map((s,k)=>'<figure class="sc"><video muted loop playsinline preload="auto" src="'+s.img+'" poster="'+s.poster+'" aria-label="Cena '+(k+1)+': '+s.t+'"></video><span class="tag"><span>cena 0'+(k+1)+' · '+s.t.toLowerCase()+'</span><span>'+s.d+'</span></span></figure>').join('');
 sceneBar.innerHTML='<i></i>'.repeat(scenes.length);
 const scs=[...stack.children];let sceneK=-1;
 function sceneBody(s,k){return '<p class="n">CENA 0'+(k+1)+' · '+s.d+'</p><h3>'+s.t+'</h3><dl><div><dt>O que significa</dt><dd>'+s.sem+'</dd></div><div><dt>O que a câmera vê</dt><dd>'+s.cam+'</dd></div></dl>';}
@@ -1021,7 +1022,8 @@ function setSceneText(k){if(k===sceneK)return;const up=k>sceneK;sceneK=k;
  const olds=[...sceneText.querySelectorAll('.body:not(.out-up):not(.out-down)')];
  olds.forEach(o=>{o.className='body '+(up?'out-up':'out-down');setTimeout(()=>o.remove(),340);});
  const b=document.createElement('div');b.className='body '+(olds.length?(up?'in-up':'in-down'):'');b.innerHTML=sceneBody(scenes[k],k);sceneText.append(b);
- [...sceneBar.children].forEach((x,i)=>x.classList.toggle('on',i<=k));}
+ [...sceneBar.children].forEach((x,i)=>x.classList.toggle('on',i<=k));
+ scs.forEach((f,i)=>{const v=f.querySelector('video');if(!v)return;if(i===k&&current==='uma-viagem'&&!reduce)v.play().catch(()=>{});else v.pause();});}
 function paintScenes(){
  const sec=document.getElementById('scenes');if(!sec.offsetParent)return;
  const n=scenes.length,f=reduce?n-1:progressOf(sec)*(n-.2);
@@ -1049,15 +1051,17 @@ flip.addEventListener('pointerleave',()=>{tFX=tFY=0;paintFlip();});
 
 /* ---------- projeto: boneco anda com a rolagem ---------- */
 let walkK=reduce?1:0;
+// desenhos p5 só trabalham quando o palco deles está na tela
+const onStage=el=>{const st=el&&el.closest('.stage');return !st||st.style.visibility!=='hidden';};
 new p5(p=>{
  let W,H,t=0;
  function size(){const w=document.getElementById('distancia').clientWidth||600;W=w;H=Math.round(w*.48);}
- p.setup=()=>{size();p.createCanvas(W,H).parent('distancia');p.pixelDensity(Math.min(2,devicePixelRatio||1));};
+ p.setup=()=>{size();p.createCanvas(W,H).parent('distancia');p.pixelDensity(Math.min(2,devicePixelRatio||1));p.frameRate(30);};
  p.windowResized=()=>{const o=W;size();if(o!==W&&W>0)p.resizeCanvas(W,H);};
  const screenX=()=>W*.84,floor=()=>H*.8,px=m=>screenX()-W*.1-(m-1)*W*.56;
  p.draw=()=>{
-  if(current!=='uma-viagem')return;
-  t+=reduce?0:.03;const k=walkK,d=2-k;
+  if(current!=='uma-viagem'||!onStage(document.getElementById('distancia')))return;
+  t+=reduce?0:.06;const k=walkK,d=2-k;
   p.background(251,252,250);const sx=screenX(),fy=floor();
   p.noFill();for(let i=0;i<14;i++){const r=((i*W*.06)+(t*W*.04))%(W*.84);const a=p.map(r,0,W*.84,170,0);p.stroke(...INK,a);p.strokeWeight(1.2);p.arc(sx,fy-H*.36,r*2,r*2,Math.PI*.62,Math.PI*1.38);}
   p.noStroke();p.fill(251,252,250);p.rect(0,fy,W,H-fy);
@@ -1253,10 +1257,10 @@ function paintMoov(dt){paintRitual();paintAgenda(dt);}
 new p5(p=>{
  const host=document.getElementById('vletras'),src=document.querySelector('#flip .vsrc');let W,H;const off=document.createElement('canvas'),oc=off.getContext('2d',{willReadFrequently:true});const PH='ACIDADEMORAEMMIM';
  function size(){W=host.clientWidth||500;H=host.clientHeight||300;}
- p.setup=()=>{size();p.createCanvas(W,H).parent(host);p.pixelDensity(Math.min(2,devicePixelRatio||1));};
+ p.setup=()=>{size();p.createCanvas(W,H).parent(host);p.pixelDensity(1);p.frameRate(15);}; // letras: 15 quadros/s e 1x bastam
  p.windowResized=()=>{size();if(W>0&&H>0)p.resizeCanvas(W,H);};
  p.draw=()=>{
-  if(current!=='uma-viagem'||flipAng<60)return;if(host.clientWidth!==W)p.windowResized();
+  if(current!=='uma-viagem'||flipAng<60||!onStage(host))return;if(host.clientWidth!==W)p.windowResized();
   const near=clamp((flipAng-90)/90),cell=Math.max(7,Math.round(lerp(18,8,near)*(W/600)));const cols=Math.floor(W/cell),rows=Math.floor(H/cell);
   p.background(11,13,12);if(src.readyState<2)return;
   off.width=cols;off.height=rows;oc.drawImage(src,0,0,cols,rows);const d=oc.getImageData(0,0,cols,rows).data;
@@ -1312,25 +1316,27 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button
  erasing=true;document.body.classList.add('erasing');erased.push({x:e.clientX,y:e.clientY,t:performance.now()});e.preventDefault();});
 addEventListener('pointermove',e=>{if(!erasing)return;const l=erased[erased.length-1];if(l&&Math.hypot(l.x-e.clientX,l.y-e.clientY)<12)return;erased.push({x:e.clientX,y:e.clientY,t:performance.now()});if(erased.length>140)erased.shift();});
 addEventListener('pointerup',()=>{erasing=false;document.body.classList.remove('erasing');});
-new p5(p=>{
- let still=false;
- p.setup=()=>{p.createCanvas(innerWidth,innerHeight).parent('pontos');p.pixelDensity(Math.min(2,devicePixelRatio||1));};
- p.windowResized=()=>{p.resizeCanvas(innerWidth,innerHeight);still=false;};
- p.draw=()=>{
-  const now=performance.now();while(erased.length&&now-erased[0].t>2800)erased.shift();
+(function(){
+ const host=document.getElementById('pontos'),cv=document.createElement('canvas'),g=cv.getContext('2d');host.append(cv);
+ let still=false,last=0,W=0,H=0;
+ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;cv.style.width=W+'px';cv.style.height=H+'px';still=false;}
+ size();addEventListener('resize',size);
+ function draw(now){requestAnimationFrame(draw);
+  if(now-last<33)return; // 30 quadros/s bastam para os pontos
+  last=now;while(erased.length&&now-erased[0].t>2800)erased.shift();
   const E=reduce?0:Math.max(waveE,Math.min(1,Math.abs(lag())/260));
   if(E<.01&&!erased.length){if(still)return;still=true;}else still=false;
-  p.clear();const spec=(brandSpec&&brandSpec.fm)||{r:1.5};const kx=2*Math.PI/(300/Math.max(.6,spec.r)),t=now/1000;
-  const ox=((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bgx'))||0)%24+24)%24,hh=HH();
-  p.strokeWeight(2.2);
-  for(let y=Math.ceil(hh/24)*24;y<p.height;y+=24)for(let x=ox;x<p.width;x+=24){
-   let a=1;for(let q=erased.length-1;q>=0;q--){const r=erased[q];const dd=Math.hypot(x-r.x,y-r.y);if(dd<44){a=Math.min(a,Math.max(dd/44*.4,(now-r.t)/2800));}}
+  g.clearRect(0,0,W,H);const spec=(brandSpec&&brandSpec.fm)||{r:1.5};const kx=2*Math.PI/(300/Math.max(.6,spec.r)),t=now/1000;
+  const ox=((lateralX%24)+24)%24,hh=HH();
+  const base=E>.01?'106,75,196':'174,191,185',al=E>.01?(40+E*150)/255:150/255;
+  for(let y=Math.ceil(hh/24)*24;y<H;y+=24)for(let x=ox;x<W;x+=24){
+   let a=1;for(let q=erased.length-1;q>=0;q--){const r=erased[q];const dx=x-r.x,dy0=y-r.y;if(dx*dx+dy0*dy0<1936){const dd=Math.sqrt(dx*dx+dy0*dy0);a=Math.min(a,Math.max(dd/44*.4,(now-r.t)/2800));}}
    if(a<=.02)continue;
-   const dy=E*11*Math.sin(x*kx+y*.012-t*5);
-   if(E>.01)p.stroke(106,75,196,(40+E*150)*a);else p.stroke(174,191,185,150*a);
-   p.point(x,y+dy);}
- };
-});
+   const dy=E>.01?E*11*Math.sin(x*kx+y*.012-t*5):0;
+   g.fillStyle='rgba('+base+','+(al*a).toFixed(3)+')';g.fillRect(x-1.1,y+dy-1.1,2.2,2.2);}
+ }
+ requestAnimationFrame(draw);
+})();
 
 /* ---------- ícones fm animados e onda do botão de som ---------- */
 function tick(ts){
@@ -1368,7 +1374,7 @@ addEventListener('resize',()=>{dirty=true;});
 let lastT=performance.now();
 function loop(now){const dt=Math.min(100,now-lastT);lastT=now;const d=scrollY-ss;
  // desliza com constante de tempo de 380 ms (mais calmo); saltos grandes (links, menu) não se arrastam pela página inteira
- if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/600));
+ if(reduce||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ss=scrollY;else ss+=d*(1-Math.exp(-dt/260));
  if(dirty||Math.abs(d)>=.5){dirty=false;stories.forEach(S=>S.step(dt));onScroll();}else stories.forEach(S=>{if(S.step(dt))S.paint();});if(current==='moov-go')paintMoov(dt);requestAnimationFrame(loop);}
 setupPanels();layoutPanels();addEventListener('resize',()=>{layoutPanels();});
 route();
