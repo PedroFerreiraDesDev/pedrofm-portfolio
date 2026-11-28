@@ -41,3 +41,5 @@
 /* Pagina do projeto na cor da capa (campo tinted) */
 .experience-flow.is-tinted{background:var(--project-color)}
 .story-youtube iframe{display:block;width:100%;height:auto;aspect-ratio:var(--image-ratio,16/9);border:0;background:#000}
+.experience-flow .story-youtube{width:min(1120px,calc(100vw - 48px));max-width:none;margin:12vh auto;position:relative;z-index:2}
+#case .experience-flow .story-youtube figcaption{background:transparent;padding:14px 0 0}

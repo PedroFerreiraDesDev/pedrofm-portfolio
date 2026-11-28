@@ -50,6 +50,16 @@ const portfolioData = {
           }
         },
         {
+          "type": "video",
+          "video": {
+            "youtube": "Nzzh81aGCPQ",
+            "alt": "Vídeo de 45 segundos da instalação Uma viagem, com som",
+            "caption": "VÍDEO · 45 S COM SOM · A TRILHA MUDA CONFORME A DISTÂNCIA DO PÚBLICO",
+            "width": 1280,
+            "height": 720
+          }
+        },
+        {
           "type": "pair",
           "title": "Por trás da forma.",
           "pending": false,
@@ -116,16 +126,6 @@ const portfolioData = {
             "caption": "05 / DETALHE · O DESTAQUE DENTRO DA GRADE",
             "width": 400,
             "height": 500
-          }
-        },
-        {
-          "type": "video",
-          "video": {
-            "youtube": "Nzzh81aGCPQ",
-            "alt": "Uma viagem — trecho de 45 segundos da instalação interativa",
-            "caption": "06 / A INSTALAÇÃO EM FUNCIONAMENTO · TRECHO DE 45 S",
-            "width": 1280,
-            "height": 720
           }
         },
         {
