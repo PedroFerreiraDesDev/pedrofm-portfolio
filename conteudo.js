@@ -2,6 +2,132 @@
 const portfolioData = {
   "projects": [
     {
+      "id": "onibus-tipografico",
+      "summary": "Instalação interativa: letras formam um ônibus, BH passa pela janela e o público vira texto.",
+      "word": "ÔNIBUS\nTIPOGRÁFICO.",
+      "title": "Ônibus Tipográfico",
+      "category": "INSTALAÇÃO INTERATIVA",
+      "color": "#e8c872",
+      "lens": "A cidade escrita no corpo",
+      "provisional": false,
+      "metadata": [
+        {
+          "label": "Natureza",
+          "value": "Instalação audiovisual interativa"
+        },
+        {
+          "label": "Ferramentas",
+          "value": "TouchDesigner, MediaPipe e webcam"
+        },
+        {
+          "label": "Ano e local",
+          "value": "2026 · Belo Horizonte"
+        }
+      ],
+      "lead": "Uma viagem de ônibus por Belo Horizonte contada só com letras. A imagem é feita de texto, reage à presença de quem se aproxima e termina escrevendo a pessoa dentro da cidade.",
+      "sequenceTitle": [
+        "A cidade",
+        "mora em mim."
+      ],
+      "sections": [
+        {
+          "type": "pair",
+          "title": "O ponto de partida.",
+          "pending": false,
+          "imageSide": "right",
+          "paragraphs": [
+            "O trajeto de ônibus é uma das formas mais comuns de ver Belo Horizonte: pela janela, em movimento, entre uma parada e outra.",
+            "A instalação parte dessa experiência. Milhares de letras desenham o interior de um ônibus e, pela janela, a paisagem da cidade vai passando."
+          ],
+          "image": {
+            "src": "assets/onibus-01-janela.gif",
+            "alt": "Interior de um ônibus desenhado com letras luminosas sobre fundo preto, com a cidade e uma silhueta vistas pela janela",
+            "caption": "01 / O ÔNIBUS E A JANELA · REGISTRO DA INSTALAÇÃO",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "type": "pair",
+          "title": "Por trás da forma.",
+          "pending": false,
+          "imageSide": "left",
+          "paragraphs": [
+            "Tudo é gerado em tempo real no TouchDesigner. Um motor tipográfico posiciona cada letra a partir de máscaras: o ônibus, a janela, o horizonte da cidade e o corpo de quem está na frente da tela.",
+            "Uma webcam com MediaPipe recorta a silhueta do público e mede a distância pelo rosto. Quanto mais perto a pessoa chega, mais a cena sai do ônibus e entra na cidade."
+          ],
+          "image": {
+            "src": "assets/onibus-02-transicao.gif",
+            "alt": "Letras se espalham em partículas na passagem entre cenas, enquanto a silhueta de uma pessoa surge diante da cidade",
+            "caption": "02 / TRANSIÇÃO ENTRE CENAS · LETRAS EM MOVIMENTO",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "type": "text",
+          "title": "A cidade mora em mim.",
+          "pending": false,
+          "paragraphs": [
+            "No fim da viagem, o corpo do visitante passa a ser escrito com a frase “A CIDADE MORA EM MIM”. A pessoa deixa de olhar a cidade pela janela e passa a fazer parte dela."
+          ]
+        },
+        {
+          "type": "pair",
+          "title": "Som que acompanha a distância.",
+          "pending": false,
+          "imageSide": "right",
+          "paragraphs": [
+            "A trilha mistura “Tambolelê”, de Carijós com Paraná, e BaianaSystem. A distância do público controla a mistura: de longe predomina uma, de perto entra a outra.",
+            "O áudio também mexe nas letras, que respondem aos graves, médios e agudos da música."
+          ],
+          "image": {
+            "src": "assets/onibus-03-cidade-silhueta.gif",
+            "alt": "Silhueta de uma pessoa formada por letras brancas diante do horizonte de Belo Horizonte, também feito de letras",
+            "caption": "03 / A SILHUETA NA CIDADE · INTERAÇÃO PELA WEBCAM",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "type": "image",
+          "image": {
+            "src": "assets/onibus-04-corpo-frase.gif",
+            "alt": "Corpo de uma pessoa preenchido por letras, com a frase A CIDADE MORA EM MIM aparecendo em destaque dourado",
+            "caption": "04 / O CORPO ESCRITO · A CIDADE MORA EM MIM",
+            "width": 640,
+            "height": 360
+          }
+        },
+        {
+          "type": "pair",
+          "title": "De perto, a frase.",
+          "pending": false,
+          "imageSide": "left",
+          "paragraphs": [
+            "O destaque não é uma camada por cima da imagem. A frase acende nas próprias letras que formam o corpo, no mesmo tamanho e no mesmo alinhamento da grade.",
+            "Ela nasce onde a pessoa se mexe e percorre o corpo na horizontal, na vertical ou em diagonal, enquanto o resto do texto escurece um pouco."
+          ],
+          "image": {
+            "src": "assets/onibus-05-detalhe-frase.gif",
+            "alt": "Detalhe do peito de uma silhueta escrita com letras coloridas, onde as palavras A CIDADE MORA acendem em branco",
+            "caption": "05 / DETALHE · O DESTAQUE DENTRO DA GRADE",
+            "width": 400,
+            "height": 500
+          }
+        },
+        {
+          "type": "text",
+          "title": "Créditos.",
+          "pending": false,
+          "paragraphs": [
+            "Concepção, design e programação: Pedro.fm.",
+            "Trilha: “Tambolelê”, Carijós com Paraná; BaianaSystem."
+          ]
+        }
+      ]
+    },
+    {
       "id": "identidade",
       "summary": "Projeto de identidade — conteúdo em preparação.",
       "word": "IDENTI\nDADE.",
