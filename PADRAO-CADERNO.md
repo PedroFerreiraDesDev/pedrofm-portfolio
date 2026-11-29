@@ -1,7 +1,8 @@
 # Padrão do caderno de ondas — como fazer a página de um projeto
 
 A identidade do site é um caderno de anotações de estudos de ondas sonoras (o que as ondas causam, não músicas).
-Uma viagem (projeto 01) é o modelo. Todo projeto novo segue este padrão para a navegação continuar igual.
+Uma viagem é o modelo. Todo projeto novo segue este padrão para a navegação continuar igual.
+Os valores fixos (tipos, tamanhos, ícones, imagens, tempos do movimento) estão em DIRETRIZES.md, que manda sobre este arquivo.
 
 ## Regras fixas
 
@@ -15,11 +16,11 @@ Uma viagem (projeto 01) é o modelo. Todo projeto novo segue este padrão para a
 
 ## Movimento
 
-- Projetos usam a classe `flow` na view: a tela parece parada (partes presas com sticky) e os elementos surgem pela direita e saem pela esquerda.
+- Projetos usam a classe `flow` na view: as partes simples andam com o dedo e as partes com interação ficam presas (sticky). Os elementos surgem pela direita e saem pela esquerda, o texto antes da imagem (tempos em DIRETRIZES.md).
 - TUDO anda na medida da rolagem e para quando ela para: sem transição por cima, sem suavização, sem limite de velocidade, sem puxar a página sozinho.
 - Animar só translate, rotate, scale e opacity. Sem filtros e sombras pesadas em coisas que se mexem.
 - O título da parte fica escrito na margem vertical.
-- Títulos podem ter uma palavra em outra letra (classe hand-em). Textos podem ficar um pouco fora do eixo.
+- Títulos podem ter uma palavra em outra letra (classe hand-em). Parado, nada fica fora do eixo: a inclinação só existe durante o movimento.
 - prefers-reduced-motion desliga as animações.
 
 ## Ordem das partes de um projeto

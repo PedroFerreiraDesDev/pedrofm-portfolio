@@ -23,6 +23,20 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 29/11/2026 — v26: rolagem fluida, texto e imagem em camadas, diretrizes fixas
+
+- Pedido: a navegação ainda travava; manter as regras de tipografia, ícones e imagens sem mudar a cada versão; rolagem do texto separada das imagens; entradas com mais calma.
+- Medição antes de mudar (Chrome com CPU 4× mais lenta, como celular): cerca de 8 telas de conteúdo para 30 de rolagem, e 6 a 9 desenhos rodando ao mesmo tempo mesmo fora da tela.
+- Rolagem: as partes simples andam com o dedo, 1 para 1; só as partes com interação ficam presas, e mais curtas. Altura de `--hh` guardada em vez de lida a cada quadro.
+- Desempenho: desenhos p5, ícones fm e vídeos param fora da tela (IntersectionObserver); letras do vletras desenhadas em lote; caderno 3D com densidade menor no celular; tela de carregamento só se passar de 150 ms.
+- Camadas: colunas com imagem recebem a classe `mcol` (marcada uma vez no carregamento) e entram depois do texto, de mais longe, com paralaxe de 5vh no computador.
+- Tipografia: escala única em variáveis (`--fs-*`, `--fm-*`, `--fh-*`); as aberturas de todos os projetos usam o mesmo tamanho de título e de parágrafo.
+- Regras fixas em DIRETRIZES.md. PADRAO-CADERNO.md aponta para ele.
+- Páginas dos projetos no caderno 3D: etiquetas com o tipo de projeto (ex.: Cartaz, Tipografia, Cinema), também na anotação ao lado, resumo curto à mão (`tags` e `res` em `projects`) e foto no formato original. Marte Um passa a mostrar o cartaz inteiro, em pé (`marte-cartaz.webp`), em vez do recorte deitado; Seven Glow também fica em pé.
+- Tela presa de volta (pedido do Pedro): no computador as partes simples ficam presas no centro e os itens surgem um de cada vez (textos, depois imagem); nas partes com interação, o mesmo no começo. Etiquetas e "clique para abrir" com destaque na cor do projeto.
+- Caderno 3D: a Nanum Pen Script não tem os acentos do português, e as páginas do caderno (desenhadas em canvas) trocavam esses acentos por uma serifada. Agora a letra à mão vem do próprio site (`assets/caderno/caderno-pen.woff2`, 13 KB, licença OFL), com os acentos montados a partir da própria fonte; as páginas só são desenhadas depois que as três letras carregam; capa com "Caderno de" + "ondas." como o título do site; tamanhos na escala das diretrizes.
+- Verificado: sem erros de JavaScript nas 5 páginas de projeto, no computador e no celular; nenhum puxão da página depois que o dedo para.
+
 ## 28/11/2026 — Projetos 04 Laura Figueredo e 05 Seven Glow
 
 - Pedido: duas páginas de identidade visual. Na Seven Glow, uma interação: cada pessoa chega por um caminho diferente e todos fecham no mesmo símbolo.
