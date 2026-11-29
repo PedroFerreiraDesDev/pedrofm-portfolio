@@ -8,7 +8,7 @@ Fixado em 29/11/2026 (v26). Fonte de verdade para: critérios, tipografia, ícon
 
 ## 1. Critérios (sempre valem)
 
-1. A rolagem segue o dedo, 1 para 1. Nada puxa, trava ou suaviza a página sozinho (sem snap, sem limite de velocidade).
+1. A rolagem é presa à posição do dedo: nada anda por tempo nem puxa a página sozinho (sem snap). A tela travada (seção 6) para o conteúdo enquanto as colunas trocam.
 2. Só se anima `translate`, `rotate`, `scale`, `opacity` e `transform`. Nunca largura, altura, margem ou posição.
 3. Parado, nada fica torto: em repouso todo elemento está alinhado à grade. A inclinação só existe durante o movimento.
 4. Grade suíça invisível: 12 colunas (4 no celular), calha de 16 px, linha de base de 24 px, margem esquerda de 88 px (`--gl`).
@@ -106,28 +106,27 @@ Não muda: tipografia, escalas, grade, cores do site, ordem das partes (ver PADR
 
 ## 6. Movimento
 
-Texto e imagem andam em **camadas separadas**. O texto chega primeiro; a imagem chega depois, vem de mais longe
-e, nas partes simples, sobe mais devagar que o texto até o meio da tela (paralaxe). Tudo preso à rolagem.
+**Tela travada** (a que está no ar desde 28/11, mantida a pedido do Pedro em 29/11).
+- Cada parte do projeto fica presa (sticky) e a próxima é puxada por cima dela (margem de -80vh).
+- Na troca, as colunas da parte que sai vão para a esquerda e as da próxima chegam pela direita, presas à rolagem:
+  entrada nos primeiros 75vh da parte presa, saída nos últimos 75vh, com uma pausa parada no meio.
+- A segunda coluna anda mais que a primeira (`--lx` 1,7), então as colunas se mexem em tempos diferentes.
+- Distância lateral 24vw, inclinação de 2° só durante o movimento.
+- Alturas das partes com interação: ritual 490vh, agenda 450vh, história `n × 140vh + 230vh`, cenas 630vh,
+  abertura de Uma viagem 475vh, figura que gira 410vh, caminhada 450vh, folha que vira 275vh.
 
-| | Texto | Imagem (coluna com img, vídeo ou canvas, classe `mcol`) |
-| --- | --- | --- |
-| Entrada, parte simples | `entry 0%` → `cover 40%` | `entry 20%` → `cover 50%` |
-| Entrada, parte com interação | `entry 5%` → `entry 80%` | `entry 25%` → `entry 100%` |
-| Saída | `exit 10%` → `exit 85%` | `exit 25%` → `exit 100%` |
-| Distância lateral | 24vw | 38vw (`--lx` 1,6) |
-| Inclinação durante o movimento | 2° | 3,2° |
-| Paralaxe vertical (só computador) | nenhuma | 5vh, de `cover 0%` a `cover 50%` |
+**Carrossel de imagens** (`makeDeck`, desde 29/11): cada imagem fica parada à mostra durante metade do trecho dela.
+Depois, a próxima entra pela direita e passa POR CIMA, sem esmaecer. As de baixo só somem quando já estão cobertas.
+A imagem que entra fica dentro da moldura do carrossel e não cobre o texto ao lado.
 
-**Tela presa (desde 29/11, v26b).** No computador, cada parte simples que cabe na tela fica presa no centro da tela
-(classe `trava`, 80vh de rolagem presa). Ela chega vazia e os itens surgem um de cada vez, na ordem: textos primeiro, imagem por último
-(cada item ocupa 16% da faixa presa, com 58% no total). Nas partes com interação (classe `seq`), o mesmo acontece nos primeiros 12% da parte presa.
-No celular as partes simples andam com o dedo e os itens entram como na tabela acima.
+**Leveza** (não muda o movimento): desenhos p5, ícones fm e vídeos param fora da tela; a altura do topo (`--hh`) é lida
+só ao carregar e ao redimensionar; tela de carregamento só se passar de 150 ms, esperando apenas a primeira parte.
 
-Entre a chegada e a saída há uma pausa parada (de `cover 50%` até `exit 10%`).
 Na capa e no Sobre, onde as trocas são por tempo: 1,5 s com curva `cubic-bezier(.22,.61,.36,1)`, imagem 0,2 s depois do texto.
 Post-its da história: lentos, cerca de 2,5 s, com pausa.
 
 ## Registro de mudanças nestas diretrizes
 
+- 29/11/2026 (v27): volta a tela travada de 28/11 com só as melhorias de leveza; carrossel com pausa e imagem passando por cima.
 - 29/11/2026: letra à mão passa a ser Caderno Pen (mesma Nanum Pen Script, com acentos) e o caderno 3D segue a escala do site.
 - 29/11/2026: criadas. Escala de tipos unificada (antes havia 8 tamanhos de mono, mais de 12 de letra à mão e 3 tamanhos diferentes de título de abertura). Texto e imagem separados em camadas; entradas mais longas.

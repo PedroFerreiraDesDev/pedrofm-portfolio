@@ -23,6 +23,14 @@ verificados quando houve apenas teste automatizado.
 HTML define estrutura, CSS define apresentação, JavaScript define comportamento.
 O projeto não precisa de um framework para executar essas interações.
 
+## 29/11/2026 — v27: tela travada de volta, só com a leveza
+
+- Pedido: manter a tela travada que estava no ar e aplicar só as melhorias de leveza; nos carrosséis, ver cada imagem antes de a próxima passar por cima, sem esmaecer.
+- Rolagem: CSS e JS da tela travada voltaram exatamente como em 5ef530f (alturas, margem de -80vh, entradas e saídas laterais de 75vh, suavização na capa). Saíram as camadas de texto e imagem e a tela presa da v26.
+- Ficaram: desenhos, ícones e vídeos parando fora da tela, altura do topo guardada, letras do vletras em lote, caderno 3D mais leve no celular, carregamento mais curto; e tudo o que não é movimento (tipografia, Caderno Pen, caderno com etiquetas e resumos, destaques, diretrizes).
+- Carrossel (`makeDeck`, também no Marte Um): cada imagem para à mostra por metade do trecho; a próxima entra pela direita por cima; a moldura recorta a que entra para não cobrir o texto.
+- Medido no celular simulado (Moov&Go): quadros lentos de 145 (no ar antes da v26) para 27, sem puxões.
+
 ## 29/11/2026 — v26: rolagem fluida, texto e imagem em camadas, diretrizes fixas
 
 - Pedido: a navegação ainda travava; manter as regras de tipografia, ícones e imagens sem mudar a cada versão; rolagem do texto separada das imagens; entradas com mais calma.
