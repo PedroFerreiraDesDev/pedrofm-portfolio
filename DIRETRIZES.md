@@ -2,7 +2,7 @@
 
 **Desde 05/12/2026 o site é o fichário.** As regras abaixo mandam. A parte antiga, do caderno de ondas, ficou no fim deste arquivo só como histórico.
 
-## Fichário: regras fixas (05/12/2026, v6)
+## Fichário: regras fixas (05/12/2026, v6 · atualizado na v7)
 
 1. **Tudo em um arquivo:** `index.html` tem o texto inteiro no HTML (para quem lê, buscadores e IAs), o estilo e o script. Mídia em `assets/fichario/` com `?v=` no endereço; Three.js r170 em `vendor/three/`.
 2. **O caderno ocupa a tela inteira.** Computador (a partir de 760 px de largura): duas páginas lado a lado. Celular: uma página. Celular deitado e baixo pede para girar.
@@ -11,11 +11,13 @@
 5. **Vai e volta:** folhas para trás ficam completas; folhas para a frente voltam ao começo.
 6. **Etapas do projeto:** referência → esboço → teste → versão → peça final, como selos nas peças. A peça entra quando o "decidi" ligado a ela é escrito.
 7. **Virada de folha** ~0,45 s; o conteúdo da folha acompanha a virada com um pequeno atraso.
-8. **Som** (folha, lápis, argola, fita) gerado no navegador, **desligado até a pessoa ligar**.
+8. **Som desligado até a pessoa ligar.** Folha, aba e fita usam **gravações reais** (pacote Kenney RPG Audio, CC0) em `assets/fichario/som-*.mp3`; o lápis é gerado no navegador, **baixo e sutil**. *(Mudou em 05/12/2026: o som sintetizado de papel não convencia.)*
 9. **Tipos:** Archivo (letra de forma), Kalam (à mão), IBM Plex Mono (só a marca PEDRO.FM). Roxo `#6a4bc4` só em detalhes; cor de cada projeto nas abas.
 10. `prefers-reduced-motion`: sem entradas nem giro; folhas trocam sem animação e tudo aparece completo.
 11. **Formulário** envia pelo FormSubmit (mesmo endereço de antes) para oi@pedrofm.com.
-12. **Testar antes de subir:** computador 1440 × 900 e 1280 × 720, iPhone 13, iPhone SE, Pixel 7 e iPad.
+12. **Celular sem piscar:** só as folhas perto da página aberta ficam ativas; mudar só a altura da tela (barra do navegador, teclado) não remonta o fichário. *(05/12/2026)*
+13. **Textos se editam direto no `index.html`** sem mexer em classes nem atributos; o passo a passo está em `COMO-EDITAR-TEXTOS.md`.
+14. **Testar antes de subir:** computador 1440 × 900 e 1280 × 720, iPhone 13, iPhone SE, Pixel 7 e iPad.
 
 Os testes em `tests/` e os arquivos `.js`/`.css` soltos na raiz eram do caderno de ondas e não são usados pelo fichário.
 

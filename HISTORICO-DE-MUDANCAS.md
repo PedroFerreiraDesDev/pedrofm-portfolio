@@ -5,6 +5,19 @@ codigo.html, na opção “Histórico explicado”. Registra mudanças comprovad
 repositório; não afirma que resultados visuais ou entrega de e-mail foram
 verificados quando houve apenas teste automatizado.
 
+## 05/12/2026 — v7: Mi&Lud, som de papel gravado e celular sem piscar
+
+- **Projeto 06 Mi&Lud** (aba rosa, 6 páginas): capa, ponto de partida, etapas (a mordida, o L que come,
+  uma cor por humor), "descobri/decidi" ("Mi&Lud falado vira *me ilude*") com a interação
+  **uma boca, quatro humores** (desejo, fossa, afeto, ironia: as bocas da marca trocam com cor e frase),
+  peças (caixa, sacola, cintas, PIX com QR desfocado e sem nome/CNPJ, carimbo, adesivos), cores e voz.
+  Instagram @mielud.bh feito com a Carol. Mídia `assets/fichario/milud-*.webp`.
+- **Som:** folha, aba e fita passaram a ser gravações reais (Kenney RPG Audio, CC0) em
+  `assets/fichario/som-*.mp3`; lápis mais baixo e grave.
+- **Celular piscando:** as 38 páginas ficavam todas ativas como camadas 3D; agora só as próximas da
+  página aberta. A barra do navegador aparecendo/sumindo não remonta mais o fichário.
+- Índice: "seis projetos". Arquivos `?v=7`.
+
 ## 05/12/2026 — o site vira o fichário (v6)
 
 Pedro pediu para repensar o site e aprovou o fichário depois de seis versões de protótipo.

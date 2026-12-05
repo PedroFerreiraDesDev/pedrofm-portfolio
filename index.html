@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedro.fm · Fichário de projetos</title>
 <meta property="og:title" content="Pedro.fm · Fichário de projetos">
-<meta property="og:description" content="Marte Um, Uma viagem, Moov&amp;Go, Laura Figueredo e Seven Glow: o que Pedro descobriu e decidiu em cada projeto.">
+<meta property="og:description" content="Marte Um, Uma viagem, Moov&amp;Go, Laura Figueredo, Seven Glow e Mi&amp;Lud: o que Pedro descobriu e decidiu em cada projeto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pedrofm.com/">
 <link rel="canonical" href="https://pedrofm.com/">
@@ -65,7 +65,7 @@ body.closed{--desk:#2b2a31;--deskink:#f4f2ee}
 .one .base.l{display:none}.one .base.r{left:0}
 .atk0 .base.l,.atend .base.r{opacity:0}
 .rings{transition:opacity .5s}.closed .rings{opacity:0}
-.sheet{position:absolute;top:0;left:var(--pw);width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d;will-change:transform}
+.sheet{position:absolute;top:0;left:var(--pw);width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d}
 .one .sheet{left:0}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);overflow:hidden}
 .face::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.10),transparent 7%)}
@@ -198,6 +198,16 @@ mark{background:none;color:inherit}
 .how .tag{position:absolute;left:calc(var(--u)*2.4);top:calc(var(--u)*2.4);font:700 13px Kalam,cursive;background:#fbfaf6;padding:2px 9px;border-radius:3px}
 .how input{width:100%;accent-color:var(--roxo);height:28px;margin:0}
 .how .lg{display:flex;justify-content:space-between;font:400 max(12px,calc(var(--u)*2.5)) Kalam,cursive;color:var(--soft)}
+.boca{display:grid;gap:calc(var(--u)*1);margin-top:calc(var(--u)*1.6)}
+.boca .tip{font:700 max(13px,calc(var(--u)*2.8)) Kalam,cursive;color:var(--roxo);margin:0}
+.bstage{--bg:#2E1C2B;background:var(--bg);border-radius:6px;height:calc(var(--u)*26);display:grid;place-items:center;transition:background .5s;overflow:hidden}
+.bstage img{height:calc(var(--u)*20);width:auto;max-width:72%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:bite .55s cubic-bezier(.3,1.5,.4,1)}
+.bstage img.re{animation:none}
+@keyframes bite{0%{transform:translateX(-18%) scale(.55,.35) rotate(-8deg);opacity:0}60%{transform:scale(1.08,.92);opacity:1}100%{transform:none}}
+.bbtn{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1)}
+.bbtn button{font:700 max(13px,calc(var(--u)*2.6)) Kalam,cursive;border:2px solid var(--c);color:var(--ink);background:none;border-radius:99px;padding:4px 14px;min-height:44px;cursor:pointer}
+.bbtn button[aria-pressed=true]{background:var(--c);color:var(--bt)}
+@media (prefers-reduced-motion:reduce){.bstage img{animation:none}}
 .seven{display:grid;gap:calc(var(--u)*1);margin-top:calc(var(--u)*1.6)}
 .seven svg{width:100%;max-height:calc(var(--u)*50);aspect-ratio:auto;display:block}
 .seven .tip{font:700 max(13px,calc(var(--u)*2.8)) Kalam,cursive;color:var(--roxo);margin:0;display:flex;justify-content:space-between;align-items:center}
@@ -238,13 +248,14 @@ mark{background:none;color:inherit}
 
 <article class="pg" data-sec="indice">
   <h2>Índice</h2>
-  <p class="hand big">cinco projetos, uma aba para cada.</p>
+  <p class="hand big">seis projetos, uma aba para cada.</p>
   <ol class="idx">
     <li><a href="#marte-um"><i>01</i><strong>Marte Um</strong><small>cartaz tipográfico · 2025</small></a></li>
     <li><a href="#uma-viagem"><i>02</i><strong>Uma viagem</strong><small>instalação interativa · 2026</small></a></li>
     <li><a href="#moov-go"><i>03</i><strong>Moov&amp;Go</strong><small>redes sociais e eventos · 2026</small></a></li>
     <li><a href="#laura-figueredo"><i>04</i><strong>Laura Figueredo</strong><small>identidade visual</small></a></li>
     <li><a href="#seven-glow"><i>05</i><strong>Seven Glow</strong><small>identidade visual</small></a></li>
+    <li><a href="#mi-lud"><i>06</i><strong>Mi&amp;Lud</strong><small>estratégia e identidade · doceria</small></a></li>
     <li><a href="#contato"><i>✎</i><strong>Contato</strong><small>vamos conversar</small></a></li>
   </ol>
 </article>
@@ -254,18 +265,18 @@ mark{background:none;color:inherit}
   <p class="hand">Trabalho entre o papel, a tela e o espaço: cartaz, identidade visual, redes sociais e instalação interativa.</p>
   <dl class="ficha"><dt>Base</dt><dd>Belo Horizonte</dd><dt>Foco</dt><dd>Design, branding e direção criativa</dd><dt>Também</dt><dd>Criações e inovações para a web: sites, instalações e experiências interativas</dd><dt>Contato</dt><dd>oi@pedrofm.com</dd></dl>
   <p class="hand">Cada projeto passa pelas mesmas etapas: referência, esboço, teste, versão e peça final. Conforme eu escrevo o que descobri e decidi, as peças vão sendo coladas na folha ao lado.</p>
-  </article>
+</article>
 
 <article class="pg" data-sec="marte-um">
   <div class="mosaic">
     <figure class="photo ta"><div class="cmp" id="cmp" style="--v:55%">
-      <img src="assets/fichario/marte-original.webp?v=6" alt="Cartaz original do filme Marte Um: planeta e menino deitado">
-      <img class="top" src="assets/fichario/marte-cartaz.webp?v=6" alt="Cartaz de Pedro para Marte Um: título escrito como pixo no céu, Deivinho de bicicleta de costas">
+      <img src="assets/fichario/marte-original.webp?v=7" alt="Cartaz original do filme Marte Um: planeta e menino deitado">
+      <img class="top" src="assets/fichario/marte-cartaz.webp?v=7" alt="Cartaz de Pedro para Marte Um: título escrito como pixo no céu, Deivinho de bicicleta de costas">
       <span class="bar"></span><span class="tag a">o meu</span><span class="tag b">o original</span><button class="zoom" type="button" aria-label="Ampliar os cartazes">⤢</button>
       <input type="range" min="0" max="100" value="55" aria-label="Comparar o cartaz original com o cartaz de Pedro">
     </div><figcaption>arraste para comparar</figcaption></figure>
-    <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/marte-cartaz.webp?v=6" alt="Cartaz final de Marte Um" style="object-position:top"><figcaption>o cartaz final</figcaption></figure>
-    <figure class="photo tc r169"><img src="assets/fichario/marte-cena.webp?v=6" alt="Cena do filme: Deivinho de bicicleta olhando o bairro"><figcaption>a cena do filme</figcaption></figure>
+    <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/marte-cartaz.webp?v=7" alt="Cartaz final de Marte Um" style="object-position:top"><figcaption>o cartaz final</figcaption></figure>
+    <figure class="photo tc r169"><img src="assets/fichario/marte-cena.webp?v=7" alt="Cena do filme: Deivinho de bicicleta olhando o bairro"><figcaption>a cena do filme</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="marte-um">
@@ -278,11 +289,11 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="marte-um">
   <div class="g2">
-    <figure class="photo ta r169 wide pin" data-pin="m1"><span class="stg">referência</span><img src="assets/fichario/marte-proc-filme.webp?v=6" alt="Letras do filme: muro, oferta e faixa de festa"><figcaption>1 · no filme: muro, oferta, faixa de festa</figcaption></figure>
-    <figure class="photo tb r169 pin" data-pin="m2"><span class="stg">referência</span><img src="assets/fichario/marte-proc-rua.webp?v=6" alt="Pixo nas fachadas da cidade"><figcaption>2 · o pixo nas fachadas</figcaption></figure>
-    <figure class="photo tc r169 pin" data-pin="m3"><span class="stg">esboço</span><img src="assets/fichario/marte-proc-esbocos.webp?v=6" alt="Esboços à mão do título Marte Um"><figcaption>3 · Marte Um, muitas vezes</figcaption></figure>
-    <figure class="photo tb r169 pin" data-pin="m3"><span class="stg">teste</span><img src="assets/fichario/marte-proc-letra.webp?v=6" alt="A letra escolhida, em vetor"><figcaption>4 · a letra, em vetor</figcaption></figure>
-    <figure class="photo ta r169 pin" data-pin="m4"><span class="stg">versão</span><img src="assets/fichario/marte-proc-versoes.webp?v=6" alt="Versões do cartaz à noite com o título aceso"><figcaption>5 · versões à noite</figcaption></figure>
+    <figure class="photo ta r169 wide pin" data-pin="m1"><span class="stg">referência</span><img src="assets/fichario/marte-proc-filme.webp?v=7" alt="Letras do filme: muro, oferta e faixa de festa"><figcaption>1 · no filme: muro, oferta, faixa de festa</figcaption></figure>
+    <figure class="photo tb r169 pin" data-pin="m2"><span class="stg">referência</span><img src="assets/fichario/marte-proc-rua.webp?v=7" alt="Pixo nas fachadas da cidade"><figcaption>2 · o pixo nas fachadas</figcaption></figure>
+    <figure class="photo tc r169 pin" data-pin="m3"><span class="stg">esboço</span><img src="assets/fichario/marte-proc-esbocos.webp?v=7" alt="Esboços à mão do título Marte Um"><figcaption>3 · Marte Um, muitas vezes</figcaption></figure>
+    <figure class="photo tb r169 pin" data-pin="m3"><span class="stg">teste</span><img src="assets/fichario/marte-proc-letra.webp?v=7" alt="A letra escolhida, em vetor"><figcaption>4 · a letra, em vetor</figcaption></figure>
+    <figure class="photo ta r169 pin" data-pin="m4"><span class="stg">versão</span><img src="assets/fichario/marte-proc-versoes.webp?v=7" alt="Versões do cartaz à noite com o título aceso"><figcaption>5 · versões à noite</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="marte-um">
@@ -295,8 +306,8 @@ mark{background:none;color:inherit}
 
 <article class="pg" data-sec="uma-viagem">
   <div class="stack">
-    <figure class="photo tb city" id="cityf"><div id="cityc" role="img" aria-label="Uma cidade de polígonos cresce enquanto você rola e se desfaz na frase: a cidade mora em mim"><img src="assets/fichario/cena-3-cidade.webp?v=6" alt="" class="cityfb"></div><figcaption>role: a cidade cresce e vira frase · arraste para girar</figcaption></figure>
-    <figure class="photo v ta r169" data-video="assets/fichario/interacao.mp4?v=6"><img src="assets/fichario/viagem-poster.webp?v=6" alt="Registro da instalação Uma viagem (vídeo)"><figcaption>registro da instalação: chegar perto muda a cidade</figcaption></figure>
+    <figure class="photo tb city" id="cityf"><div id="cityc" role="img" aria-label="Uma cidade de polígonos cresce enquanto você rola e se desfaz na frase: a cidade mora em mim"><img src="assets/fichario/cena-3-cidade.webp?v=7" alt="" class="cityfb"></div><figcaption>role: a cidade cresce e vira frase · arraste para girar</figcaption></figure>
+    <figure class="photo v ta r169" data-video="assets/fichario/interacao.mp4?v=7"><img src="assets/fichario/viagem-poster.webp?v=7" alt="Registro da instalação Uma viagem (vídeo)"><figcaption>registro da instalação: chegar perto muda a cidade</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="uma-viagem">
@@ -318,7 +329,7 @@ mark{background:none;color:inherit}
       <g id="who"><circle cx="0" cy="62" r="9" fill="#1d1c21"/><path d="M-12 128 L-10 80 Q0 70 10 80 L12 128 Z" fill="#1d1c21"/><line id="eyes" x1="-3" y1="61" x2="3" y2="61" stroke="#fbfaf6" stroke-width="2"/></g>
       <text id="mt" x="200" y="14" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="13" fill="#6a4bc4">2,0 m</text>
     </svg>
-    <div class="clip"><video id="howv" muted loop playsinline preload="auto" src="assets/fichario/cena-1-onibus.mp4?v=6" poster="assets/fichario/cena-1-onibus.webp?v=6"></video><span class="tag" id="howt">o ônibus</span></div>
+    <div class="clip"><video id="howv" muted loop playsinline preload="auto" src="assets/fichario/cena-1-onibus.mp4?v=7" poster="assets/fichario/cena-1-onibus.webp?v=7"></video><span class="tag" id="howt">o ônibus</span></div>
     <input id="howr" type="range" min="100" max="200" value="200" aria-label="Distância da pessoa até a tela, em centímetros">
     <div class="lg"><span>← chegue perto</span><span>arraste a pessoa</span></div>
   </div>
@@ -328,16 +339,16 @@ mark{background:none;color:inherit}
   <div class="dd"><span class="n">1</span><p class="hand">A webcam em cima da tela procura o rosto mais próximo, com o MediaPipe.</p></div>
   <div class="dd"><span class="n">2</span><p class="hand">A distância entre os olhos vira metros: 2 m é longe, 1 m é perto.</p></div>
   <div class="dd"><span class="n">3</span><p class="hand">Longe, você vê o ônibus. Chegando, a cidade se abre. A 1 m, o seu corpo vira a frase.</p></div>
-  <figure class="photo tb" data-video="assets/fichario/interacao-gif.mp4?v=6" style="margin-top:calc(var(--u)*4)"><video data-auto muted loop playsinline preload="auto" src="assets/fichario/interacao-gif.mp4?v=6"></video><figcaption>na instalação: a pessoa chega perto e vira letra</figcaption></figure>
+  <figure class="photo tb" data-video="assets/fichario/interacao-gif.mp4?v=7" style="margin-top:calc(var(--u)*4)"><video data-auto muted loop playsinline preload="auto" src="assets/fichario/interacao-gif.mp4?v=7"></video><figcaption>na instalação: a pessoa chega perto e vira letra</figcaption></figure>
 </article>
 <article class="pg" data-sec="uma-viagem">
   <p class="lbl" style="margin-top:0">O roteiro em cinco cenas</p>
   <div class="g2">
-    <figure data-video="assets/fichario/cena-1-onibus.mp4?v=6" class="photo ta r169 pin" data-pin="v1"><span class="stg">esboço</span><span class="num">1</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-1-onibus.webp?v=6" src="assets/fichario/cena-1-onibus.mp4?v=6" aria-label="Cena 1: o ônibus feito de letras"></video><figcaption>o ônibus</figcaption></figure>
-    <figure data-video="assets/fichario/cena-2-passagem.mp4?v=6" class="photo tb r169 pin" data-pin="v1"><span class="stg">teste</span><span class="num">2</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-2-transicao.webp?v=6" src="assets/fichario/cena-2-passagem.mp4?v=6" aria-label="Cena 2: passagem"></video><figcaption>a passagem</figcaption></figure>
-    <figure data-video="assets/fichario/cena-3-cidade.mp4?v=6" class="photo tc r169 pin" data-pin="v1"><span class="stg">teste</span><span class="num">3</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-3-cidade.webp?v=6" src="assets/fichario/cena-3-cidade.mp4?v=6" aria-label="Cena 3: a cidade de letras"></video><figcaption>a cidade</figcaption></figure>
-    <figure data-video="assets/fichario/cena-4-corpo.mp4?v=6" class="photo ta r169 pin" data-pin="v2"><span class="stg">versão</span><span class="num">4</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-4-corpo.webp?v=6" src="assets/fichario/cena-4-corpo.mp4?v=6" aria-label="Cena 4: o corpo vira letra"></video><figcaption>o corpo vira letra</figcaption></figure>
-    <figure class="photo tb r169 wide pin" data-pin="v3"><span class="stg">peça final</span><span class="num">5</span><img src="assets/fichario/cena-5-detalhe.webp?v=6" alt="Cena 5: a frase final dentro do corpo"><figcaption>a frase final</figcaption></figure>
+    <figure data-video="assets/fichario/cena-1-onibus.mp4?v=7" class="photo ta r169 pin" data-pin="v1"><span class="stg">esboço</span><span class="num">1</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-1-onibus.webp?v=7" src="assets/fichario/cena-1-onibus.mp4?v=7" aria-label="Cena 1: o ônibus feito de letras"></video><figcaption>o ônibus</figcaption></figure>
+    <figure data-video="assets/fichario/cena-2-passagem.mp4?v=7" class="photo tb r169 pin" data-pin="v1"><span class="stg">teste</span><span class="num">2</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-2-transicao.webp?v=7" src="assets/fichario/cena-2-passagem.mp4?v=7" aria-label="Cena 2: passagem"></video><figcaption>a passagem</figcaption></figure>
+    <figure data-video="assets/fichario/cena-3-cidade.mp4?v=7" class="photo tc r169 pin" data-pin="v1"><span class="stg">teste</span><span class="num">3</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-3-cidade.webp?v=7" src="assets/fichario/cena-3-cidade.mp4?v=7" aria-label="Cena 3: a cidade de letras"></video><figcaption>a cidade</figcaption></figure>
+    <figure data-video="assets/fichario/cena-4-corpo.mp4?v=7" class="photo ta r169 pin" data-pin="v2"><span class="stg">versão</span><span class="num">4</span><video data-auto muted loop playsinline preload="none" poster="assets/fichario/cena-4-corpo.webp?v=7" src="assets/fichario/cena-4-corpo.mp4?v=7" aria-label="Cena 4: o corpo vira letra"></video><figcaption>o corpo vira letra</figcaption></figure>
+    <figure class="photo tb r169 wide pin" data-pin="v3"><span class="stg">peça final</span><span class="num">5</span><img src="assets/fichario/cena-5-detalhe.webp?v=7" alt="Cena 5: a frase final dentro do corpo"><figcaption>a frase final</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="uma-viagem">
@@ -349,12 +360,12 @@ mark{background:none;color:inherit}
 
 <article class="pg" data-sec="moov-go">
   <div class="g3">
-    <figure class="photo ta r34"><img src="assets/fichario/moov-car-001.webp?v=6" alt="Carrossel: tudo o que você resolve aqui em 1h30"><figcaption>1h30</figcaption></figure>
-    <figure class="photo tb r34"><img src="assets/fichario/moov-car-002.webp?v=6" alt="Carrossel: recuperar o corpo"><figcaption>recuperar</figcaption></figure>
-    <figure class="photo tc r34"><img src="assets/fichario/moov-car-003.webp?v=6" alt="Carrossel: cuidar do visual"><figcaption>cuidar</figcaption></figure>
-    <figure class="photo tb r34 pin" data-pin="fisio"><img src="assets/fichario/moov-destaque-fisio.webp?v=6" alt="Destaque Fisio em verde"><figcaption>fisio</figcaption></figure>
-    <figure class="photo ta r34 pin" data-pin="beleza"><img src="assets/fichario/moov-destaque-beauty.webp?v=6" alt="Destaque Fast Beauty"><figcaption>beleza</figcaption></figure>
-    <figure class="photo tc r34 pin" data-pin="comida"><img src="assets/fichario/moov-destaque-food.webp?v=6" alt="Destaque Healthy Food em magenta"><figcaption>comida</figcaption></figure>
+    <figure class="photo ta r34"><img src="assets/fichario/moov-car-001.webp?v=7" alt="Carrossel: tudo o que você resolve aqui em 1h30"><figcaption>1h30</figcaption></figure>
+    <figure class="photo tb r34"><img src="assets/fichario/moov-car-002.webp?v=7" alt="Carrossel: recuperar o corpo"><figcaption>recuperar</figcaption></figure>
+    <figure class="photo tc r34"><img src="assets/fichario/moov-car-003.webp?v=7" alt="Carrossel: cuidar do visual"><figcaption>cuidar</figcaption></figure>
+    <figure class="photo tb r34 pin" data-pin="fisio"><img src="assets/fichario/moov-destaque-fisio.webp?v=7" alt="Destaque Fisio em verde"><figcaption>fisio</figcaption></figure>
+    <figure class="photo ta r34 pin" data-pin="beleza"><img src="assets/fichario/moov-destaque-beauty.webp?v=7" alt="Destaque Fast Beauty"><figcaption>beleza</figcaption></figure>
+    <figure class="photo tc r34 pin" data-pin="comida"><img src="assets/fichario/moov-destaque-food.webp?v=7" alt="Destaque Healthy Food em magenta"><figcaption>comida</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="moov-go">
@@ -367,12 +378,12 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="moov-go">
   <div class="g3">
-    <figure class="photo ta r34 pin" data-pin="cores"><span class="stg">peça final</span><img src="assets/fichario/moov-placa-mockup-fisio.webp?v=6" alt="Placa preta com tag Fisio no local"><figcaption>1 · a cor no lugar</figcaption></figure>
-    <figure class="photo tb r34 pin" data-pin="smoothie"><img src="assets/fichario/moov-smoothie-day.webp?v=6" alt="Smoothie Day"><figcaption>2 · Smoothie Day</figcaption></figure>
-    <figure class="photo tc r34 pin" data-pin="carnarun"><img src="assets/fichario/moov-carnarun-3.webp?v=6" alt="CarnaRun"><figcaption>3 · CarnaRun</figcaption></figure>
-    <figure class="photo tb r34 pin" data-pin="yoga"><img src="assets/fichario/moov-yoga.webp?v=6" alt="Yoga para mulheres"><figcaption>4 · Yoga</figcaption></figure>
-    <figure class="photo ta r34 pin" data-pin="saude"><img src="assets/fichario/moov-dia-saude.webp?v=6" alt="Dia Mundial da Saúde"><figcaption>5 · Dia da Saúde</figcaption></figure>
-    <figure class="photo tc r34 pin" data-pin="voucher"><img src="assets/fichario/moov-voucher-smoothie.webp?v=6" alt="Voucher de smoothie"><figcaption>6 · voucher</figcaption></figure>
+    <figure class="photo ta r34 pin" data-pin="cores"><span class="stg">peça final</span><img src="assets/fichario/moov-placa-mockup-fisio.webp?v=7" alt="Placa preta com tag Fisio no local"><figcaption>1 · a cor no lugar</figcaption></figure>
+    <figure class="photo tb r34 pin" data-pin="smoothie"><img src="assets/fichario/moov-smoothie-day.webp?v=7" alt="Smoothie Day"><figcaption>2 · Smoothie Day</figcaption></figure>
+    <figure class="photo tc r34 pin" data-pin="carnarun"><img src="assets/fichario/moov-carnarun-3.webp?v=7" alt="CarnaRun"><figcaption>3 · CarnaRun</figcaption></figure>
+    <figure class="photo tb r34 pin" data-pin="yoga"><img src="assets/fichario/moov-yoga.webp?v=7" alt="Yoga para mulheres"><figcaption>4 · Yoga</figcaption></figure>
+    <figure class="photo ta r34 pin" data-pin="saude"><img src="assets/fichario/moov-dia-saude.webp?v=7" alt="Dia Mundial da Saúde"><figcaption>5 · Dia da Saúde</figcaption></figure>
+    <figure class="photo tc r34 pin" data-pin="voucher"><img src="assets/fichario/moov-voucher-smoothie.webp?v=7" alt="Voucher de smoothie"><figcaption>6 · voucher</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="moov-go">
@@ -384,9 +395,9 @@ mark{background:none;color:inherit}
 
 <article class="pg" data-sec="laura-figueredo">
   <div class="stack">
-    <figure class="photo ta r169"><img src="assets/fichario/laura-capa.webp?v=6" alt="Caderno e capa com o símbolo Laura Figueredo"><figcaption>a marca no caderno da equipe</figcaption></figure>
-    <div class="g2"><figure class="photo tb r43"><img src="assets/fichario/laura-sombreiro.webp?v=6" alt="O sombreiro torto da praia"><figcaption>o sombreiro torto</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/laura-versoes.webp?v=6" alt="Versões da assinatura Laura Figueredo"><figcaption>versões da assinatura</figcaption></figure></div>
+    <figure class="photo ta r169"><img src="assets/fichario/laura-capa.webp?v=7" alt="Caderno e capa com o símbolo Laura Figueredo"><figcaption>a marca no caderno da equipe</figcaption></figure>
+    <div class="g2"><figure class="photo tb r43"><img src="assets/fichario/laura-sombreiro.webp?v=7" alt="O sombreiro torto da praia"><figcaption>o sombreiro torto</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/laura-versoes.webp?v=7" alt="Versões da assinatura Laura Figueredo"><figcaption>versões da assinatura</figcaption></figure></div>
   </div>
 </article>
 <article class="pg" data-sec="laura-figueredo">
@@ -399,9 +410,9 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="laura-figueredo">
   <div class="g2">
-    <figure class="photo ta r43 wide pin" data-pin="l2"><span class="stg">referência</span><img src="assets/fichario/laura-sombreiro.webp?v=6" alt="Sombreiro na praia de Piçarras"><figcaption>o sombreiro verga com a ressaca e não quebra</figcaption></figure>
-    <figure class="photo tb r169 pin" data-pin="l3"><span class="stg">versão</span><img src="assets/fichario/laura-agenda.webp?v=6" alt="Agenda com o símbolo"><figcaption>ondas, broto e casa</figcaption></figure>
-    <figure class="photo tc r169 pin" data-pin="l3"><span class="stg">peça final</span><img src="assets/fichario/laura-caderno.webp?v=6" alt="Caderno da equipe"><figcaption>o símbolo em uso</figcaption></figure>
+    <figure class="photo ta r43 wide pin" data-pin="l2"><span class="stg">referência</span><img src="assets/fichario/laura-sombreiro.webp?v=7" alt="Sombreiro na praia de Piçarras"><figcaption>o sombreiro verga com a ressaca e não quebra</figcaption></figure>
+    <figure class="photo tb r169 pin" data-pin="l3"><span class="stg">versão</span><img src="assets/fichario/laura-agenda.webp?v=7" alt="Agenda com o símbolo"><figcaption>ondas, broto e casa</figcaption></figure>
+    <figure class="photo tc r169 pin" data-pin="l3"><span class="stg">peça final</span><img src="assets/fichario/laura-caderno.webp?v=7" alt="Caderno da equipe"><figcaption>o símbolo em uso</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="laura-figueredo">
@@ -412,13 +423,13 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="laura-figueredo">
   <div class="g3">
-    <figure class="photo ta r43"><img src="assets/fichario/laura-recepcao.webp?v=6" alt="Recepção com a marca na parede"><figcaption>recepção</figcaption></figure>
-    <figure class="photo tb r43"><img src="assets/fichario/laura-loja.webp?v=6" alt="Loja com a marca"><figcaption>loja</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/laura-chegada.webp?v=6" alt="Chegada de uma colaboradora com mochila"><figcaption>chegada</figcaption></figure>
-    <figure class="photo tb r43"><img src="assets/fichario/laura-mochila.webp?v=6" alt="Mochila, garrafa e caderno"><figcaption>kit da equipe</figcaption></figure>
-    <figure class="photo ta r43"><img src="assets/fichario/laura-garrafa.webp?v=6" alt="Garrafa com o símbolo"><figcaption>garrafa</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/laura-sacola.webp?v=6" alt="Sacola na rua"><figcaption>sacola</figcaption></figure>
-    <figure class="photo tb r169 wide"><img src="assets/fichario/laura-papelaria.webp?v=6" alt="Papelaria Laura Figueredo"><figcaption>papelaria</figcaption></figure>
+    <figure class="photo ta r43"><img src="assets/fichario/laura-recepcao.webp?v=7" alt="Recepção com a marca na parede"><figcaption>recepção</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/laura-loja.webp?v=7" alt="Loja com a marca"><figcaption>loja</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/laura-chegada.webp?v=7" alt="Chegada de uma colaboradora com mochila"><figcaption>chegada</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/laura-mochila.webp?v=7" alt="Mochila, garrafa e caderno"><figcaption>kit da equipe</figcaption></figure>
+    <figure class="photo ta r43"><img src="assets/fichario/laura-garrafa.webp?v=7" alt="Garrafa com o símbolo"><figcaption>garrafa</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/laura-sacola.webp?v=7" alt="Sacola na rua"><figcaption>sacola</figcaption></figure>
+    <figure class="photo tb r169 wide"><img src="assets/fichario/laura-papelaria.webp?v=7" alt="Papelaria Laura Figueredo"><figcaption>papelaria</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="laura-figueredo">
@@ -431,9 +442,9 @@ mark{background:none;color:inherit}
 
 <article class="pg" data-sec="seven-glow">
   <div class="mosaic">
-    <figure class="photo ta r34"><img src="assets/fichario/seven-capa.webp?v=6" alt="Pasta preta com o símbolo Seven Glow em ouro"><figcaption>a pasta</figcaption></figure>
-    <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/seven-simbolo.webp?v=6" alt="Símbolo Seven Glow"><figcaption>o símbolo</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=6" alt="Recepção da clínica com a marca"><figcaption>recepção</figcaption></figure>
+    <figure class="photo ta r34"><img src="assets/fichario/seven-capa.webp?v=7" alt="Pasta preta com o símbolo Seven Glow em ouro"><figcaption>a pasta</figcaption></figure>
+    <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/seven-simbolo.webp?v=7" alt="Símbolo Seven Glow"><figcaption>o símbolo</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=7" alt="Recepção da clínica com a marca"><figcaption>recepção</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="seven-glow">
@@ -446,9 +457,9 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="seven-glow">
   <div class="g2">
-    <figure class="photo ta r169 wide pin" data-pin="s1"><span class="stg">esboço</span><img src="assets/fichario/seven-esboco.webp?v=6" alt="Esboço: sete pontos no corpo e uma espiral"><figcaption>1 · sete pontos no corpo</figcaption></figure>
-    <figure class="photo tb r11 pin" data-pin="s2"><span class="stg">teste</span><img src="assets/fichario/seven-estudos.webp?v=6" alt="Estudos de círculos na grade"><figcaption>2 · estudos na grade</figcaption></figure>
-    <figure class="photo tc r11 pin" data-pin="s2"><span class="stg">versão</span><img src="assets/fichario/seven-versoes.webp?v=6" alt="Versões da marca em quatro fundos"><figcaption>3 · versões de cor</figcaption></figure>
+    <figure class="photo ta r169 wide pin" data-pin="s1"><span class="stg">esboço</span><img src="assets/fichario/seven-esboco.webp?v=7" alt="Esboço: sete pontos no corpo e uma espiral"><figcaption>1 · sete pontos no corpo</figcaption></figure>
+    <figure class="photo tb r11 pin" data-pin="s2"><span class="stg">teste</span><img src="assets/fichario/seven-estudos.webp?v=7" alt="Estudos de círculos na grade"><figcaption>2 · estudos na grade</figcaption></figure>
+    <figure class="photo tc r11 pin" data-pin="s2"><span class="stg">versão</span><img src="assets/fichario/seven-versoes.webp?v=7" alt="Versões da marca em quatro fundos"><figcaption>3 · versões de cor</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="seven-glow">
@@ -463,12 +474,12 @@ mark{background:none;color:inherit}
 </article>
 <article class="pg" data-sec="seven-glow">
   <div class="g3">
-    <figure class="photo ta r43"><img src="assets/fichario/seven-cartao.webp?v=6" alt="Cartão de visita"><figcaption>cartão</figcaption></figure>
-    <figure class="photo tb r43"><img src="assets/fichario/seven-timbrado.webp?v=6" alt="Papel timbrado"><figcaption>timbrado</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/seven-pasta.webp?v=6" alt="Pasta comercial"><figcaption>pasta comercial</figcaption></figure>
-    <figure class="photo tb r43"><img src="assets/fichario/seven-publico.webp?v=6" alt="Três rostos com o símbolo"><figcaption>para quem é</figcaption></figure>
-    <figure class="photo ta r43"><img src="assets/fichario/seven-cartazes.webp?v=6" alt="Cartaz com retrato"><figcaption>cartaz</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=6" alt="Recepção"><figcaption>recepção</figcaption></figure>
+    <figure class="photo ta r43"><img src="assets/fichario/seven-cartao.webp?v=7" alt="Cartão de visita"><figcaption>cartão</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/seven-timbrado.webp?v=7" alt="Papel timbrado"><figcaption>timbrado</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/seven-pasta.webp?v=7" alt="Pasta comercial"><figcaption>pasta comercial</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/seven-publico.webp?v=7" alt="Três rostos com o símbolo"><figcaption>para quem é</figcaption></figure>
+    <figure class="photo ta r43"><img src="assets/fichario/seven-cartazes.webp?v=7" alt="Cartaz com retrato"><figcaption>cartaz</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=7" alt="Recepção"><figcaption>recepção</figcaption></figure>
   </div>
 </article>
 <article class="pg" data-sec="seven-glow">
@@ -477,6 +488,58 @@ mark{background:none;color:inherit}
   <p class="hand">O luxo está no que fica de fora: muito ar, linha fina e ouro só no símbolo.</p>
   <p class="lbl">Onde a marca vive</p>
   <p class="hand">Cartão, timbrado, pasta comercial, cartazes e a parede da recepção.</p>
+</article>
+
+<article class="pg" data-sec="mi-lud">
+  <div class="mosaic">
+    <figure class="photo ta r34"><img src="assets/fichario/milud-doces.webp?v=7" alt="Quatro brigadeiros em forminhas rosa, azul, roxa e verde, em diagonal"><figcaption>quatro doces, quatro humores</figcaption></figure>
+    <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/milud-logo.webp?v=7" alt="Logo Mi&amp;Lud em letra cursiva branca sobre quatro faixas de cor"><figcaption>a assinatura</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/milud-capa.webp?v=7" alt="Brigadeiros empilhados na frente do logo Mi&amp;Lud em fundo rosa"><figcaption>a vitrine</figcaption></figure>
+  </div>
+</article>
+<article class="pg" data-sec="mi-lud">
+  <h2>Mi&amp;Lud</h2>
+  <p class="hand big">doce para quem ama, sofre e volta a amar.</p>
+  <dl class="ficha"><dt>Tipo</dt><dd>Estratégia, identidade, embalagem e redes</dd><dt>Onde</dt><dd>Belo Horizonte</dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/mielud.bh/" target="_blank" rel="noopener">@mielud.bh</a>, feito com a Carol</dd></dl>
+  <p class="lbl">Ponto de partida</p>
+  <p class="hand">Uma doceria de Michelle e Ludmila. O nome junta as duas.</p>
+  <p class="hand">A pergunta era: como um doce entra na conversa sobre flerte, fossa e conquista?</p>
+</article>
+<article class="pg" data-sec="mi-lud">
+  <div class="g2">
+    <figure class="photo ta r169 wide pin" data-pin="m1"><span class="stg">esboço</span><img src="assets/fichario/milud-l.webp?v=7" alt="O L do logo desenhado sobre uma boca que morde um brigadeiro"><figcaption>1 · o L é a boca que come</figcaption></figure>
+    <figure class="photo tb r11 pin" data-pin="m1"><span class="stg">referência</span><img src="assets/fichario/milud-mordida.webp?v=7" alt="Close de uma boca mordendo um brigadeiro"><figcaption>2 · a mordida</figcaption></figure>
+    <figure class="photo tc r11 pin" data-pin="m3"><span class="stg">versão</span><img src="assets/fichario/milud-versoes.webp?v=7" alt="Logo Mi&amp;Lud nas quatro cores da marca"><figcaption>3 · uma cor por humor</figcaption></figure>
+  </div>
+</article>
+<article class="pg" data-sec="mi-lud">
+  <h3>O que descobri, o que decidi</h3>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">descobri</span>Falado rápido, Mi&amp;Lud vira <mark class="hl" style="--hc:#f8b8c6">me ilude</mark></p><p class="hand dec" data-pin="m1"><span class="k">decidi</span>Assumir a brincadeira: a marca fala de amor com ironia e carinho.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">descobri</span>O doce aparece no flerte, no término, na promoção e na TPM.</p><p class="hand dec" data-pin="m3"><span class="k">decidi</span>Uma boca que muda de expressão: <mark class="hl" style="--hc:#a6e0d6">desejo</mark>, <mark class="hl" style="--hc:#c9c0c8">fossa</mark>, <mark class="hl" style="--hc:#f8b8c6">afeto</mark> e <mark class="hl" style="--hc:#fbdba4">ironia</mark>.</p></div>
+  <div class="boca">
+    <p class="tip"><span id="bct">toque num humor ↓</span></p>
+    <div class="bstage" id="bst"><img id="bimg" src="assets/fichario/milud-boca-tristeza.webp?v=7" alt=""></div>
+    <div class="bbtn" id="bbt"></div>
+    <p class="hand" id="bfr"></p>
+  </div>
+</article>
+<article class="pg" data-sec="mi-lud">
+  <div class="g3">
+    <figure class="photo ta r43"><img src="assets/fichario/milud-caixa.webp?v=7" alt="Caixa rosa com cartões e cartão fidelidade"><figcaption>caixa e cartão fidelidade</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/milud-sacola.webp?v=7" alt="Mulher no ônibus com a sacola rosa Mi&amp;Lud"><figcaption>sacola no ônibus</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/milud-brownie.webp?v=7" alt="Caixa de brownies com cintas coloridas"><figcaption>cintas por sabor</figcaption></figure>
+    <figure class="photo tb r43"><img src="assets/fichario/milud-pix.webp?v=7" alt="Cartão do PIX com listras nas cores da marca e uma boca mostrando a língua; o QR Code aparece desfocado"><figcaption>cartão do PIX</figcaption></figure>
+    <figure class="photo ta r43"><img src="assets/fichario/milud-carimbo.webp?v=7" alt="Logo e boca carimbados em papel kraft"><figcaption>carimbo no kraft</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/milud-adesivos.webp?v=7" alt="Cartela de adesivos de bocas e logos sobre fundo roxo"><figcaption>adesivos: as bocas soltas</figcaption></figure>
+  </div>
+</article>
+<article class="pg" data-sec="mi-lud">
+  <h3>Cores e voz</h3>
+  <div class="sw"><div><i style="--s:#EF6C84"></i>rosa</div><div><i style="--s:#4FB9A8"></i>verde-água</div><div><i style="--s:#2E1C2B"></i>ameixa</div><div><i style="--s:#F4B452"></i>laranja</div></div>
+  <p class="hand">Irônica, mas afetuosa: <b>“Se não for pra me iludir, nem me dá um doce.”</b></p>
+  <p class="lbl">Onde a marca vive</p>
+  <p class="hand">Caixa, sacola, adesivos, o cartão que pede avaliação no iFood e o cartão do PIX: “me ilude sem culpa”.</p>
+  <p class="hand">No Instagram, construído com a Carol, cada post usa uma das quatro bocas.</p>
 </article>
 
 <article class="pg" data-sec="contato">
@@ -510,7 +573,7 @@ const book=document.getElementById('book'),src=document.getElementById('src'),ta
 const castL=book.querySelector('.cast.l'),castR=book.querySelector('.cast.r');
 const lb=document.getElementById('lb'),lbf=document.getElementById('lbf');
 const pages=[...src.children];
-const SECS=[['indice','Índice','#fbfaf6',0,'Índice'],['marte-um','Marte Um','#e2662b',0,'Marte'],['uma-viagem','Uma viagem','#1d1c21',1,'Viagem'],['moov-go','Moov&Go','#a6d94f',0,'Moov'],['laura-figueredo','Laura Figueredo','#2F5D50',1,'Laura'],['seven-glow','Seven Glow','#E9C8BE',0,'Seven'],['contato','Contato','#6a4bc4',1,'Contato']];
+const SECS=[['indice','Índice','#fbfaf6',0,'Índice'],['marte-um','Marte Um','#e2662b',0,'Marte'],['uma-viagem','Uma viagem','#1d1c21',1,'Viagem'],['moov-go','Moov&Go','#a6d94f',0,'Moov'],['laura-figueredo','Laura Figueredo','#2F5D50',1,'Laura'],['seven-glow','Seven Glow','#E9C8BE',0,'Seven'],['mi-lud','Mi&Lud','#EF6C84',0,'Mi&Lud'],['contato','Contato','#6a4bc4',1,'Contato']];
 const first={};pages.forEach((p,i)=>{if(!(p.dataset.sec in first))first[p.dataset.sec]=i});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k){try{return localStorage.getItem(k)}catch(_){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
@@ -519,24 +582,21 @@ const read=new Set(JSON.parse(store.get('fich-lidos')||'[]'));
 const sfx=(()=>{let ctx=null,out=null,nb=null,pen=null,penF=null,on=false;
   const init=()=>{if(ctx)return;ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=.55;out.connect(ctx.destination);
     nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nb.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=.97*b+.03*w;d[i]=w*.6+b*2}
-    const n=noise();penF=ctx.createBiquadFilter();penF.type='bandpass';penF.frequency.value=3800;penF.Q.value=1.4;pen=ctx.createGain();pen.gain.value=0;n.connect(penF).connect(pen).connect(out);n.start()};
+    const n=noise();penF=ctx.createBiquadFilter();penF.type='bandpass';penF.frequency.value=1400;penF.Q.value=.7;pen=ctx.createGain();pen.gain.value=0;n.connect(penF).connect(pen).connect(out);n.start()};
   const noise=()=>{const s=ctx.createBufferSource();s.buffer=nb;s.loop=true;return s};
   const burst=(type,f0,f1,q,peak,dur,att=.02)=>{const t=ctx.currentTime,s=noise(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+dur+.05)};
   const ping=(fr,peak,dur)=>{const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=fr;g.gain.setValueAtTime(peak,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.02)};
   const ok=()=>on&&ctx&&ctx.state==='running';
+  const BUF={},load=()=>['folha-1','folha-2','folha-3','aba','fita'].forEach(n=>{if(BUF[n]!==undefined)return;BUF[n]=null;fetch('assets/fichario/som-'+n+'.mp3?v=7').then(r=>r.arrayBuffer()).then(x=>new Promise((ok,no)=>ctx.decodeAudioData(x,ok,no))).then(b=>BUF[n]=b).catch(()=>{delete BUF[n]})});
+  const play=(n,v,rate)=>{const b=BUF[n];if(!b)return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(out);s.start()};
   return{get on(){return on},
-    set(v){on=v;if(v){init();ctx.resume()}else if(pen)pen.gain.value=0;store.set('fich-som',v?'1':'0');document.querySelectorAll('.sndb').forEach(b=>{b.setAttribute('aria-pressed',v);b.querySelector('b').textContent=v?'ligado':'desligado'})},
-    flip(a){if(!ok())return;const t=ctx.currentTime,r=.85+Math.random()*.3;
-      /* papel: um sopro largo (o ar que a folha empurra) + estalos curtos e secos (a fibra do papel) + a folha batendo no fim */
-      const s=noise(),f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='bandpass';f.Q.value=.55;f.frequency.setValueAtTime(800*r,t);f.frequency.linearRampToValueAtTime(2300*r,t+.16);f.frequency.linearRampToValueAtTime(900*r,t+.36);
-      g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16*a,t+.13);g.gain.exponentialRampToValueAtTime(.0001,t+.4);s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+.45);
-      const c=noise(),hf=ctx.createBiquadFilter(),cg=ctx.createGain();hf.type='highpass';hf.frequency.value=2400;cg.gain.value=0;c.connect(hf).connect(cg).connect(out);c.start(t,Math.random()*1.5);c.stop(t+.45);
-      for(let i=0;i<16;i++){const x=t+.02+Math.pow(Math.random(),1.3)*.3,v=(.05+Math.random()*.14)*a;cg.gain.setValueAtTime(0,x);cg.gain.linearRampToValueAtTime(v,x+.003);cg.gain.exponentialRampToValueAtTime(.0005,x+.02+Math.random()*.02)}
-      setTimeout(()=>ok()&&burst('lowpass',380,120,.4,.09*a,.08,.004),300)},
-    pencil(ms=90){if(!ok())return;const t=ctx.currentTime,d=Math.min(1.4,Math.max(.09,ms/1000));penF.frequency.setTargetAtTime(3000+Math.random()*1800,t,.02);pen.gain.cancelScheduledValues(t);pen.gain.setTargetAtTime(.05+Math.random()*.03,t,.012);for(let x=.07;x<d;x+=.07)pen.gain.setTargetAtTime(.025+Math.random()*.045,t+x,.015);pen.gain.setTargetAtTime(0,t+d,.05)},
-    ring(){if(!ok())return;ping(2100,.05,.14);setTimeout(()=>ok()&&ping(3150,.035,.1),28);burst('highpass',4000,3000,.7,.05,.03,.002)},
-    tape(){if(!ok())return;const t0=ctx.currentTime;for(let i=0;i<6;i++)setTimeout(()=>ok()&&burst('bandpass',1500+Math.random()*1500,900,.6,.06+Math.random()*.05,.04,.003),i*28+Math.random()*12)}}
+    set(v){on=v;if(v){init();ctx.resume();load()}else if(pen)pen.gain.value=0;store.set('fich-som',v?'1':'0');document.querySelectorAll('.sndb').forEach(b=>{b.setAttribute('aria-pressed',v);b.querySelector('b').textContent=v?'ligado':'desligado'})},
+    /* folha: gravações reais de papel (Kenney, RPG Audio, CC0); variam o tom um pouco para nunca soar igual */
+    flip(a){if(!ok())return;play(['folha-1','folha-2','folha-3'][Math.random()*3|0],.35+.65*a,.94+Math.random()*.12)},
+    pencil(ms=90){if(!ok())return;const t=ctx.currentTime,d=Math.min(1.4,Math.max(.09,ms/1000));penF.frequency.setTargetAtTime(1300+Math.random()*500,t,.04);pen.gain.cancelScheduledValues(t);pen.gain.setTargetAtTime(.011,t,.03);for(let x=.08;x<d;x+=.08)pen.gain.setTargetAtTime(.005+Math.random()*.009,t+x,.03);pen.gain.setTargetAtTime(0,t+d,.08)},
+    ring(){if(!ok())return;play('aba',.45,1)},
+    tape(){if(!ok())return;play('fita',.3,1.05+Math.random()*.1)}}
 })();
 
 /* 1. o texto à mão vira letras separadas (o texto continua o mesmo no HTML) */
@@ -612,7 +672,8 @@ function render(){
     const p=Math.max(0,Math.min(1,pos-i)),a=-180*p,lift=Math.sin(p*Math.PI);
     s.style.transform=`rotateY(${a.toFixed(2)}deg) translateZ(${(lift*18).toFixed(1)}px) skewY(${(lift*-1.6).toFixed(2)}deg)`;
     s.style.zIndex=p>0&&p<1?n+20:(p>=1?i+1:n-i+1);
-    s.style.visibility=mode==='one'&&p>=1?'hidden':'';
+    const far=i<Math.floor(pos)-1||i>Math.floor(pos)+2,hid=far||(mode==='one'&&p>=1);
+    if(s.hid!==hid){s.hid=hid;s.style.visibility=hid?'hidden':'';s.style.willChange=hid?'auto':'transform'}
     if(s.f)s.f.style.opacity=p<.5?(p*1.1).toFixed(3):0;
     if(s.b)s.b.style.opacity=p>.5?((1-p)*1.1).toFixed(3):0;
     if(p>0&&p<1&&fl<0){fl=i;fp=p}
@@ -730,7 +791,7 @@ function placeTabs(){
 
 /* 5. arrastar (para o lado = virar; no celular, para cima/baixo = rolar) e clicar */
 let d=null;
-const ui=e=>e.target.closest('input,textarea,select,.cmp,#sv,#tabs,canvas,#cityc');
+const ui=e=>e.target.closest('input,textarea,select,.cmp,#sv,#bbt,#tabs,canvas,#cityc');
 let dragT=0;addEventListener('click',e=>{if(performance.now()-dragT<450&&e.target.closest('#book')){e.preventDefault();e.stopPropagation()}},true);
 book.addEventListener('pointerdown',e=>{if(ui(e)||e.button>0)return;d={x:e.clientX,y:e.clientY,ly:e.clientY,t:performance.now(),mode:'',base:nearK(),id:e.pointerId,tg:e.target,link:e.target.closest('a,button,label')}});
 book.addEventListener('pointermove',e=>{
@@ -816,6 +877,14 @@ function hitSv(e){const g=e.target.closest('.dg');if(!g)return;const i=+g.datase
 sv.addEventListener('click',hitSv);sv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hitSv(e)}});
 document.getElementById('svr').onclick=()=>{path=[];drawSv()};drawSv();
 sv.closest('.pg').onReset=()=>{if(path.length){path=[];drawSv()}};
+/* Mi&Lud: uma boca, quatro humores */
+const BOC=[['desejo','tristeza','#4FB9A8','#2E1C2B','','“Se não for pra me iludir, nem me dá um doce.”','#2E1C2B'],['fossa','sensual','#2E1C2B','#fff','','O colo adocicado que acolhe a sua fossa.','#EF6C84'],['afeto','amor','#EF6C84','#fff','','O beijo que celebra as suas conquistas.','#4FB9A8'],['ironia','ironia','#F4B452','#2E1C2B','','A mordida de ironia que te faz rir do ex.','#2E1C2B']];
+const bst=document.getElementById('bst'),bimg=document.getElementById('bimg'),bfr=document.getElementById('bfr'),bct=document.getElementById('bct'),bbt=document.getElementById('bbt');
+bbt.innerHTML=BOC.map((b,i)=>`<button type="button" data-i="${i}" aria-pressed="false" style="--c:${b[2]};--bt:${b[3]}">${b[0]}</button>`).join('');
+function setBoca(i){const b=BOC[i];bst.style.setProperty('--bg',b[6]);bimg.classList.add('re');bimg.src='assets/fichario/milud-boca-'+b[1]+'.webp?v=7';bimg.alt='Boca da marca: '+b[0];void bimg.offsetWidth;bimg.classList.remove('re');bfr.textContent=b[5];bct.textContent=b[0];bbt.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i))}
+bbt.addEventListener('click',e=>{const x=e.target.closest('button');if(x){setBoca(+x.dataset.i);sfx.tape()}});
+setBoca(0);bct.textContent='toque num humor ↓';
+bst.closest('.pg').onReset=()=>{setBoca(0);bct.textContent='toque num humor ↓'};
 /* Uma viagem: arraste a pessoa de 2 m até 1 m */
 const howR=document.getElementById('howr'),howV=document.getElementById('howv'),howT=document.getElementById('howt'),who=document.getElementById('who'),mt=document.getElementById('mt'),howPage=howR.closest('.pg');
 const STG=[[185,'cena-1-onibus','o ônibus'],[160,'cena-2-passagem','a passagem'],[135,'cena-3-cidade','a cidade'],[112,'cena-4-corpo','o corpo vira letra'],[0,'cena-5-detalhe','a frase final']];
@@ -824,7 +893,7 @@ howPage.onReset=()=>{howTouched=0;cancelAnimationFrame(howAnim)};
 function howSet(cm){
   const x=190+(cm-100)/100*180;who.setAttribute('transform',`translate(${x},0) scale(${(1.25-(cm-100)/100*.45).toFixed(3)}) translate(0,${((cm-100)/100*30).toFixed(1)})`);
   mt.textContent=(cm/100).toFixed(1).replace('.',',')+' m';mt.setAttribute('x',x);
-  const st=STG.find(s=>cm>=s[0]);if(st[1]!==howCur){howCur=st[1];howV.src='assets/fichario/'+st[1]+'.mp4?v=6';howV.poster='assets/fichario/'+st[1].replace('passagem','transicao')+'.webp?v=6';howT.textContent=st[2];if(vis(howPage))howV.play().catch(()=>{})}
+  const st=STG.find(s=>cm>=s[0]);if(st[1]!==howCur){howCur=st[1];howV.src='assets/fichario/'+st[1]+'.mp4?v=7';howV.poster='assets/fichario/'+st[1].replace('passagem','transicao')+'.webp?v=7';howT.textContent=st[2];if(vis(howPage))howV.play().catch(()=>{})}
 }
 const vis=pg=>visPages(nearK()).includes(pg);
 howR.addEventListener('input',()=>{howTouched=1;cancelAnimationFrame(howAnim);howSet(+howR.value)});
@@ -842,7 +911,9 @@ document.getElementById('f').addEventListener('submit',async e=>{e.preventDefaul
 
 const h=location.hash.slice(1);if(h in first)curP=first[h];
 build();
-let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120)});
+/* celular: a barra do navegador e o teclado mudam só a altura; não remontar o fichário por isso (era o que fazia a tela piscar) */
+let rt,lastW=innerWidth,lastH=innerHeight;const coarse=matchMedia('(pointer:coarse)').matches;
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const W=innerWidth,H=innerHeight;if(coarse&&W===lastW&&Math.abs(H-lastH)<200)return;lastW=W;lastH=H;build()},150)});
 }
 </script>
 <script type="module">
