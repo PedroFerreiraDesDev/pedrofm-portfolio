@@ -135,6 +135,15 @@ body.closed{--desk:#2b2a31;--deskink:#f4f2ee}
 .wide{grid-column:1/-1}
 .one .mosaic{grid-template-columns:1fr 1fr}.one .mosaic>:first-child{grid-column:1/-1;grid-row:auto}
 .one .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tf{display:flex;flex-direction:column}.tf>*{flex:none}
+.tira{flex:1 1 0;min-height:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:calc(var(--u)*2.6);container-type:size}
+.tira .photo{display:flex;flex-direction:column;min-height:0}.tira .photo img{flex:1 1 0;min-height:0;height:0;aspect-ratio:auto}
+.tira>*{margin-top:calc(var(--u)*3.4 + 9px)}
+@container (max-height:120px){.tira>*{display:none}}
+.tf>.g3.cheia{flex:1 1 0;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.g3.cheia .photo{display:flex;flex-direction:column;min-height:0}.g3.cheia .photo img{flex:1 1 0;min-height:0;height:0;aspect-ratio:auto}
+.one .tf{display:block}.one .tira{display:none}.one .tf>.g3.cheia{grid-auto-rows:auto}.one .g3.cheia .photo{display:block}.one .g3.cheia .photo img{height:auto;aspect-ratio:4/3}
+.inteira img{object-fit:contain!important;background:#f3f2e2}.one .inteira img{aspect-ratio:1200/750}
 .stack{display:grid;gap:calc(var(--u)*3.6)}
 .num{position:absolute;left:-6px;top:-6px;z-index:3;width:22px;height:22px;border-radius:50%;background:var(--roxo);color:#fff;font:700 12px/22px Kalam,cursive;text-align:center}
 .cover .pg{background:var(--cover);background-image:none;color:#f4f2ee;display:flex;flex-direction:column;justify-content:space-between}
@@ -182,8 +191,9 @@ form input:focus,form textarea:focus{outline:none;border-bottom-color:var(--roxo
 #lbx{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fbfaf6;color:#1d1c21;font-size:20px;opacity:0;transition:opacity .4s}
 #lb.show #lbx{opacity:1}
 #lbf .cmp{width:100%;height:calc(100% - 34px);aspect-ratio:auto}
-.cmp .zoom{position:absolute;top:8px;right:8px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,250,246,.92);color:var(--ink);font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.cmp .zoom{position:absolute;bottom:8px;left:50%;margin-left:-20px;z-index:4;width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,250,246,.92);color:var(--ink);font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 #lbf .cmp .zoom{display:none}
+.one .cmp{aspect-ratio:.95}
 mark{background:none;color:inherit}
 .hl{background:linear-gradient(var(--hc),var(--hc)) no-repeat 0 78%/0% 48%;transition:background-size .7s cubic-bezier(.3,.7,.2,1);border-radius:2px;padding:0 1px}
 .hl.lit{background-size:100% 48%}
@@ -241,7 +251,7 @@ mark{background:none;color:inherit}
   <div class="label">
     <h1>Pedro Ferreira</h1>
     <p class="hand big">Design gráfico e de interação</p>
-    <p class="hand">Guardei os rascunhos e os testes que me fizeram mudar de ideia.</p>
+    <p class="hand">Projetos apresentados do primeiro esboço à peça final.</p>
   </div>
   <div class="cv"><button class="sndb withsound" type="button" aria-pressed="false">♪ Abrir com som <b hidden>desligado</b></button><p class="hint">Role ou arraste para abrir →</p></div>
 </article>
@@ -254,38 +264,40 @@ mark{background:none;color:inherit}
     <li><a href="#uma-viagem"><i>02</i><strong>Uma viagem</strong><small>instalação interativa, 2026</small></a></li>
     <li><a href="#moov-go"><i>03</i><strong>Moov&amp;Go</strong><small>redes sociais e ativações, 2026</small></a></li>
     <li><a href="#laura-figueredo"><i>04</i><strong>Laura Figueredo</strong><small>identidade para a equipe</small></a></li>
-    <li><a href="#seven-glow"><i>05</i><strong>Seven Glow</strong><small>identidade visual para clínica</small></a></li>
-    <li><a href="#mi-lud"><i>06</i><strong>Mi&amp;Lud</strong><small>marca e embalagens de doceria</small></a></li>
-    <li><a href="#contato"><i>✎</i><strong>Contato</strong><small>fale comigo</small></a></li>
+    <li><a href="#seven-glow"><i>05</i><strong>Seven Glow</strong><small>identidade visual e voz da marca</small></a></li>
+    <li><a href="#mi-lud"><i>06</i><strong>Mi&amp;Lud</strong><small>estratégia, marca e embalagem</small></a></li>
+    <li><a href="#contato"><i>✎</i><strong>Contato</strong><small>entre em contato</small></a></li>
   </ol>
 </article>
-<article class="pg" data-sec="indice">
-  <h2>Oi, eu sou o Pedro.</h2>
-  <p class="hand big">Desenho letras, marcas e coisas que respondem a quem chega perto.</p>
-  <p class="hand">Sou designer em Belo Horizonte. Já fiz uma cidade de letras caber na janela de um ônibus e uma boca mudar de humor na caixa de um doce.</p>
+<article class="pg tf" data-sec="indice">
+  <h2>Pedro Ferreira</h2>
+  <p class="hand big">Identidades visuais, tipografia e experiências interativas.</p>
+  <p class="hand">Designer em Belo Horizonte. Desenvolvo marcas, cartazes e instalações que conectam estratégia, forma e comportamento de quem as vê.</p>
   <dl class="ficha"><dt>Base</dt><dd>Belo Horizonte, MG</dd><dt>Atuação</dt><dd>Design gráfico e de interação</dd><dt>Projetos</dt><dd>Marcas, campanhas e experiências digitais</dd><dt>Contato</dt><dd>oi@pedrofm.com</dd></dl>
-  <p class="hand">Escolha uma aba. Ao folhear, você vê a referência que me levou ao desenho e os testes que mudaram o resultado.</p>
+  <p class="hand">Cada aba reúne um projeto: as referências, os estudos e as decisões que levaram à solução final.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/marte-cartaz.webp?v=7" alt="Cartaz de Marte Um com o título em laranja."><figcaption>Marte Um</figcaption></figure><figure class="photo tb"><img src="assets/fichario/moov-smoothie-01.webp?v=7" alt="Três smoothies da Moov&amp;Go lado a lado." loading="lazy"><figcaption>Moov&amp;Go</figcaption></figure><figure class="photo tc"><img src="assets/fichario/milud-capa.webp?v=7" alt="Brigadeiros diante da assinatura Mi&amp;Lud."><figcaption>Mi&amp;Lud</figcaption></figure></div>
 </article>
 
-<article class="pg" data-sec="marte-um">
+<article class="pg tf" data-sec="marte-um">
   <div class="mosaic">
     <figure class="photo ta"><div class="cmp" id="cmp" style="--v:55%">
       <img src="assets/fichario/marte-original.webp?v=7" alt="Cartaz original de Marte Um, com um menino deitado e um planeta.">
       <img class="top" src="assets/fichario/marte-cartaz.webp?v=7" alt="Releitura de Marte Um. Deivinho está de bicicleta, de costas para o bairro, sob o título desenhado como pixo.">
-      <span class="bar"></span><span class="tag a">Nossa releitura</span><span class="tag b">Cartaz original</span><button class="zoom" type="button" aria-label="Ampliar os cartazes">⤢</button>
+      <span class="bar"></span><span class="tag a">Releitura</span><span class="tag b">Cartaz original</span><button class="zoom" type="button" aria-label="Ampliar os cartazes">⤢</button>
       <input type="range" min="0" max="100" value="55" aria-label="Comparar o cartaz original com a releitura">
     </div><figcaption>Arraste para comparar</figcaption></figure>
     <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/marte-cartaz.webp?v=7" alt="Releitura de Marte Um com o título em laranja acima de Deivinho, de bicicleta, de costas para o bairro." style="object-position:top"><figcaption>Cartaz final</figcaption></figure>
     <figure class="photo tc r169"><img src="assets/fichario/marte-cena.webp?v=7" alt="Deivinho, de costas e de bicicleta, olha o bairro ao fundo."><figcaption>Deivinho olha o bairro</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="marte-um">
+<article class="pg tf" data-sec="marte-um">
   <h2>Marte Um</h2>
-  <p class="hand big">O título precisava de endereço.</p>
+  <p class="hand big">Um título que nasce do território do filme.</p>
   <dl class="ficha"><dt>Tipo</dt><dd>Cartaz de cinema e lettering</dd><dt>Ano</dt><dd>2025</dd><dt>Território do filme</dt><dd>Contagem, MG</dd><dt>Equipe</dt><dd>Ana Laura, Felipe Ávila, Maria Clara Nunes, Patrícia Gregório, Pedro H. Ferreira, Yasmin Cavalcanti</dd></dl>
   <p class="lbl">O cartaz original</p>
-  <p class="hand">No cartaz do filme de Gabriel Martins (2022), Deivinho aparece deitado sob um planeta. A gente quis olhar para o bairro de onde ele vê o céu.</p>
-  <p class="hand">Se o sonho era chegar a Marte, que letra podia levar um pedaço de Contagem junto?</p>
+  <p class="hand">No cartaz do filme de Gabriel Martins (2022), Deivinho aparece deitado sob um planeta. A proposta da equipe foi deslocar o olhar para o bairro de onde ele observa o céu.</p>
+  <p class="hand">A questão: que tipografia poderia levar Contagem junto com o sonho de chegar a Marte?</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/marte-capa.webp?v=7" alt="Título MARTE UM em letras laranja iluminadas sobre o céu do bairro." loading="lazy"><figcaption>Título no céu</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="marte-um">
   <div class="g2">
@@ -296,12 +308,12 @@ mark{background:none;color:inherit}
     <figure class="photo ta r169 pin" data-pin="m4"><span class="stg">versão</span><img src="assets/fichario/marte-proc-versoes.webp?v=7" alt="Variações noturnas do cartaz com o título iluminado."><figcaption>5. Testes de luz à noite</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="marte-um">
+<article class="pg tf" data-sec="marte-um">
   <h3>Como o bairro foi parar no céu</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>No filme, tem letra na oferta escrita à mão, no muro e na faixa de festa.</p><p class="hand dec" data-pin="m1"><span class="k">Escolha</span>A gente esboçou o título a partir dessas letras.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>O pixo ocupa o alto da fachada. Era uma letra da rua que já apontava para o céu.</p><p class="hand dec" data-pin="m2"><span class="k">Escolha</span>Foi daí que veio a ideia de escrever Marte Um acima do bairro.</p></div>
-  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>De bicicleta e de costas, Deivinho olha para o bairro. A gente acompanha o olhar dele.</p><p class="hand dec" data-pin="m3"><span class="k">Escolha</span>Escolhemos essa cena para que o título aparecesse no céu que ele vê.</p></div>
-  <div class="dd"><span class="n">4</span><p class="hand"><span class="k">Teste</span>Testamos o título de dia e à noite. No céu escuro, o laranja parecia acender.</p><p class="hand dec" data-pin="m4"><span class="k">Escolha</span>Ficamos com a versão noturna.</p></div>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>No filme, a letra está nas ofertas escritas à mão, nos muros e nas faixas de festa.</p><p class="hand dec" data-pin="m1"><span class="k">Escolha</span>O título foi esboçado a partir desse repertório.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>O pixo ocupa o alto das fachadas: uma escrita da rua que já aponta para o céu.</p><p class="hand dec" data-pin="m2"><span class="k">Escolha</span>Marte Um passou a ser escrito acima do bairro, como pixo.</p></div>
+  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>De bicicleta e de costas, Deivinho observa o bairro; o espectador acompanha seu olhar.</p><p class="hand dec" data-pin="m3"><span class="k">Escolha</span>A cena foi escolhida para que o título ocupasse o céu que ele vê.</p></div>
+  <div class="dd"><span class="n">4</span><p class="hand"><span class="k">Teste</span>O título foi testado de dia e à noite. No céu escuro, o laranja ganha luz própria.</p><p class="hand dec" data-pin="m4"><span class="k">Escolha</span>A versão noturna foi a escolhida.</p></div>
 </article>
 
 <article class="pg" data-sec="uma-viagem">
@@ -310,16 +322,16 @@ mark{background:none;color:inherit}
     <figure class="photo v ta r169" data-video="assets/fichario/interacao.mp4?v=7"><img src="assets/fichario/viagem-poster.webp?v=7" alt="Vídeo da instalação Uma viagem. A aproximação da pessoa muda a cidade tipográfica."><figcaption>Registro da instalação</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="uma-viagem">
+<article class="pg tf" data-sec="uma-viagem">
   <h2>Uma viagem</h2>
-  <p class="hand big">De longe, você vê o ônibus. De perto, vira letra.</p>
+  <p class="hand big">A distância do visitante conduz a narrativa.</p>
   <dl class="ficha"><dt>Tipo</dt><dd>Instalação audiovisual interativa</dd><dt>Local e ano</dt><dd>Belo Horizonte, 2026</dd><dt>Ferramentas</dt><dd>TouchDesigner, MediaPipe e webcam</dd><dt>Música</dt><dd>BaianaSystem</dd></dl>
   <p class="lbl">Pela janela</p>
-  <p class="hand">Uma viagem de ônibus por BH começa com uma vista conhecida. Aqui, até a janela é desenhada com letras.</p>
-  <p class="hand">Queria que a pessoa saísse do lugar de passageira e entrasse na paisagem. O primeiro passo em direção à tela já faz isso.</p>
+  <p class="hand">Uma viagem de ônibus por Belo Horizonte, construída inteiramente com tipografia, da janela à paisagem.</p>
+  <p class="hand">O objetivo era tirar o visitante do lugar de passageiro e colocá-lo dentro da paisagem, sem nenhum toque: basta se aproximar.</p>
 </article>
 <article class="pg" data-sec="uma-viagem">
-  <h3>Experimente a distância</h3>
+  <h3>Simulação da distância</h3>
   <div class="how" id="how">
     <svg viewBox="0 0 400 150" aria-hidden="true">
       <rect x="8" y="22" width="16" height="96" rx="2" fill="#1d1c21"/><circle cx="16" cy="16" r="5" fill="#6a4bc4"/>
@@ -351,11 +363,11 @@ mark{background:none;color:inherit}
     <figure class="photo tb r169 wide pin" data-pin="v3"><span class="stg">peça final</span><span class="num">5</span><img src="assets/fichario/cena-5-detalhe.webp?v=7" alt="Cena 5. A frase “A cidade mora em mim” aparece dentro da silhueta."><figcaption>A cidade mora em mim</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="uma-viagem">
+<article class="pg tf" data-sec="uma-viagem">
   <h3>Por que usar o corpo como comando?</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Quem se aproxima da tela já está tentando ver melhor.</p><p class="hand dec" data-pin="v1"><span class="k">Escolha</span>Usei esse movimento para conduzir a passagem do ônibus à cidade.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>No computador da instalação, o recorte que eu tinha testado pesava demais.</p><p class="hand dec" data-pin="v2"><span class="k">Escolha</span>Com o MediaPipe, usei a silhueta como área para desenhar uma grade de letras.</p></div>
-  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>Queria que a frase tivesse a mesma textura do corpo.</p><p class="hand dec" data-pin="v3"><span class="k">Escolha</span>Formei “A cidade mora em mim” com as próprias letras da silhueta.</p></div>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Aproximar-se da tela é um gesto natural de quem quer ver melhor.</p><p class="hand dec" data-pin="v1"><span class="k">Escolha</span>Esse movimento passou a conduzir a transição do ônibus à cidade.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>No computador da instalação, o recorte de imagem testado inicialmente era pesado demais.</p><p class="hand dec" data-pin="v2"><span class="k">Escolha</span>O MediaPipe passou a definir a silhueta, que serve de área para uma grade de letras.</p></div>
+  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>A frase final precisava ter a mesma textura do corpo.</p><p class="hand dec" data-pin="v3"><span class="k">Escolha</span>“A cidade mora em mim” é formada pelas próprias letras da silhueta.</p></div>
 </article>
 
 <article class="pg" data-sec="moov-go">
@@ -368,13 +380,14 @@ mark{background:none;color:inherit}
     <figure class="photo tc r34 pin" data-pin="comida"><img src="assets/fichario/moov-destaque-food.webp?v=7" alt="Destaque magenta de alimentação, identificado como Healthy Food."><figcaption>Alimentação saudável</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="moov-go">
+<article class="pg tf" data-sec="moov-go">
   <h2>Moov&amp;Go</h2>
-  <p class="hand big">O que cabe numa pausa de uma hora e meia?</p>
+  <p class="hand big">Três serviços, uma mesma pausa de 1h30.</p>
   <dl class="ficha"><dt>Tipo</dt><dd>Redes sociais e ativações de marca</dd><dt>Período</dt><dd>Janeiro a abril de 2026</dd><dt>Local</dt><dd>Curitiba, PR</dd><dt>Escopo</dt><dd>Comunicação de uma marca já existente</dd></dl>
   <p class="lbl">Uma parada, três serviços</p>
   <p class="hand"><mark class="hl" data-pin="fisio" style="--hc:#c7ec8c">Fisioterapia</mark>, <mark class="hl" data-pin="beleza" style="--hc:#ffb3aa">estética</mark> e <mark class="hl" data-pin="comida" style="--hc:#f9b3d9">alimentação saudável</mark> dividem o mesmo endereço.</p>
-  <p class="hand">Quem chega para a fisioterapia percebe que também dá para cuidar do visual e comer ali? Foi daí que saiu a ideia de montar um roteiro.</p>
+  <p class="hand">O desafio era mostrar a quem chega para um serviço que os outros dois estão ao alcance. Daí surgiu a ideia de um roteiro.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/moov-is-coming.webp?v=7" alt="Peça de lançamento da Moov&amp;Go." loading="lazy"><figcaption>Lançamento</figcaption></figure><figure class="photo tb"><img src="assets/fichario/moov-save-the-date.webp?v=7" alt="Peça save the date de evento da Moov&amp;Go." loading="lazy"><figcaption>Save the date</figcaption></figure><figure class="photo tc"><img src="assets/fichario/moov-recovery-1.webp?v=7" alt="Peça de divulgação do serviço Recovery." loading="lazy"><figcaption>Recovery</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="moov-go">
   <div class="g3">
@@ -383,14 +396,15 @@ mark{background:none;color:inherit}
     <figure class="photo tc r34 pin" data-pin="carnarun"><img src="assets/fichario/moov-carnarun-3.webp?v=7" alt="Peça de divulgação da CarnaRun."><figcaption>3. CarnaRun</figcaption></figure>
     <figure class="photo tb r34 pin" data-pin="yoga"><img src="assets/fichario/moov-yoga.webp?v=7" alt="Peça que divulga yoga para mulheres."><figcaption>4. Aula de yoga</figcaption></figure>
     <figure class="photo ta r34 pin" data-pin="saude"><img src="assets/fichario/moov-dia-saude.webp?v=7" alt="Peça da programação do Dia Mundial da Saúde."><figcaption>5. Dia Mundial da Saúde</figcaption></figure>
-    <figure class="photo tc r34 pin" data-pin="voucher"><img src="assets/fichario/moov-voucher-smoothie.webp?v=7" alt="Voucher de smoothie da ativação da Moov&amp;Go."><figcaption>6. Voucher de smoothie</figcaption></figure>
+    <figure class="photo tc r34 pin inteira" data-pin="voucher"><img src="assets/fichario/moov-voucher.webp?v=7" alt="Voucher de smoothie da ativação da Moov&amp;Go."><figcaption>6. Voucher de smoothie</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="moov-go">
+<article class="pg tf" data-sec="moov-go">
   <h3>Como organizei a comunicação</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>A proposta do espaço era aproveitar uma pausa de cerca de 1h30.</p><p class="hand dec"><span class="k">Escolha</span>Organizei o carrossel como um roteiro: recuperar o corpo, cuidar do visual e fazer uma pausa para comer.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Cada serviço precisava ser reconhecido mesmo quando aparecia sozinho no feed.</p><p class="hand dec" data-pin="cores"><span class="k">Escolha</span>Reservei a mesma posição para a cor de cada um: <mark class="hl" style="--hc:#c7ec8c">verde</mark>, <mark class="hl" style="--hc:#ffb3aa">vermelho</mark> e <mark class="hl" style="--hc:#f9b3d9">magenta</mark>.</p></div>
-  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>Uma data dava à comunicação um convite concreto.</p><p class="hand dec"><span class="k">Escolha</span><mark class="hl" data-pin="smoothie" style="--hc:#f9c7dd">Smoothie Day</mark>, <mark class="hl" data-pin="carnarun" style="--hc:#ffe08a">CarnaRun</mark>, <mark class="hl" data-pin="yoga" style="--hc:#e6d2c3">Yoga</mark> e <mark class="hl" data-pin="saude" style="--hc:#d8e7c8">Dia da Saúde</mark> entraram na agenda. Os <mark class="hl" data-pin="voucher" style="--hc:#cfe0f5">vouchers</mark> levavam o convite para o balcão.</p></div>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>A proposta do espaço é aproveitar uma pausa de cerca de 1h30.</p><p class="hand dec"><span class="k">Escolha</span>O carrossel foi organizado como roteiro: recuperar o corpo, cuidar do visual e se alimentar bem.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Cada serviço precisava ser reconhecido mesmo quando aparecia sozinho no feed.</p><p class="hand dec" data-pin="cores"><span class="k">Escolha</span>Cada serviço ganhou uma cor fixa, sempre na mesma posição: <mark class="hl" style="--hc:#c7ec8c">verde</mark>, <mark class="hl" style="--hc:#ffb3aa">vermelho</mark> e <mark class="hl" style="--hc:#f9b3d9">magenta</mark>.</p></div>
+  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>Datas do calendário dão à comunicação um convite concreto.</p><p class="hand dec"><span class="k">Escolha</span><mark class="hl" data-pin="smoothie" style="--hc:#f9c7dd">Smoothie Day</mark>, <mark class="hl" data-pin="carnarun" style="--hc:#ffe08a">CarnaRun</mark>, <mark class="hl" data-pin="yoga" style="--hc:#e6d2c3">Yoga</mark> e <mark class="hl" data-pin="saude" style="--hc:#d8e7c8">Dia da Saúde</mark> compuseram a agenda. Os <mark class="hl" data-pin="voucher" style="--hc:#cfe0f5">vouchers</mark> levaram o convite ao balcão.</p></div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/moov-smoothie-02.webp?v=7" alt="Post do smoothie Energia e Bom Humor." loading="lazy"><figcaption>Energia e bom humor</figcaption></figure><figure class="photo tb"><img src="assets/fichario/moov-smoothie-06.webp?v=7" alt="Post do smoothie relaxante de maracujá." loading="lazy"><figcaption>Relaxante</figcaption></figure><figure class="photo tc"><img src="assets/fichario/moov-smoothie-07.webp?v=7" alt="Post do smoothie de açaí Energia e Disposição." loading="lazy"><figcaption>Energia e disposição</figcaption></figure></div>
 </article>
 
 <article class="pg" data-sec="laura-figueredo">
@@ -400,13 +414,14 @@ mark{background:none;color:inherit}
     <figure class="photo tc r43"><img src="assets/fichario/laura-versoes.webp?v=7" alt="Versões da assinatura visual Laura Figueredo."><figcaption>Variações da assinatura</figcaption></figure></div>
   </div>
 </article>
-<article class="pg" data-sec="laura-figueredo">
+<article class="pg tf" data-sec="laura-figueredo">
   <h2>Laura Figueredo</h2>
-  <p class="hand big">Antes de ser marca, Laura era o nome da avó.</p>
+  <p class="hand big">Uma história de família como cultura interna.</p>
   <dl class="ficha"><dt>Tipo</dt><dd>Identidade visual para comunicação interna</dd><dt>Local</dt><dd>Piçarras, SC</dd><dt>Cliente</dt><dd>Holding da família</dd></dl>
   <p class="lbl">Para quem chega à equipe</p>
-  <p class="hand">A marca seria usada dentro de uma central de O Boticário. Precisava fazer sentido já no caderno de quem começava a trabalhar ali.</p>
-  <p class="hand">A história começava na venda da Vó Laura, onde quem chegava de canoa parava para se abastecer.</p>
+  <p class="hand">A marca foi criada para uso interno em uma central de O Boticário e precisava fazer sentido desde o primeiro dia de cada colaborador.</p>
+  <p class="hand">Sua origem é a venda da Vó Laura, ponto de parada de quem chegava de canoa para se abastecer.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/laura-fundo-casa.webp?v=7" alt="Símbolo da casa com broto em relevo sobre fundo verde." loading="lazy"><figcaption>Símbolo em relevo</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="laura-figueredo">
   <div class="g2">
@@ -415,11 +430,12 @@ mark{background:none;color:inherit}
     <figure class="photo tc r169 pin" data-pin="l3"><span class="stg">peça final</span><img src="assets/fichario/laura-caderno.webp?v=7" alt="Caderno usado na identidade visual da equipe."><figcaption>O símbolo no caderno</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="laura-figueredo">
+<article class="pg tf" data-sec="laura-figueredo">
   <h3>O que coube no símbolo</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>A venda de secos e molhados era um ponto de chegada e de partida.</p><p class="hand dec"><span class="k">Escolha</span>Trouxe essa ideia de acolhimento para uma marca que também recebe gente nova.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Na praia, o sombreiro cresceu torto com as ressacas e continuou de pé.</p><p class="hand dec" data-pin="l2"><span class="k">Escolha</span>As ondas entraram no símbolo para lembrar a força que deu forma àquela árvore.</p></div>
-  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>A história também fala de quem cresce ali e da casa que sustenta a equipe.</p><p class="hand dec" data-pin="l3"><span class="k">Escolha</span>Juntei as ondas, um broto e uma casa. O broto fala de crescer. A casa, de ter onde criar raiz.</p></div>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>A venda de secos e molhados era um ponto de chegada e de partida.</p><p class="hand dec"><span class="k">Escolha</span>A ideia de acolhimento orientou uma marca que também recebe novas pessoas.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Na praia, o sombreiro cresceu torto com as ressacas e continuou de pé.</p><p class="hand dec" data-pin="l2"><span class="k">Escolha</span>As ondas entraram no símbolo como a força que deu forma àquela árvore.</p></div>
+  <div class="dd"><span class="n">3</span><p class="hand"><span class="k">Pista</span>A história também fala de crescimento e de uma casa que sustenta a equipe.</p><p class="hand dec" data-pin="l3"><span class="k">Escolha</span>O símbolo reúne ondas, broto e casa: presença, desenvolvimento e sustentação.</p></div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/laura-fundo-luz.webp?v=7" alt="Fundo de tela verde com a assinatura Laura Figueredo e as quatro marcas." loading="lazy"><figcaption>Fundo de tela</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="laura-figueredo">
   <div class="g3">
@@ -432,28 +448,31 @@ mark{background:none;color:inherit}
     <figure class="photo tb r169 wide"><img src="assets/fichario/laura-papelaria.webp?v=7" alt="Conjunto de papelaria com a marca Laura Figueredo."><figcaption>Papelaria da equipe</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="laura-figueredo">
+<article class="pg tf" data-sec="laura-figueredo">
   <h3>Cores e tipografia</h3>
   <div class="sw"><div><i style="--s:#2F5D50"></i>Verde profundo</div><div><i style="--s:#5F7F6F"></i>Verde</div><div><i style="--s:#C7A24A"></i>Terra</div><div><i style="--s:#7C2E3C"></i>Vinho</div><div><i style="--s:#F4F2EC"></i>Off-white</div></div>
-  <p class="hand">DM Serif Display dá ao nome o peso de uma assinatura de família. Para os textos do dia a dia, escolhi Inter.</p>
+  <p class="hand">DM Serif Display dá ao nome o peso de uma assinatura de família; Inter atende aos textos do dia a dia.</p>
   <p class="lbl">No primeiro dia de trabalho</p>
   <p class="hand">A história da família aparece na recepção e acompanha quem chega: vai na mochila, no caderno e na garrafa da equipe.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/laura-fundo-folhas.webp?v=7" alt="Parede verde com a assinatura da marca e padrão de folhas em luz." loading="lazy"><figcaption>Fundo de tela</figcaption></figure></div>
 </article>
 
-<article class="pg" data-sec="seven-glow">
+<article class="pg tf" data-sec="seven-glow">
   <div class="mosaic">
     <figure class="photo ta r34"><img src="assets/fichario/seven-capa.webp?v=7" alt="Pasta preta com o símbolo da Seven Glow em dourado."><figcaption>Símbolo na pasta</figcaption></figure>
     <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/seven-simbolo.webp?v=7" alt="Símbolo de três círculos entrelaçados dentro de um círculo maior."><figcaption>Símbolo final</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=7" alt="Recepção da clínica com a marca aplicada."><figcaption>Assinatura na recepção</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao-hd.webp?v=7" alt="Recepção da clínica com a marca aplicada."><figcaption>Assinatura na recepção</figcaption></figure>
   </div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/seven-pedras.webp?v=7" alt="Pedras brancas gravadas com o símbolo da Seven Glow." loading="lazy"><figcaption>Símbolo em pedras</figcaption></figure><figure class="photo tb"><img src="assets/fichario/seven-tecido.webp?v=7" alt="Detalhe de tecido em tom areia." loading="lazy"><figcaption>Textura e tom</figcaption></figure></div>
 </article>
-<article class="pg" data-sec="seven-glow">
+<article class="pg tf" data-sec="seven-glow">
   <h2>Seven Glow</h2>
-  <p class="hand big">Como mostrar sete coisas sem fazer barulho?</p>
-  <dl class="ficha"><dt>Tipo</dt><dd>Identidade visual para clínica de estética</dd><dt>Tom</dt><dd>Luxo silencioso</dd><dt>Referências</dt><dd>The Row, Aesop, Aman e Apple</dd></dl>
-  <p class="lbl">Sete pontos de partida</p>
-  <p class="hand">A clínica reúne saúde, autoestima, longevidade, relaxamento, autoconhecimento, performance e beleza.</p>
-  <p class="hand">Cada ideia precisava ter lugar no desenho. Comecei procurando esses sete pontos no corpo.</p>
+  <p class="hand big">Sete ideias reunidas em uma única forma.</p>
+  <dl class="ficha"><dt>Tipo</dt><dd>Identidade visual, voz e fotografia</dd><dt>Cliente</dt><dd>Clínica de estética e bem-estar</dd><dt>Referências</dt><dd>The Row, Aesop, Aman e Apple</dd><dt>Criação</dt><dd>Pedro Ferreira e Carol</dd></dl>
+  <p class="lbl">Sete frentes de cuidado</p>
+  <p class="hand">A clínica atua em saúde, autoestima, longevidade, relaxamento, autoconhecimento, performance e beleza.</p>
+  <p class="hand">O símbolo precisava conectar essas sete ideias sem ilustrar nenhuma delas: uma forma aberta, que não entregue uma figura pronta.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/seven-fundo-vinho.webp?v=7" alt="Símbolo de três círculos sobre gradiente rosé e vinho." loading="lazy"><figcaption>Símbolo e gradiente</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="seven-glow">
   <div class="g2">
@@ -463,59 +482,63 @@ mark{background:none;color:inherit}
   </div>
 </article>
 <article class="pg" data-sec="seven-glow">
-  <h3>Do corpo ao símbolo</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Marquei sete pontos, da cabeça à base do corpo.</p><p class="hand dec" data-pin="s1"><span class="k">Escolha</span>Liguei um ao outro para ver que desenho aparecia no percurso.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Nos estudos sobre a grade, as linhas começaram a se cruzar em círculos.</p><p class="hand dec" data-pin="s2"><span class="k">Escolha</span>Ficaram três círculos entrelaçados dentro de um maior, em traço fino para mostrar os encontros.</p></div>
+  <h3>Uma forma, várias leituras</h3>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Os sete pilares foram distribuídos em sete pontos, da cabeça à base do corpo.</p><p class="hand dec" data-pin="s1"><span class="k">Escolha</span>As ligações entre os pontos geraram a estrutura do símbolo.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Três círculos entrelaçados permitem enxergar figuras diferentes a cada olhar.</p><p class="hand dec" data-pin="s2"><span class="k">Escolha</span>Na recepção, cada visitante encontra uma leitura própria, como a clínica em suas várias frentes.</p></div>
   <div class="seven">
     <p class="tip"><span id="svt">Selecione os pontos ↓</span><button type="button" id="svr">Recomeçar</button></p>
     <svg id="sv" viewBox="-78 -16 356 232" role="img" aria-label="Selecione os sete pontos em qualquer ordem para formar o símbolo"></svg>
-    <p class="hand">Cada ponto é um pilar. Comece por qualquer um: ao completar os sete, aparece o símbolo.</p>
+    <p class="hand">Cada ponto é um pilar. A ordem muda o percurso, mas os sete sempre formam o mesmo símbolo.</p>
   </div>
 </article>
-<article class="pg" data-sec="seven-glow">
-  <div class="g3">
+<article class="pg tf" data-sec="seven-glow">
+  <div class="g3 cheia">
     <figure class="photo ta r43"><img src="assets/fichario/seven-cartao.webp?v=7" alt="Cartão de visita com a identidade Seven Glow."><figcaption>Cartão de visita</figcaption></figure>
     <figure class="photo tb r43"><img src="assets/fichario/seven-timbrado.webp?v=7" alt="Papel timbrado da clínica Seven Glow."><figcaption>Papel timbrado</figcaption></figure>
     <figure class="photo tc r43"><img src="assets/fichario/seven-pasta.webp?v=7" alt="Pasta comercial com a identidade da clínica."><figcaption>Pasta comercial</figcaption></figure>
     <figure class="photo tb r43"><img src="assets/fichario/seven-publico.webp?v=7" alt="Três rostos apresentados com o mesmo símbolo da marca."><figcaption>Três rostos, um símbolo</figcaption></figure>
     <figure class="photo ta r43"><img src="assets/fichario/seven-cartazes.webp?v=7" alt="Cartaz da clínica composto com um retrato."><figcaption>Cartaz com retrato</figcaption></figure>
-    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao.webp?v=7" alt="Aplicação da identidade Seven Glow na recepção."><figcaption>Marca na recepção</figcaption></figure>
+    <figure class="photo tc r43"><img src="assets/fichario/seven-recepcao-hd.webp?v=7" alt="Aplicação da identidade Seven Glow na recepção."><figcaption>Marca na recepção</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="seven-glow">
+<article class="pg tf" data-sec="seven-glow">
   <h3>Paleta da marca</h3>
   <div class="sw"><div><i style="--s:#E9C8BE"></i>Rosa quartzo</div><div><i style="--s:#FAF4F2"></i>Pérola</div><div><i style="--s:#DDC4A8"></i>Champanhe</div><div><i style="--s:#C9A27A"></i>Ouro rosé</div><div><i style="--s:#5B1E2F"></i>Vinho</div><div><i style="--s:#00152A"></i>Azul-noite</div></div>
-  <p class="hand">Deixei espaço em volta do traço e concentrei o dourado no símbolo. Dá para ver essa escolha tanto no cartão quanto na parede da clínica.</p>
+  <p class="hand">Espaço generoso em torno do traço fino e dourado reservado ao símbolo: a sofisticação está na contenção.</p>
   <p class="lbl">Do cartão à recepção</p>
-  <p class="hand">O mesmo símbolo aparece na papelaria e ganha escala na parede da clínica.</p>
+  <p class="hand">Marca, voz e fotografia foram criadas em conjunto com a Carol, da papelaria à parede da recepção.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/seven-fundo-rosa.webp?v=7" alt="Símbolo de três círculos em linha sobre fundo rosado." loading="lazy"><figcaption>Fundo de tela</figcaption></figure></div>
 </article>
 
-<article class="pg" data-sec="mi-lud">
+<article class="pg tf" data-sec="mi-lud">
   <div class="mosaic">
     <figure class="photo ta r34"><img src="assets/fichario/milud-doces.webp?v=7" alt="Quatro brigadeiros em diagonal, em forminhas rosa, azul, roxa e verde."><figcaption>Quatro doces, quatro humores</figcaption></figure>
     <figure class="photo tb r11"><span class="stg">peça final</span><img src="assets/fichario/milud-logo.webp?v=7" alt="Mi&amp;Lud em letra cursiva branca sobre quatro faixas de cor."><figcaption>A assinatura da doceria</figcaption></figure>
     <figure class="photo tc r43"><img src="assets/fichario/milud-capa.webp?v=7" alt="Brigadeiros empilhados diante da assinatura Mi&amp;Lud em fundo rosa."><figcaption>Brigadeiros na vitrine</figcaption></figure>
   </div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/milud-palhas.webp?v=7" alt="Caixa de palhas italianas com cintas coloridas da Mi&amp;Lud." loading="lazy"><figcaption>Palhas italianas</figcaption></figure></div>
 </article>
-<article class="pg" data-sec="mi-lud">
+<article class="pg tf" data-sec="mi-lud">
   <h2>Mi&amp;Lud</h2>
-  <p class="hand big">A gente já vendia bombons quando começou a desenhar a marca.</p>
+  <p class="hand big">Doces para os momentos afetivos da vida.</p>
   <dl class="ficha"><dt>Tipo</dt><dd>Estratégia, identidade e embalagem</dd><dt>Local</dt><dd>Belo Horizonte, MG</dd><dt>Redes</dt><dd><a href="https://www.instagram.com/mielud.bh/" target="_blank" rel="noopener">@mielud.bh</a>, em parceria com Carol</dd></dl>
   <p class="lbl">Antes da primeira embalagem</p>
-  <p class="hand">Michelle e Ludmila emprestam o nome à doceria. Desde o começo, a gente queria brincar com o som de “me ilude”.</p>
-  <p class="hand">Como fazer a mesma marca servir para flertar, rir de um ex e dar um doce a quem está na fossa?</p>
+  <p class="hand">O nome une Michelle e Ludmila e, falado rápido, soa como “me ilude”. A marca nasceu desse jogo de palavras.</p>
+  <p class="hand">O desafio: uma mesma marca para o flerte, para o fim de um relacionamento e para as novas conquistas.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/milud-cartoes.webp?v=7" alt="Cartões de visita e cartão fidelidade da Mi&amp;Lud sobre a caixa." loading="lazy"><figcaption>Cartões</figcaption></figure></div>
 </article>
-<article class="pg" data-sec="mi-lud">
+<article class="pg tf" data-sec="mi-lud">
   <div class="g2">
     <figure class="photo ta r169 wide pin" data-pin="m1"><span class="stg">esboço</span><img src="assets/fichario/milud-l.webp?v=7" alt="Desenho do L da marca sobre uma boca que morde um brigadeiro."><figcaption>1. A boca no L</figcaption></figure>
     <figure class="photo tb r11 pin" data-pin="m1"><span class="stg">referência</span><img src="assets/fichario/milud-mordida.webp?v=7" alt="Detalhe de uma boca mordendo um brigadeiro."><figcaption>2. A referência da mordida</figcaption></figure>
     <figure class="photo tc r11 pin" data-pin="m3"><span class="stg">versão</span><img src="assets/fichario/milud-versoes.webp?v=7" alt="Assinatura Mi&amp;Lud nas quatro cores da marca."><figcaption>3. Uma cor por humor</figcaption></figure>
   </div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/milud-bocas.webp?v=7" alt="Família de bocas desenhadas para a Mi&amp;Lud." loading="lazy"><figcaption>Família de bocas</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="mi-lud">
   <h3>Como a marca ganhou uma boca</h3>
-  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Mi&amp;Lud já trazia o “<mark class="hl" style="--hc:#f8b8c6">me ilude</mark>” no nome.</p><p class="hand dec" data-pin="m1"><span class="k">Escolha</span>Levamos a brincadeira para as frases: falar de amor com carinho e tirar sarro do ex.</p></div>
-  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Um beijo e uma mordida dizem coisas diferentes. A boca podia ser a mesma.</p><p class="hand dec" data-pin="m3"><span class="k">Escolha</span>Desenhamos quatro humores para ela: <mark class="hl" style="--hc:#a6e0d6">desejo</mark>, <mark class="hl" style="--hc:#c9c0c8">fossa</mark>, <mark class="hl" style="--hc:#f8b8c6">afeto</mark> e <mark class="hl" style="--hc:#fbdba4">ironia</mark>.</p></div>
+  <div class="dd"><span class="n">1</span><p class="hand"><span class="k">Pista</span>Mi&amp;Lud já trazia o “<mark class="hl" style="--hc:#f8b8c6">me ilude</mark>” no nome.</p><p class="hand dec" data-pin="m1"><span class="k">Escolha</span>O tom de voz assumiu o jogo: afetuoso ao falar de amor, irônico ao falar do ex.</p></div>
+  <div class="dd"><span class="n">2</span><p class="hand"><span class="k">Pista</span>Um beijo e uma mordida dizem coisas diferentes com a mesma boca.</p><p class="hand dec" data-pin="m3"><span class="k">Escolha</span>A boca ganhou quatro expressões: <mark class="hl" style="--hc:#a6e0d6">desejo</mark>, <mark class="hl" style="--hc:#c9c0c8">fossa</mark>, <mark class="hl" style="--hc:#f8b8c6">afeto</mark> e <mark class="hl" style="--hc:#fbdba4">ironia</mark>.</p></div>
   <div class="boca">
     <p class="tip"><span id="bct">Escolha um humor ↓</span></p>
     <div class="bstage" id="bst"><img id="bimg" src="assets/fichario/milud-boca-tristeza.webp?v=7" alt=""></div>
@@ -523,8 +546,8 @@ mark{background:none;color:inherit}
     <p class="hand" id="bfr"></p>
   </div>
 </article>
-<article class="pg" data-sec="mi-lud">
-  <div class="g3">
+<article class="pg tf" data-sec="mi-lud">
+  <div class="g3 cheia">
     <figure class="photo ta r43"><img src="assets/fichario/milud-caixa.webp?v=7" alt="Caixa rosa com cartões da doceria, entre eles o de fidelidade."><figcaption>Caixa e cartão de fidelidade</figcaption></figure>
     <figure class="photo tb r43"><img src="assets/fichario/milud-sacola.webp?v=7" alt="Mulher no ônibus com uma sacola rosa da Mi&amp;Lud."><figcaption>Sacola no ônibus</figcaption></figure>
     <figure class="photo tc r43"><img src="assets/fichario/milud-brownie.webp?v=7" alt="Brownies embalados com cintas coloridas para distinguir os sabores."><figcaption>Cintas dos brownies</figcaption></figure>
@@ -533,19 +556,20 @@ mark{background:none;color:inherit}
     <figure class="photo tc r43"><img src="assets/fichario/milud-adesivos.webp?v=7" alt="Cartela de adesivos com bocas e assinaturas sobre fundo roxo."><figcaption>Adesivos das bocas</figcaption></figure>
   </div>
 </article>
-<article class="pg" data-sec="mi-lud">
-  <h3>Cores e jeito de falar</h3>
+<article class="pg tf" data-sec="mi-lud">
+  <h3>Cores e tom de voz</h3>
   <div class="sw"><div><i style="--s:#EF6C84"></i>Rosa</div><div><i style="--s:#4FB9A8"></i>Verde-água</div><div><i style="--s:#2E1C2B"></i>Ameixa</div><div><i style="--s:#F4B452"></i>Laranja</div></div>
-  <p class="hand">A mesma boca pode mandar um beijo ou mostrar a língua. A voz muda junto.</p>
-  <p class="lbl">Da caixa ao Instagram</p>
-  <p class="hand">A boca vai na cinta do brownie, no adesivo e até no cartão do Pix: “me ilude sem culpa”.</p>
-  <p class="hand">No Instagram, a Carol e eu levamos as quatro expressões para os posts.</p>
+  <p class="hand">A mesma boca manda um beijo ou mostra a língua, e o tom de voz acompanha cada expressão.</p>
+  <p class="lbl">Aplicações</p>
+  <p class="hand">A boca está na cinta do brownie, nos adesivos e no cartão do Pix: “me ilude sem culpa”.</p>
+  <p class="hand">No Instagram, desenvolvido com a Carol, as quatro expressões organizam os conteúdos.</p>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/milud-bolsa.webp?v=7" alt="Sacola rosa da Mi&amp;Lud com a boca e a frase do kit de primeiros socorros emocionais." loading="lazy"><figcaption>Sacola</figcaption></figure></div>
 </article>
 
 <article class="pg" data-sec="contato">
   <h2>Vamos conversar?</h2>
   <p class="hand big">Tem um projeto, uma vaga ou uma ideia?</p>
-  <p class="hand">Me escreva em <b>oi@pedrofm.com</b> ou mande uma mensagem por aqui.</p>
+  <p class="hand">Escreva para <b>oi@pedrofm.com</b> ou envie uma mensagem pelo formulário.</p>
   <form id="f" action="https://formsubmit.co/62a12ed62e8f7cb7f09c738e9239aa70" method="POST">
     <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <label for="fn">Nome<input id="fn" name="nome" autocomplete="name" required></label>
@@ -555,13 +579,14 @@ mark{background:none;color:inherit}
     <p id="ok" aria-live="polite"></p>
   </form>
 </article>
-<article class="pg" data-sec="contato">
-  <h2>Obrigado por folhear.</h2>
-  <p class="hand">O próximo projeto ganha uma aba por aqui.</p>
+<article class="pg tf" data-sec="contato">
+  <h2>Obrigado pela visita.</h2>
+  <p class="hand">Novos projetos serão adicionados a este fichário.</p>
   <div class="pocket">
-    <p class="lbl" style="margin-top:0">Meu currículo</p>
-    <p class="hand">Quer uma cópia? Me escreva em <b>oi@pedrofm.com</b>.</p>
+    <p class="lbl" style="margin-top:0">Currículo</p>
+    <p class="hand">Solicite uma cópia pelo e-mail <b>oi@pedrofm.com</b>.</p>
   </div>
+  <div class="tira"><figure class="photo ta"><img src="assets/fichario/moov-smoothie-08.webp?v=7" alt="Post do smoothie Minerais e Eletrólitos." loading="lazy"><figcaption>Moov&amp;Go</figcaption></figure><figure class="photo tb"><img src="assets/fichario/laura-capa.webp?v=7" alt="Caderno com o símbolo de Laura Figueredo."><figcaption>Laura Figueredo</figcaption></figure><figure class="photo tc"><img src="assets/fichario/seven-simbolo.webp?v=7" alt="Símbolo da Seven Glow."><figcaption>Seven Glow</figcaption></figure></div>
 </article>
 <article class="pg" data-sec="contato" data-kind="cover"><span class="mark">PEDRO.FM</span></article>
 </main>
