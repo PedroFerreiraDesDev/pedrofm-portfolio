@@ -5,6 +5,23 @@ codigo.html, na opção “Histórico explicado”. Registra mudanças comprovad
 repositório; não afirma que resultados visuais ou entrega de e-mail foram
 verificados quando houve apenas teste automatizado.
 
+## 05/12/2026 — textos da revisão editorial
+
+Pedro mandou o PDF "PedroFM_Revisao_Editorial" e pediu para trocar só os textos do site pela
+coluna "Redação sugerida". Nenhuma classe, `data-pin`, imagem ou regra de CSS mudou.
+
+- Capa, perfil, índice, os seis projetos, contato, título e descrição para busca e compartilhamento,
+  e a página `contato-enviado.html`.
+- Os pares de anotação passaram de "descobri / decidi" para **Pista / Escolha** (e "Teste" em Marte Um),
+  porque várias decisões foram da equipe.
+- Legendas e descrições das imagens (alt e aria-label) pelo inventário do PDF; rótulos de controles
+  (som, setas, foto ampliada, abas lidas, sete pilares, quatro bocas, distância).
+- Mi&Lud: frases novas de fossa, afeto e ironia; as bocas continuam como estavam.
+- Para caber na folha em celular pequeno (360 px) e em 1024×768, algumas frases ficaram um pouco mais
+  curtas que no PDF (Seven Glow: explicação, 2ª escolha e contador; Mi&Lud: duas linhas das anotações).
+- Não entraram (pediam folha nova ou dependem de confirmação): assinatura em inglês, folha
+  "Sobre o fichário", anotação e fechamento opcionais de Moov&Go, "Minha atuação".
+
 ## 05/12/2026 — v7: Mi&Lud, som de papel gravado e celular sem piscar
 
 - **Projeto 06 Mi&Lud** (aba rosa, 6 páginas): capa, ponto de partida, etapas (a mordida, o L que come,

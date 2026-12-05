@@ -23,7 +23,7 @@ Mude **só o texto entre as tags**. Não apague nem altere nada que esteja dentr
 | `<dl class="ficha">` com `<dt>`/`<dd>` | ficha (Tipo, Onde…) | `dt` 1 palavra; `dd` até ~45 caracteres. Até 4 linhas |
 | `<p class="lbl">` | rótulo pequeno ("Ponto de partida") | 1 a 3 palavras |
 | `<p class="hand">` | parágrafo escrito à mão | até ~140 caracteres cada; no máximo 3 por página |
-| `<div class="dd">` | um par "descobri / decidi" | cada frase até ~110 caracteres; até 3 pares por página |
+| `<div class="dd">` | um par "Pista / Escolha" | cada frase até ~110 caracteres; até 3 pares por página |
 | `<figcaption>` | legenda da foto | até ~30 caracteres |
 | `alt="…"` | descrição da imagem para leitores de tela e Google | uma frase simples do que se vê |
 | `<span class="stg">` | selo de etapa | só: referência, esboço, teste, versão, peça final |
@@ -36,17 +36,17 @@ rola por dentro dela. Prefira cortar a frase.
 `<mark class="hl" …>palavra</mark>` pinta a palavra quando ela é escrita. Pode trocar a palavra de
 dentro, mas mantenha o `<mark …>` e o `</mark>`.
 
-Um `decidi` com `data-pin="m1"` faz entrar as fotos que têm o mesmo `data-pin="m1"`. Se trocar a
+Uma `Escolha` (o `<p class="hand dec">`) com `data-pin="m1"` faz entrar as fotos que têm o mesmo `data-pin="m1"`. Se trocar a
 frase, mantenha o atributo.
 
 ## Textos que ficam no script (no fim do arquivo)
 
 Alguns textos das interações estão em listas no `<script>`. Troque só o que estiver entre aspas simples:
 
-- **Mi&Lud:** `const BOC=[['desejo', …, '“Se não for pra me iludir, nem me dá um doce.”', …], …]`
+- **Mi&Lud:** `const BOC=[['Desejo', …, '“Se não for pra me iludir, nem me dá um doce.”', …], …]`
   O 1º texto é o nome do botão e o texto longo é a frase que aparece embaixo da boca.
 - **Seven Glow:** `const PIL=['saúde','autoestima', …]`, os sete pilares.
-- **Uma viagem:** `const STG=[[185,'cena-1-onibus','o ônibus'], …]`. Mude só o 3º item de cada par.
+- **Uma viagem:** `const STG=[[185,'cena-1-onibus','O ônibus'], …]`. Mude só o 3º item de cada par.
 - **Abas:** `const SECS=[[…,'Mi&Lud','#EF6C84',0,'Mi&Lud'], …]`. O 2º item é o nome da aba.
 
 ## Índice e capa
