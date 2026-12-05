@@ -5,6 +5,17 @@ codigo.html, na opção “Histórico explicado”. Registra mudanças comprovad
 repositório; não afirma que resultados visuais ou entrega de e-mail foram
 verificados quando houve apenas teste automatizado.
 
+## 05/12/2026 — o site vira o fichário (v6)
+
+Pedro pediu para repensar o site e aprovou o fichário depois de seis versões de protótipo.
+O `index.html` antigo (caderno de ondas) foi trocado pelo fichário: um arquivo só, mídia em
+`assets/fichario/`, Three.js em `vendor/three/`. Regras novas no topo de `DIRETRIZES.md`.
+O que mudou para o visitante: caderno em tela inteira, abas no topo com o nome dos projetos,
+texto e peças presos à rolagem (vão e voltam), etapas de cada projeto, cidade 3D em Uma viagem,
+sons opcionais. O formulário continua no FormSubmit. Os arquivos antigos seguem no repositório
+para consulta, mas não são carregados. Testado em navegador automatizado (computador e celulares
+simulados); conferir num celular de verdade e testar o envio do formulário.
+
 ## Como o projeto funciona
 
 | Arquivo | Responsabilidade | Quando editar |
