@@ -185,6 +185,13 @@ form input:focus,form textarea:focus{outline:none;border-bottom-color:var(--roxo
 .btn{justify-self:start;font:700 17px Kalam,cursive;color:var(--ink);background:none;border:2px solid #2c2b33;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:8px 22px;min-height:44px}
 .btn:hover{border-color:var(--roxo);color:var(--roxo)}
 #ok{font:400 15px Kalam,cursive;color:var(--roxo);min-height:1.3em}
+.eu{flex:0 0 39%;margin:calc(var(--u)*-9) 0 0;background:#fff;padding:5px 5px 0;box-shadow:0 3px 10px rgba(0,0,0,.2);transform:rotate(4deg);position:relative}
+.eu img{display:block;width:100%;aspect-ratio:1/1.05;height:auto;object-fit:cover;object-position:50% 25%}
+.eu figcaption{font:700 max(12px,calc(var(--u)*2.6))/1 Kalam,cursive;color:var(--roxo);text-align:center;padding:5px 0 6px}
+.eu::before{content:"";position:absolute;top:-8px;left:50%;width:44%;height:14px;margin-left:-22%;background:#d9d2f2;opacity:.85;transform:rotate(-4deg)}
+.eu svg{position:absolute;left:-12%;top:-8%;width:124%;height:110%;overflow:visible;pointer-events:none}
+.pocket:has(.eu){display:flex;justify-content:space-between;align-items:flex-end;gap:calc(var(--u)*3);padding-top:calc(var(--u)*3);padding-bottom:calc(var(--u)*3)}
+.one .eu{flex-basis:40%}
 .pocket a{display:inline-block;color:var(--roxo);text-decoration:none;border:1.5px solid var(--roxo);border-radius:999px;padding:2px 14px;margin:4px 6px 0 0}.pocket a:hover{background:var(--roxo);color:#fff}
 .pocket{margin-top:calc(var(--u)*5);background:#efe9dc;border-radius:0 0 6px 6px;padding:calc(var(--u)*4);box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.25)}
 #pencil{position:fixed;left:0;top:0;width:30px;height:30px;pointer-events:none;z-index:1000;opacity:0;transition:opacity .3s}
@@ -589,8 +596,10 @@ mark{background:none;color:inherit}
   <p class="lbl">Ferramentas</p>
   <p class="hand">Illustrator, Photoshop, InDesign, After Effects, Figma, ferramentas de IA generativa, HTML, CSS, JavaScript, p5.js e TouchDesigner.</p>
   <div class="pocket">
-    <p class="lbl" style="margin-top:0">Para saber mais</p>
-    <p class="hand"><a href="https://www.linkedin.com/in/pedro-ferreira-7812651a0/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <div><p class="lbl" style="margin-top:0">Para saber mais</p>
+    <p class="hand"><a href="https://www.linkedin.com/in/pedro-ferreira-7812651a0/" target="_blank" rel="noopener">LinkedIn</a></p></div>
+    <figure class="eu"><img src="assets/fichario/pedro-foto.webp?v=7" alt="Retrato de Pedro Ferreira" width="720" height="960"><figcaption>eu, Pedro</figcaption>
+   <svg viewBox="0 0 200 240" fill="none" stroke="#6a4bc4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M140 66c7 5 8 15 3 22" stroke="#fff"/><path d="M150 57c11 8 13 26 5 37" stroke="#fff"/><path d="M174 40c18 15 22 42 8 62"/><path d="M24 26l3 9 9 1-7 6 2 9-7-5-8 5 2-9-7-6 9-1z" fill="#f4e04d" stroke-width="2"/><path d="M40 70v9M35.5 74.5h9M176 132v7M172.5 135.5h7" stroke-width="2.2"/><path d="M80 50l6-12 7 10 7-13 7 12 7-10 4 13" stroke="#f4e04d" stroke-width="2.8"/></svg></figure>
   </div>
 </article>
 <article class="pg" data-sec="contato">
