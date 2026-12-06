@@ -920,7 +920,7 @@ lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbx')closeLb()}
 {const el=document.getElementById('cityc');if(el){city={page:el.closest('.pg'),p:0,on:false,setP(v){this.p=v;this.f&&this.f(v)},active(v){if(v===this.on)return;this.on=v;this.a&&this.a(v)}};window.cityHook=city;city.setP(ink(spreadOf(pages.indexOf(city.page))));}}
 /* som: botão no topo e na capa */
 document.querySelectorAll('.sndb').forEach(b=>b.addEventListener('click',()=>{sfx.set(!sfx.on);if(b.classList.contains('withsound')&&sfx.on&&nearK()===0)go(1,'click')}));
-if(store.get('fich-som')==='1'){const once=()=>{sfx.set(true);removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true)};addEventListener('pointerdown',once,true);addEventListener('keydown',once,true)}
+if(store.get('fich-som')!=='0'){/* som ligado por padrão: o navegador só deixa tocar depois do primeiro toque, clique ou tecla */document.querySelectorAll('.sndb').forEach(b=>{b.setAttribute('aria-pressed',true);b.querySelector('b').textContent='ligado'});const ev=['pointerdown','keydown','touchend'],once=e=>{ev.forEach(n=>removeEventListener(n,once,true));if(!sfx.on)sfx.set(true)};ev.forEach(n=>addEventListener(n,once,true))}
 document.querySelectorAll('.idx a').forEach(a=>{if(read.has(a.getAttribute('href').slice(1)))a.classList.add('read')});
 /* Marte Um: comparador */
 const cmp=document.getElementById('cmp');cmp.querySelector('input').addEventListener('input',e=>cmp.style.setProperty('--v',e.target.value+'%'));
